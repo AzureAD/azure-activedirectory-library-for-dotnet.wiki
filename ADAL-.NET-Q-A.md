@@ -1,4 +1,4 @@
-# The Scope of ADAL 
+## The Scope of ADAL 
 
 ### What is the main functionality of ADAL? 
 
