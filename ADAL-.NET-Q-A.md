@@ -116,7 +116,9 @@ ADAL currently has a special behavior which may cause this observation. Common i
 
 No. If an operations fails, ADAL reports an error via an exception. The exception includes an error code and also a status code in case the error is returned from the authority. In such cases, it is developer’s job to examine the status code (which mostly reflects the http status code of the response) in the exception and decides whether to retry or not. 502 is usually the status code that warrants a retry. 
 
-###  How should I report a problem to the ADAL team? The first step is to explain the problem in details on StackOverflow website. Please use tag “adal”, so we can see your post. We try to engage with you and help you with the problem. We also recommend that you first browse the list of ADAL questions and answers on StackOverflow as it is possible that someone else has already faced the same problem and you may learn from the answers there. 
+###  How should I report a problem to the ADAL team? 
+
+The first step is to explain the problem in details on StackOverflow website. Please use tag “adal”, so we can see your post. We try to engage with you and help you with the problem. We also recommend that you first browse the list of ADAL questions and answers on StackOverflow as it is possible that someone else has already faced the same problem and you may learn from the answers there. 
 
 If we decide that what you are observing is a bug in ADAL, we will ask you to open an issue on GitHub which is our open source repository. We will then triage the issues and fix them based on priorities in one of the upcoming servicing releases. 
 
