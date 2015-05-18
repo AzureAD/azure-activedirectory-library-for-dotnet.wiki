@@ -1,11 +1,10 @@
 # The Scope of ADAL 
 
-
-## Q: What is the main functionality of ADAL? 
+### Q: What is the main functionality of ADAL? 
 
 A: Acquiring token from a Security Token Service (STS) for a client application. 
 
-## Q: What is ADAL .NET? 
+### Q: What is ADAL .NET? 
 
 A: ADAL is available for many programming languages and platforms. ADAL .NET is a library which is based on .NET platforms and can be used in any application that supports .NET libraries.  
 
