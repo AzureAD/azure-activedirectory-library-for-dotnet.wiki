@@ -16,5 +16,6 @@ To fix this follow these steps
 1. Open msbuild in administrator mode.
 2. Go to the bin/debug folder of the selected test project.
 3. Run the following command to fix this dll issue: sn.exe -Vr Microsoft.IdentityModel.Clients.ActiveDirectory.dll
+4. Now you can run the project!
 
 I got all the info from the following [issue](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/858).
