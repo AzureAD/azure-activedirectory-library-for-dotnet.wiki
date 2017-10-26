@@ -5,6 +5,5 @@
 
 ADAL.NET has been exposing, these APIs since version 3.0, even if they should not be used on some devices (Xamarin iOS, Xamarin Android, WinRT).
 
-In MSAL.NET the surface API is cleaner, and if/when we release a future major version of ADAL.NET (which would authorize breaking changes to the public API), we would remove the APIs that should not be used.
+In [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet) the surface API is already cleaner as we only exposed the API that should be used in the right platforms. if/when we release a future major version of ADAL.NET (which would authorize breaking changes to the public API), we would remove the APIs that should not be used.
 Meanwhile, we have marked these API with [Obsolete] attributes for the platforms where they should not be used, to give developers a change the move to the right APIs, and in case we would have overlooked a scenario on Android and iOS devices.
-
