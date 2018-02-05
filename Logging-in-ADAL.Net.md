@@ -1,3 +1,4 @@
+When you want to diagnose your application, and in particular the authentication part, you can enable logging. The way to do it is different depending on if you are using ADAL.NET before version 3.18, or after.
 
 ## Legacy way (ADAL < 3.18)
 In ADAL.NET before ADAL.NET 3.18, to log information, you need to create a class implementing the ``IAdalLogCallback`` interface. This interface has only one method, Log, which takes as parameters:
@@ -66,13 +67,15 @@ class Program
     ).Result;
   }
  }
+
+## Disabling logging
 ```
-Note that in ADAL V3, to disable logging:
+In ADAL V3, to disable logging:
 ``
 LoggerCallbackHandler.UseDefaultLogging = false;
 ``
 
-Note that in ADAL V2, to disable logging:
+In ADAL V2, to disable logging:
 ``
 AdalTrace.LegacyTraceSwitch.Level = TraceLevel.Error;
 ``
