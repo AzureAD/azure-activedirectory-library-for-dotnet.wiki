@@ -38,7 +38,7 @@ class MyLogger : IAdalLogCallback
 ```
 
 ## New way of logging, controlling PII (ADAL.Net > 3.18)
-Now, if you really need/want to log PII to help you debugging, you can leverage another mechanism which disables he first one:
+Now, if you really need/want to log PII to help you with debugging, you can leverage another mechanism which disables the first one:
 - You can also subscribe to every message (including the ones filtered out because they contain PII information), by setting the ``LogCallback`` delegate of ``LoggerCallbackHandler``. you will be told by the ``containsPii`` parameter, if a message contains PII or not. Note that using ``LogCallback`` will disable logging the messages through the ``LoggerCallbackHandler.Callback`` property.
 - When you set the ``LogCallback`` property of the ``LoggerCallbackHandler`` static class, you can also control if you want to log PII or not by settting the ``PiiLoggingEnabled`` property. By default, this Boolean is set to false (still to help you being GRDP compliant). If you set it to true, messages will be logged twice (one which does not contain PII, for which ``containsPii`` will be false), and the second which will contain PII (and for which ``containsPii`` will be true)
 Finally, in any case, when PII information is logged, it's systematically hashed.
