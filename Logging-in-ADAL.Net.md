@@ -8,7 +8,7 @@ In ADAL.NET before ADAL.NET 3.18, to log information, you need to create a class
 ![Types involved in Logging in ADAL.Net](https://user-images.githubusercontent.com/13203188/35822254-ebe80180-0aab-11e8-9945-1e3c8fb641e1.png)
 
 The legacy way of logging information was by setting an instance of this class implementing ``IAdalLogCallback`` to the Callback properties of the ``LoggerCallbackHandler`` static class. In versions of ADAL prior to 3.18, ADAL.NET used to log all the information, including secrets, and Personally Identifiable Information (PII).
-If you are using ADAL > 3.17.2, no PII will ever be logged through the ``IAdalLogCallback`` any longer. We made this change to help you being GDPR compliant out of the box.
+If you are using ADAL > 3.17.2, no PII will ever be logged through the ``IAdalLogCallback`` any longer. We made this change to help you being [GDPR compliant](https://www.microsoft.com/en-us/trustcenter/privacy/gdpr/resources) out of the box.
 ```CSharp
 class MyLogger : IAdalLogCallback
  {
