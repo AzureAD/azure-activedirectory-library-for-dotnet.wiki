@@ -14,3 +14,6 @@ The exception is typically thrown when:
 
 ### What to do?
 There is not much the application developer can do, apart from communicating to the user.
+
+### History
+HTTP redirects in the web browser were disabled in ADAL.NET v3 [v3.10.305110106](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/v3.10.305110106)
