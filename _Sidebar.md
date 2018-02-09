@@ -1,9 +1,9 @@
-# Getting started with ADAL.NET
+### Getting started with ADAL.NET
 
-# Advanced topics
+### Advanced topics
 
-# News
+### News
 
-# Contribute
+### Contribute
 
-# FAQ
+### FAQ
