@@ -1,1 +1,2 @@
-Welcome to the azure-activedirectory-library-for-dotnet wiki!
+Welcome to the ADAL.NET wiki!
+
