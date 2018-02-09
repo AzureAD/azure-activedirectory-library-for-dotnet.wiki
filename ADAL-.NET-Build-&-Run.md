@@ -2,10 +2,10 @@ This is documentation about how to build an run the project. I wrote this becaus
 
 ## Build ADAL
 1. First open the Developer command prompt as administrator
-2. Run the following command: `msbuild Adal.net.nowinrt.sln /t:restore /p:configuration=release` - this will restore the nuget packages needed for the project.
-3. This will give some errors (6 in my case) but that is ok.
-4. Now run `msbuild Adal.net.nowinrt.sln /t:build /p:configuration=release` - this will build the project.
-5. Now you can build it inside visual studio no problems.
+1. Change the branch to adalv3/dev
+1. Run the following command: `msbuild Adal.net.nowinrt.sln /t:restore /p:configuration=release` - this will restore the nuget packages needed for the project.
+1. Now run `msbuild Adal.net.nowinrt.sln /t:build /p:configuration=release` - this will build the project.
+1. Then you can build it inside visual studio no problems.
 
 I got all the info from the following [issue](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/848).
 
