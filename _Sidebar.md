@@ -9,3 +9,4 @@
 
 ### FAQ
 - [Q&A](ADAL-.NET-Q-&-A)
+- [About non_https_redirect_failed Exceptions](Understanding-'non_https_redirect_failed'-AdalServiceException)
