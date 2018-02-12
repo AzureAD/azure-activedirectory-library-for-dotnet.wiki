@@ -13,7 +13,7 @@
 ##### Web apps/Web APIs/daemon apps
 - [Client credentials](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows)
 
-### Advanced
+### Advanced topics
 - [Logging in ADAL.NET](Logging-in-ADAL.Net)
 
 ### News
