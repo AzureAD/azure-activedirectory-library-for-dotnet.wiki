@@ -6,6 +6,7 @@ Welcome to the ADAL.NET wiki!
 - [AuthenticationContext: connection to Azure AD](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD)
 - [AuthenticationResult and UserInfo](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationResult-and-UserInfo)
 - [Using an acquired token to call a protected Web API](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Using-the-acquired-token-to-call-a-protected-Web-API)
+- [Acquiring Tokens interactively](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows) in public client application flow
 
 
 ### Advanced
