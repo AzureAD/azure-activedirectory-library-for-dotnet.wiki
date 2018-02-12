@@ -1,6 +1,9 @@
 ### Getting started with ADAL.NET
 - [Why use ADAL.NET?](ADAL.NET-supports-multiple-application-architectures,-and-multiple-platforms)
 - [Register your app with Azure AD](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisite:-Register-your-application-with-Azure-Active-Directory)
+- [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD)
+
+### Advanced
 - [Logging in ADAL.NET](Logging-in-ADAL.Net)
 
 ### News
