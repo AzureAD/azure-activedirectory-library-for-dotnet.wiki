@@ -21,7 +21,7 @@ Welcome to the ADAL.NET wiki!
 - **[Confidential client application flows](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Confidential-client-applications-flows)**
   - [Client credentials](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows)
     - [with application secret](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows#client-credentials-with-application-secret-in-adalnet)
-    - with certificate
+    - [with certificate](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows#client-credentials-with-certificate-in-adalnet)
   - Client assertion
   - Getting tokens on behalf of a user (Service to service calls)
   - Getting tokens by authorization code (Web Sites)
