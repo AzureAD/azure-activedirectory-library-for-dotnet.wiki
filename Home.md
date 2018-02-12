@@ -16,7 +16,7 @@ Welcome to the ADAL.NET wiki!
   - Web Browser in ADAL.NET
   - AcquireTokenSilentAsync using the cache (and refreshing silently)
   - AcquireTokenSilentAsync using Integrated authentication on Windows (Kerberos)
-  - Device Code Flow in ADAL.NET
+  - [Device Code Flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) for devices without a Web browser
   - Username and password
 - **Confidential client application flows**
   - Client credentials
