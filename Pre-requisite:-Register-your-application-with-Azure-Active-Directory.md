@@ -8,3 +8,5 @@ Azure AD currently supports several kinds of applications, depending on type of 
 The picture below shows in which case you want to use ADAL.NET: when you want the users of the application to sign-in with Azure AD (work and school accounts), or Active Directory FederationServices ([ADFS](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services))
 
 ![image](https://user-images.githubusercontent.com/13203188/36092844-130ebef6-0fe9-11e8-9b38-c54fba3305f6.png)
+
+Note that the application registration is different depending on if you are registering a public client application (Mobile / Desktop app), or a Confidential client application (Web App / Web API / daemon application)
