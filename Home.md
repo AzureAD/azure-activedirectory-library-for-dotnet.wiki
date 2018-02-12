@@ -10,8 +10,8 @@ Welcome to the ADAL.NET wiki!
   - [Controlling the interactivity with the user with PlatformParameters](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#controlling-the-interactivity-with-the-user-with-platformparameters)
     - [Properties common to all platforms](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#properties-or-platformparameters-constructors-parameters-common-to-most-platforms)
     - [Property specific to mobile platforms relative to the brokers](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#property-specific-to-mobile-platforms-relative-to-the-brokers)
-    - [Properties of PlatformParameter specific to iOS to fine grain control the UX](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#properties-of-platformparameter-specific-to-ios-to-fine-grain-control-the-ux)
-    - [Properties of PlatformParameter specific to WinRT and UWP (Corporate network)](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#properties-of-platformparameter-specific-to-winrt-and-uwp-corporate-network)
+    - [Properties specific to iOS to fine grain control the UX](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#properties-of-platformparameter-specific-to-ios-to-fine-grain-control-the-ux)
+    - [Properties specific to WinRT and UWP (Corporate network)](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#properties-of-platformparameter-specific-to-winrt-and-uwp-corporate-network)
 
 ### Advanced
 - [Logging in ADAL.NET](Logging-in-ADAL.Net)
