@@ -2,6 +2,7 @@ Welcome to the ADAL.NET wiki!
 
 ### Getting started
 - [ADAL.NET Supports multiple application architectures and multiple platforms](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-supports-multiple-application-architectures,-and-multiple-platforms)
+- [Pre-requisite: Register your application with Azure Active Directory](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisite:-Register-your-application-with-Azure-Active-Directory)
 - [Logging in ADAL.NET](Logging-in-ADAL.Net)
 
 ### Samples
