@@ -18,7 +18,7 @@ Welcome to the ADAL.NET wiki!
   - AcquireTokenSilentAsync using Integrated authentication on Windows (Kerberos)
   - [Device Code Flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) for devices without a Web browser
   - Username and password
-- **Confidential client application flows**
+- **[Confidential client application flows](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Confidential-client-applications-flows)**
   - Client credentials
     - with application secret
     - with certificate
