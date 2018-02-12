@@ -13,6 +13,7 @@ When the token is delivered in the name of a user, ``AuthenticationResult`` also
 
 ![image](https://user-images.githubusercontent.com/13203188/36094503-da76035a-0fee-11e8-915d-7a0be9f02546.png)
 
+### UserInfo
 In ADAL.NET, the information about the user is exposed through the ``UserInfo`` class which exposes:
 - The displayable id for the user (this can be an email address)
 - The user's family name
