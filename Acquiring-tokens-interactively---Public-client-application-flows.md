@@ -15,7 +15,7 @@ The code snippet below shows a simple acquisition of a token
 
 ```
 
-### Interactive overrides of AcquireTokenAsync in ADAL.NET
+## Interactive overrides of AcquireTokenAsync in ADAL.NET
 Acquiring a token interactively in ADAL.NET is done by calling certain overrides of AcquireTokenAsync (the ones starting with the resource and then ClientId). 
 
 > There is small difficulty in ADAL.NET: there are other overrides of AcquireTokenAsync which are not interactive, but rather confidential client flows (such as the on-behalf-of flow used for Web APIs to call another Web API in the name of the user). The non-interactive overrides of AcquireTokenAsync are masked in the picture below to really highlight this important information
@@ -36,10 +36,10 @@ Acquiring a token interactively with ADAL.NET requires to pass:
   - There is also a sample in github illustrating it for ADAL.NET: [https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca) 
   > Note that the override of AcquireTokenAsync taking a claim parameter does not even try to hit the cache, it's necessarily interactive. The reason is the token in the cache does not have the right claims (otherwise an AdalClaimChallengeException would not have been thrown), so there is no need looking at the cache
 
-### Controlling the interactivity with the user with PlatformParameters
+## Controlling the interactivity with the user with PlatformParameters
 The interactive overrides of AcquireTokenAsync take an instance of PlatformParameter. This is a class which is different depending on the platforms, it's used to control the interaction of ADAL.NET with the user, and also, in the platform supporting it with the broker.
 
-#### Properties (or PlatformParameter's constructors parameters) common to most platforms 
+### Properties (or PlatformParameter's constructors parameters) common to most platforms 
 Except for .NET Core, which does not provide any user interaction, the parameters are the following:
 - ``PromptBehavior``: It's an enumeration. It's the only parameter which is common to all the platforms, even if not all the constants are defined in all the platforms. Its values are:
 	- ``Auto``: the user is prompted for credentials only when needed. 
@@ -47,3 +47,71 @@ Except for .NET Core, which does not provide any user interaction, the parameter
 		- If no token exists in the cache, but the user is known, or a session cookie is available in the web browser control used for the interaction, the dialog flashes but disappear immediately.
 		- If no token exists in the cache and the user is not known, the dialog is presented for the user to log-in
 	- ``Always``: the user is always prompted for credentials, even if a token exists in the cache, and if a user has a session. This is useful when the application wants to give the user an opportunity to sign-in with a different identity without giving any hint of previous identities. Note that the sign-in dialog is presented with the email and phone field completely blank
+         ![image](https://user-images.githubusercontent.com/13203188/36097158-f59f33da-0ff9-11e8-847c-43f1ce70938b.png)
+	- ``RefreshSession``: the web browser is displayed, and the token gets updated claims. If the logon cookies are available (in the embedded web view) the user won't be prompted for credentials, and the dialog will quickly disappear (there will be a flash).
+	- ``SelectAccount``: this shows a dialog containing the identities under which the user has currently sessions. The user can add other accounts.
+         ![image](https://user-images.githubusercontent.com/13203188/36097187-19f6c310-0ffa-11e8-8378-92381932dd0b.png)
+	- **Never: [except on Android and iOS]: **does not prompt the user for credentials. If the token does not exist in the cache, or needs to be refreshed with UI, the call to AcquireTokenAsync will fail with an exception of type AdalException, with the following message: ```user_interaction_required: One of two conditions was encountered: 
+1. The PromptBehavior.Never flag was passed, but the constraint could not be honored, because user interaction was required. 
+2. An error occurred during a silent web authentication that prevented the http authentication flow from completing in a short enough time frame```
+Note that exceptions are described in detail in another page. 
+
+- The following table summarizes the prompt values which are sent to AAD depending on the specified ``PromptBehavior``. This information can be useful if you need to use fiddler to debug your application and understand what happens:
+**Prompt behavior**|**Value of the ***prompt=*** Query parameter**
+Auto|ADAL does a best effort, and therefore, if the token exists in the cache, no prompt will be sent to AAD. If a token needs to be refreshed, this will happen, and if the user needs to be signed-in, the prompt=login will be sent.
+Always|prompt=login
+RefreshSession|Prompt=refresh_session
+SelectAccount|Prompt=select_account
+Never|Prompt=attempt_none. The behavior is the same as prompt=none for managed users (in AAD). However, for federated users, AAD redirects to ADFS as it cannot determine in advance whether ADFS can login the user silently (i.e. via WIA) or not.
+
+- ``CallerActivity`` [Android] or ``OwnerWindows`` [.NET 4.5] enable application developers to control what window/activity will be the parent of the authentication dialog. A developer might want to provide this parent information for UX reasons: to ensure that the dialog to appear centered on the parent window and over it.
+
+### Property specific to mobile platforms relative to the brokers
+On Android and iOS,``UseBroker`` specifies if the authentication should be delegated to a broker. On Android, users can install Microsoft Authenticator or Company portal which are brokers. If they do, they can benefit from device id and SSO between applications and the web applications. On iOS or Windows Phone, they can install Microsoft Authenticator. On Windows there is another broker which is not yet supported by our authentication libraries: WAM (Web Authentication Manager). 
+Note that on iOS and Android, when requiring a broker, you also need to handle the response from the broker:
+
+#### On Android
+On Android, you need to override the ``OnActivityResult`` method of the Activity and call the SetAuthenticationAgentContinuationEventArgs method of the AuthenticationAgentContinnuationHelper ADAL class.
+
+```CSharp
+protected override void OnActivityResult(int requestCode, 
+                                             Result resultCode, Intent data)
+{
+ base.OnActivityResult(requestCode, resultCode, data);
+ AuthenticationAgentContinuationHelper.SetAuthenticationAgentContinuationEventArgs(requestCode,
+                                                                                   resultCode,
+                                                                                   data);
+}
+
+```
+
+#### On iOS
+On iOS, you need to override the OpenUrl method of the FormsApplicationDelegate derived class, in the same way (but with different parameters)
+
+```CSharp
+protected override void OpenUrl(UIApplication app, NSUrl url, NSDictionary options)
+{
+ AuthenticationContinuationHelper.SetBrokerContinuationEventArgs(url);
+ return true;
+}
+
+```
+
+### Properties of PlatformParameter specific to iOS to fine grain control the UX
+On iOS, PlatformParameter has other members enabling application developer to control iOS specific UX visuals or transitions. The members might have different authorized values depending on the targeted iOS platform (iPhone, iPad, TV, watch)
+	- **PreferredStatusBarStyle** (of type UIKit.UIStatusBarStyle) enables the application developer to set the preferred status bar style for the login form (default, BlackTransucent, LightContent, BlackOpaque). This enumeration is not available on TvOS and watchOS
+	- **ModalTransitionStyle** (of type UIKit.UIModalTransitionStyle) enables the application developer to set the transition style used when the login view is presented among (CoverVertical, FlipHorizontal, CrossDissolve, PartialCurl). This is not available on watchOS
+	- **ModalPresentationStyle** (of type UIKit.UIModalPresentationStyle) enables the application developer to set the presentation style used when the login form view is presented (FullScreen, PageSheet, FormSheet, CurrentContext, Custom, OverFullScreen, OverCurrentContext, Popover, BlurOverFullScreen)
+	- **TransitioningDelegate**** **(of type UIKit.UIModalPresentationStyle) enables application developers to fine tune the transitions by providing custom code.
+
+### Properties of PlatformParameter specific to WinRT and UWP (Corporate network)
+WinRT has the following property ``UseCorporateNetwork`` is a boolean which enables the Win8.1 and UWP application to benefit from windows integrated authentication (and therefore SSO with the user signed-in with the operating system) if this user is signed-in with an account in a federated Azure AD tenant. This leverages WAB (Web Authentication Broker). 
+**Important:**
+Setting this property to true assumes that the application developer has enabled Windows Integrated Authentication (WIA) in the application. For this:
+- In the Package.appxmanifest for your UWP application, in the Capabilities tab, enable the following capabilities:
+	- Enterprise Authentication
+	- Private Networks (Client & Server)
+	- Shared User Certificate
+WIA is not enabled by default because applications requesting the Enterprise Authentication or Shared User Certificates capabilities require a higher level of verification to be accepted into the Windows Store, and not all developers may wish to perform the higher level of verification. 
+
+> Note that the underlying implementation on the UWP platform (WAB) does not work correctly in Enterprise scenarios where Conditional Access was enabled. The symptom is that the user tries to sign-in with Windows hello, and is proposed to choose a certificate, but the certificate for the pin is not found, or the user chooses it, but never get prompted for the Pin. A workaround is to use an alternative method (username/password + phone authentication), but the experience is not good. In the future, ADAL and MSAL will need to leverage WAM, which will solve the problem.
