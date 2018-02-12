@@ -3,7 +3,19 @@ ADAL.NET applications can acquire a Token by calling ``AcquireTokenAsync``. Ther
 - They have ways of controlling what UI will be presented to the user.
 - They are .NET async methods, which return a Task<AuthenticationResult>
 
-#### Interactive overrides of AcquireTokenAsync in ADAL.NET
+The code snippet below shows a simple acquisition of a token
+
+```CSharp
+  var ac = new AuthenticationContext("https://login.microsoftonline.com/<tenantId>");
+  AuthenticationResult result;
+  result = await ac.AcquireTokenAsync("<clientId>",
+                                      "https://resourceUrl",
+                                      new Uri("https://ClientReplyUrl"),
+                                      new PlatformParameters(PromptBehavior.Auto));
+
+```
+
+### Interactive overrides of AcquireTokenAsync in ADAL.NET
 Acquiring a token interactively in ADAL.NET is done by calling certain overrides of AcquireTokenAsync (the ones starting with the resource and then ClientId). 
 
 > There is small difficulty in ADAL.NET: there are other overrides of AcquireTokenAsync which are not interactive, but rather confidential client flows (such as the on-behalf-of flow used for Web APIs to call another Web API in the name of the user). The non-interactive overrides of AcquireTokenAsync are masked in the picture below to really highlight this important information
@@ -18,19 +30,8 @@ Acquiring a token interactively with ADAL.NET requires to pass:
 - ``userId`` is optional. It's set from the DisplayableId of a user. It's a hint helping the STS pre-populate the username field in the authentication form. This does not prevent the end user to edit the username field and authenticate as a different user, though. The default is UserIdentifier.Any.
 - ``extraQueryParameters`` (optional) enables application developers to provide extra parameters to the STS endpoints. This can be hints, or a kind of extension point for parameters not exposed directly through the API. This is a comma separated string of keys/values separated themselves by an ampersand: ``"key1=value1&key2=value2"``.
 - Note that ADAL.NET also checks if a specific environment variable exists (``ExtraQueryParameter``) and if it does it adds additional query parameter to each query to the STS endpoint. 
-- ``Claims`` (optional) is used in the very specific scenario of **conditional access**. The idea is that a previous call was successfully made to ``AcquireTokenAsync``, and the access token from the ``AuthenticationResult`` was used to access a resource, but this resource realized that it needed more claims about the user, that is more evidence of his/her identity (for instance it needed the user to do two factor authentication). At that moment, ADAL.NET throws an ``AdalClaimChallengeException``, which contains a ``Claims`` property. The client application must then call again AcquireTokenAsync passing as a ``Claim`` parameter the value of the Claims property from the AdalClaimChallengeException. This scenario is explained in details in the [Conditional Access](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer) article. 
-
-There is also a sample in github illustrating it for ADAL.NET: [https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca) 
-
-> Note that the override of AcquireTokenAsync taking a claim parameter does not even try to hit the cache, it's necessarily interactive. The reason is the token in the cache does not have the right claims (otherwise an AdalClaimChallengeException would not have been thrown), so there is no need looking at the cache
-The code snippet below shows a simple acquisition of a token
-
-```CSharp
-  var ac = new AuthenticationContext("https://login.microsoftonline.com/<tenantId>");
-  AuthenticationResult result;
-  result = await ac.AcquireTokenAsync("<clientId>",
-                                      "https://resourceUrl",
-                                      new Uri("https://ClientReplyUrl"),
-                                      new PlatformParameters(PromptBehavior.Auto));
-
-```
+- ``Claims`` (optional) is used in the very specific scenario of **conditional access**. 
+  - The idea is that a previous call was successfully made to ``AcquireTokenAsync``, and the access token from the ``AuthenticationResult`` was used to access a Web API, but this Web API realized that it needed more claims about the user, that is more evidence of his/her identity (for instance it needed the user to do two factor authentication). At that moment, ADAL.NET throws an ``AdalClaimChallengeException``, which contains a ``Claims`` property. The client application must then call again AcquireTokenAsync passing as a ``Claim`` parameter the value of the Claims property from the AdalClaimChallengeException. 
+  - This scenario is explained in details in the [Conditional Access](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer) article. 
+  - There is also a sample in github illustrating it for ADAL.NET: [https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca) 
+  > Note that the override of AcquireTokenAsync taking a claim parameter does not even try to hit the cache, it's necessarily interactive. The reason is the token in the cache does not have the right claims (otherwise an AdalClaimChallengeException would not have been thrown), so there is no need looking at the cache
