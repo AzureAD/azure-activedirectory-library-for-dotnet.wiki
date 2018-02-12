@@ -5,5 +5,6 @@ Azure AD currently supports several kinds of applications, depending on type of 
 
 - Azure AD v2 application let users sign-in with their work and school accounts or their personal accounts use [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet), which is a different library, currently in Preview.
 
-The picture below shows in which case you want to use ADAL.NET: when you want the users of the application to sign-in with Azure AD (work and school accounts), or ADFS
+The picture below shows in which case you want to use ADAL.NET: when you want the users of the application to sign-in with Azure AD (work and school accounts), or Active Directory FederationServices ([ADFS](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services))
+
 ![image](https://user-images.githubusercontent.com/13203188/36092844-130ebef6-0fe9-11e8-9b38-c54fba3305f6.png)
