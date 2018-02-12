@@ -28,9 +28,9 @@ Welcome to the ADAL.NET wiki!
 
 - Exceptions in ADAL.NET
 
-### Advanced
+### Advanced topcs
 - Applications using Broker on iOS and Android (Xamarin)
-- Token Cache
+- Token Cache serialization (.NET Desktop | .NET Core)
 - [Logging in ADAL.NET](Logging-in-ADAL.Net)
 - Users and Users management
 - Telemetry
