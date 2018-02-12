@@ -4,6 +4,8 @@ Welcome to the ADAL.NET wiki!
 - [ADAL.NET Supports multiple application architectures and multiple platforms](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-supports-multiple-application-architectures,-and-multiple-platforms)
 - [Pre-requisite: Register your application with Azure Active Directory](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisite:-Register-your-application-with-Azure-Active-Directory)
 - [AuthenticationContext: connection to Azure AD](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD)
+- [AuthenticationResult and UserInfo](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationResult-and-UserInfo)
+
 
 ### Advanced
 - [Logging in ADAL.NET](Logging-in-ADAL.Net)
