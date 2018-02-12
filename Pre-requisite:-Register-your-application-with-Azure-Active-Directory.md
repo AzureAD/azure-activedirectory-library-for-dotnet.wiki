@@ -12,3 +12,7 @@ The picture below shows in which case you want to use ADAL.NET: when you want th
 Note that the application registration is different depending on if you are registering a public client application (Mobile / Desktop app), or a Confidential client application (Web App / Web API / daemon application). For instance:
 - See [Integrate Azure AD into a Windows Desktop WPF App](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-devquickstarts-dotnet) for a desktop application
 - See [Add sign-in with Microsoft to an ASP.NET web app](https://docs.microsoft.com/en-us/azure/active-directory/develop/guidedsetups/active-directory-aspnetwebapp-v1) for a Web Application
+
+
+***
+Next Chapter> | [Register your application](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisite:-Register-your-application-with-Azure-Active-Directory) with Azure Active Directory
