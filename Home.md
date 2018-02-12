@@ -20,7 +20,7 @@ Welcome to the ADAL.NET wiki!
   - Username and password
 - **[Confidential client application flows](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Confidential-client-applications-flows)**
   - Client credentials
-    - with application secret
+    - [with application secret](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows#client-credentials-with-application-secret-in-adalnet)
     - with certificate
   - Client assertion
   - Getting tokens on behalf of a user (Service to service calls)
