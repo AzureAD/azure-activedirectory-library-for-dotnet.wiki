@@ -7,7 +7,7 @@ Welcome to the ADAL.NET wiki!
 - [AuthenticationResult and UserInfo](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationResult-and-UserInfo)
 - [Use an acquired token](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Using-the-acquired-token-to-call-a-protected-Web-API) to call a protected Web API
 - [Acquiring Tokens interactively](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows) in public client application flow
-  - [Controlling the interactivity with the user with PlatformParameters](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#Controlling-the-interactivity-with-the user-with-PlatformParameters)
+  - [Controlling the interactivity with the user with PlatformParameters](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#Controlling%20the%20interactivity%20with%20the%20user%20with%20PlatformParameters)
 
 ### Advanced
 - [Logging in ADAL.NET](Logging-in-ADAL.Net)
