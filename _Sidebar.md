@@ -1,4 +1,5 @@
 ### Getting started with ADAL.NET
+- [Why use ADAL.NET](ADAL.NET-supports-multiple-application-architectures,-and-multiple-platforms)
 - [Logging in ADAL.NET](Logging-in-ADAL.Net)
 
 ### News
