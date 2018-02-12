@@ -98,17 +98,18 @@ protected override void OpenUrl(UIApplication app, NSUrl url, NSDictionary optio
 ```
 
 ### Properties of PlatformParameter specific to iOS to fine grain control the UX
-On iOS, PlatformParameter has other members enabling application developer to control iOS specific UX visuals or transitions. The members might have different authorized values depending on the targeted iOS platform (iPhone, iPad, TV, watch)
-	- **PreferredStatusBarStyle** (of type UIKit.UIStatusBarStyle) enables the application developer to set the preferred status bar style for the login form (default, BlackTransucent, LightContent, BlackOpaque). This enumeration is not available on TvOS and watchOS
-	- **ModalTransitionStyle** (of type UIKit.UIModalTransitionStyle) enables the application developer to set the transition style used when the login view is presented among (CoverVertical, FlipHorizontal, CrossDissolve, PartialCurl). This is not available on watchOS
-	- **ModalPresentationStyle** (of type UIKit.UIModalPresentationStyle) enables the application developer to set the presentation style used when the login form view is presented (FullScreen, PageSheet, FormSheet, CurrentContext, Custom, OverFullScreen, OverCurrentContext, Popover, BlurOverFullScreen)
-	- **TransitioningDelegate**** **(of type UIKit.UIModalPresentationStyle) enables application developers to fine tune the transitions by providing custom code.
+On iOS, PlatformParameter has other members enabling application developer to control iOS specific UX visuals or transitions. The members might have different authorized values depending on the targeted iOS platform (iPhone, iPad, TV, watch):
+- ``PreferredStatusBarStyle`` (of type UIKit.UIStatusBarStyle) enables the application developer to set the preferred status bar style for the login form (default, BlackTransucent, LightContent, BlackOpaque). This enumeration is not available on TvOS and watchOS
+- ``ModalTransitionStyle`` (of type UIKit.UIModalTransitionStyle) enables the application developer to set the transition style used when the login view is presented among (CoverVertical, FlipHorizontal, CrossDissolve, PartialCurl). This is not available on watchOS
+- ``ModalPresentationStyle`` (of type UIKit.UIModalPresentationStyle) enables the application developer to set the presentation style used when the login form view is presented (FullScreen, PageSheet, FormSheet, CurrentContext, Custom, OverFullScreen, OverCurrentContext, Popover, BlurOverFullScreen)
+- ``TransitioningDelegate`` (of type UIKit.UIModalPresentationStyle) enables application developers to fine tune the transitions by providing custom code.
 
 ### Properties of PlatformParameter specific to WinRT and UWP (Corporate network)
 WinRT has the following property ``UseCorporateNetwork`` is a boolean which enables the Win8.1 and UWP application to benefit from windows integrated authentication (and therefore SSO with the user signed-in with the operating system) if this user is signed-in with an account in a federated Azure AD tenant. This leverages WAB (Web Authentication Broker). 
+
 **Important:**
 Setting this property to true assumes that the application developer has enabled Windows Integrated Authentication (WIA) in the application. For this:
-- In the Package.appxmanifest for your UWP application, in the Capabilities tab, enable the following capabilities:
+- In the ``Package.appxmanifest`` for your UWP application, in the Capabilities tab, enable the following capabilities:
 	- Enterprise Authentication
 	- Private Networks (Client & Server)
 	- Shared User Certificate
