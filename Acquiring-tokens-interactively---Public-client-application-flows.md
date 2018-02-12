@@ -36,10 +36,10 @@ Acquiring a token interactively with ADAL.NET requires to pass:
   - There is also a sample in github illustrating it for ADAL.NET: [https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca) 
   > Note that the override of AcquireTokenAsync taking a claim parameter does not even try to hit the cache, it's necessarily interactive. The reason is the token in the cache does not have the right claims (otherwise an AdalClaimChallengeException would not have been thrown), so there is no need looking at the cache
 
-#### Controlling the interactivity with the user with PlatformParameters
+### Controlling the interactivity with the user with PlatformParameters
 The interactive overrides of AcquireTokenAsync take an instance of PlatformParameter. This is a class which is different depending on the platforms, it's used to control the interaction of ADAL.NET with the user, and also, in the platform supporting it with the broker.
 
-### Properties (or PlatformParameter's constructors parameters) common to most platforms 
+#### Properties (or PlatformParameter's constructors parameters) common to most platforms 
 Except for .NET Core, which does not provide any user interaction, the parameters are the following:
 - ``PromptBehavior``: It's an enumeration. It's the only parameter which is common to all the platforms, even if not all the constants are defined in all the platforms. Its values are:
 	- ``Auto``: the user is prompted for credentials only when needed. 
