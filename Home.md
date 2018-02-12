@@ -3,7 +3,7 @@ Welcome to the ADAL.NET wiki!
 ### Getting started
 - [ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-supports-multiple-application-architectures,-and-multiple-platforms) supports multiple application architectures and multiple platforms
 - Pre-requisite: [Register your application](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisite:-Register-your-application-with-Azure-Active-Directory) with Azure Active Directory
-- [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD): connection to Azure AD
+- [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD): a connection to Azure AD
 - [AuthenticationResult](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationResult-and-UserInfo) and [UserInfo](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationResult-and-UserInfo#userinfo)
 - [Use an acquired token](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Using-the-acquired-token-to-call-a-protected-Web-API) to call a protected Web API
 - **Public client applications**
