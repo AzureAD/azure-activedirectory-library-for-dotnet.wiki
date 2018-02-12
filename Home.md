@@ -5,6 +5,7 @@ Welcome to the ADAL.NET wiki!
 - [Pre-requisite: Register your application with Azure Active Directory](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisite:-Register-your-application-with-Azure-Active-Directory)
 - [AuthenticationContext: connection to Azure AD](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD)
 - [AuthenticationResult and UserInfo](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationResult-and-UserInfo)
+- [Using an acquired token to call a protected Web API](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Using-the-acquired-token-to-call-a-protected-Web-API)
 
 
 ### Advanced
