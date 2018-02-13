@@ -26,7 +26,7 @@ Welcome to the ADAL.NET wiki!
     - with [application secret](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows#client-credentials-with-application-secret-in-adalnet)
     - with [certificate](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows#client-credentials-with-certificate-in-adalnet)
     - Acquiring a token with a [Client assertion](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows#clientassertion-in-adalnet)
-  - Acquiring tokens on behalf of a user (Service to service calls)
+  - Acquiring tokens [on behalf of a user](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki) (Service to service calls)
   - Acquiring a token for the signed-in user by authorization code (in Web Apps)
 
 - Exceptions in ADAL.NET
