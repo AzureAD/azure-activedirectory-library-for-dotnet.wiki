@@ -1,4 +1,6 @@
-There are several ways of acquiring a token. They are detailed in the next pages. Some require user interactions through a web browser (on public client applications). Some don't require user interactions. In all cases, methods to acquire tokens return an ``AuthenticationResult`` (or in the case of the async methods a ``Task<AuthenticationResult>``.
+There are several ways of acquiring a token. They are detailed in the next pages. Some require user interactions through a web browser (on public client applications). Some don't require user interactions. In general the way to acquire a token is different depending on if the application is a public client application (Desktop / Mobile) or a confidential client application (Web App, Web API, daemon application like a windows service)
+
+In all cases, methods to acquire tokens return an ``AuthenticationResult`` (or in the case of the async methods a ``Task<AuthenticationResult>``.
 
 ### AuthenticationResult properties in ADAL.NET 
 In ADAL.NET, AuthenticationResult exposes:
