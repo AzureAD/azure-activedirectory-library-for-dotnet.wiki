@@ -15,10 +15,12 @@
 - [Device Code Flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers)
 
 ##### Web apps/Web APIs/daemon apps
-- [Client credentials](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows)
-- [Client assertion](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows#clientassertion-in-adalnet)
-- [on behalf of](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki) (Service to service calls)
-- by [authorization code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps)
+- with no user
+  - [Client credentials](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows)
+  - [Client assertion](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows#clientassertion-in-adalnet)
+- in the name of a user
+  - [on behalf of](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki) (Service to service calls)
+  - by [authorization code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps) (Web Apps)
 
 ### Advanced topics
 - [Exception types](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET)
