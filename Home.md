@@ -7,8 +7,8 @@ Welcome to the ADAL.NET wiki!
 1. [Acquire a token](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquring-a-token-return-AuthenticationResult-and-possibly-UserInfo) for a user or the application itself. This returns an [AuthenticationResult](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquring-a-token-return-AuthenticationResult-and-possibly-UserInfo#authenticationresult-properties-in-adalnet) itself providing the [UserInfo](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquring-a-token-return-AuthenticationResult-and-possibly-UserInfo#userinfo) if the token is for a user.
 1. [Use an access token](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Using-the-acquired-token-to-call-a-protected-Web-API) to call a protected Web API
 
-### All the ways to acquire tokens
-6. Acquiring tokens in **Public client applications** (Desktop/Mobile apps)
+### Details on all the ways to acquire tokens
+#### Acquiring tokens in **Public client applications** (Desktop/Mobile apps)
   - [Acquiring Tokens interactively](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows) in public client applications
     - Controlling the interactivity with the user: [PlatformParameters](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#controlling-the-interactivity-with-the-user-with-platformparameters)
       - Properties [common to all platforms](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#properties-or-platformparameters-constructors-parameters-common-to-most-platforms)
@@ -22,7 +22,7 @@ Welcome to the ADAL.NET wiki!
     - Acquiring a token [with username and password](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password) (only for .NET Framework, and not recommended)
   - Leverage [Device Code Flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) to acquire tokens on devices without a Web browser
 
-7. Acquiring tokens in **[Confidential client application flows](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Confidential-client-applications-flows)** (Web Apps, Web APIs, daemon apps)
+#### Acquiring tokens in [Confidential client application flows](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Confidential-client-applications-flows) (Web Apps, Web APIs, daemon apps)
   - Acquiring a token without a user (in the name of the application) with [Client credentials](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows)
     - with [application secret](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows#client-credentials-with-application-secret-in-adalnet)
     - with [certificate](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows#client-credentials-with-certificate-in-adalnet)
