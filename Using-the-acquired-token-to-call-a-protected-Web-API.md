@@ -37,7 +37,6 @@ client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bear
 One of the Web API you might want to call is the Microsoft Graph. Although you can always do it by calling the Rest call yourself with an HttpClient, you might want to use the Microsoft Graph .NET API (See [https://www.nuget.org/packages/Microsoft.Graph](https://www.nuget.org/packages/Microsoft.Graph))
 There are many samples on how to do that with MSAL.NET (See the samples in the GitHub [MicrosoftGraph](https://github.com/MIcrosoftGraph?utf8=V&q=Csharp&type=&language=) organization containing the string csharp).
 This is also possible with ADAL.NET. Here is for instance some minimal code doing so:
-
 ```CSharp
  public class Config
  {
@@ -52,9 +51,28 @@ This is also possible with ADAL.NET. Here is for instance some minimal code doin
   public string ReturnUri { get; set; } = "https://MyTutorial";
  }
 
- public class AdalAuthenticationProvider : IAuthenticationProvider
+ class Program
  {
-  public AdalAuthenticationProvider(Config config)
+  static void Main(string[] args)
+  {
+   Config config = new Config();
+   QueryGraph(config).Wait();
+  }
+
+  private static async Task QueryGraph(Config config)
+  {
+   AdalNaiveAuthenticationProvider adalNaiveAuthenticationProvider = new AdalNaiveAuthenticationProvider(config);
+   GraphServiceClient graph = new GraphServiceClient(adalNaiveAuthenticationProvider);
+   User me = await graph.Me.Request().GetAsync();
+   . . .
+  }
+```
+
+And here is authentication code, leveraging ADAL.NET:
+```CSharp
+ public class AdalNaiveAuthenticationProvider : IAuthenticationProvider
+ {
+  public AdalNaiveAuthenticationProvider(Config config)
   {
    this.config = config;
    authenticationContext = new AuthenticationContext(config.Authority);
@@ -73,22 +91,5 @@ This is also possible with ADAL.NET. Here is for instance some minimal code doin
   AuthenticationContext authenticationContext;
   Config config;
  }
-
- class Program
- {
-  static void Main(string[] args)
-  {
-   Config config = new Config();
-   QueryGraph(config).Wait();
-  }
-
-  private static async Task QueryGraph(Config config)
-  {
-   AdaAuthenticationProvider adaAuthenticationProvider = new AdaAuthenticationProvider(config);
-   GraphServiceClient graph = new GraphServiceClient(adaAuthenticationProvider);
-   User me = await graph.Me.Request().GetAsync();
-   . . .
-  }
 ```
-
-Note that this code is oversimplified (it systematically has the user sign-in, does not benefit from a cache, and does not do any error handling). We'll see in more details how to write enterprise ready code in other pages
+Note that this code authentication code is oversimplified (it systematically has the user sign-in, does not benefit from a cache, and does not do any error handling). We'll see in more details how to write enterprise ready code in other topics
