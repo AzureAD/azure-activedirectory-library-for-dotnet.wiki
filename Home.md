@@ -1,5 +1,15 @@
-ADAL.NET
+ADAL.NET (Microsoft.IdentityModel.Clients.ActiveDirectory) is an authentication library which enables you to acquire tokens from Azure AD and ADFS, to access protected Web APIs (Microsoft APIs or applications registered with Azure Active Directory). ADAL.NET is available on several .NET platforms (Desktop, Universal Windows Platform, Xamarin Android, Xamarin iOS, Windows 8.1, and .NET Core).  
 
+## Roadmap
+ Date | Release | Blog post| Main features
+------| ------- | ---------| ---------
+Jan 30th, 2018 | ADAL v3.19.1 | blog coming | Simplified Azure AD certificate Rollup, fixes SSO issues with brokers, compliance with GDPR, 
+October 11th, 2017 | ADAL v3.17.0 | [Adal.NET 3.17 released](https://azure.microsoft.com/en-us/blog/adal-net-3-17-0-released-2/) | Support for conditional access, help customers not using the APIs that don't make sense depending on the platform. Support for PromptBehavior.SelectAccount and full support for certificates on .NET 4.7
+July 11th, 2017 | ADAL v3.14.1 | [Adal.NET 3.14.1 released](https://azure.microsoft.com/en-us/blog/adal-net-3-14-1-released/) | Support of ClientAssertionCertificate in .NET Core platform
+
+For previous releases, or intermediate releases, see [releases](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases)
+
+## Documentation
 ### Getting started
 1. Why use [ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-supports-multiple-application-architectures,-and-multiple-platforms) ? for which application architectures? and which target OS?
 1. Pre-requisite: [Register your application](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisite:-Register-your-application-with-Azure-Active-Directory) with Azure Active Directory
@@ -41,9 +51,9 @@ ADAL.NET
 1. Troubleshooting an application using [Logging](Logging-in-ADAL.Net)
 1. Users and [User management](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/User-management)
 
-### Samples
+## Samples
 
-### FAQ
+## FAQ
 - For interactive authentication, ADAL.NET uses an [embedded browser](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-uses-an-embedded-web-browser)
 - [Q&A](ADAL-.NET-Q-&-A)
 - [About non_https_redirect_failed Exceptions](Understanding-'non_https_redirect_failed'-AdalServiceException)
