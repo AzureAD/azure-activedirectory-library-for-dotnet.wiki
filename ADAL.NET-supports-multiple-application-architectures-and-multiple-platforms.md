@@ -18,7 +18,7 @@ ADAL.NET supports several platforms:
 > Important
 
 Not all the authentication features are available in all platforms, mostly because:
-- they would not make sense in those platforms (for instance iOS and Android applications don't support confidential client flows as these platforms cannot guarantee that applications secrets would be safe), 
+- they would not make sense in those platforms (for instance iOS and Android applications don't support confidential client flows as these platforms cannot guarantee that application secrets would be safe), 
 - or because of limitations of the platform itself (for instance .NET Core does not provide UI, and therefore acquisition of tokens requiring user interaction through a Web browser is not possible in .NET Core). 
 
-Most of the pages in the wiki are describe the most complete platform (.NET Framework), but, topic by topic, it also occasionally calls out differences between platforms.
+Most of the pages in the wiki describe the most complete platform (.NET Framework), but, topic by topic, it also occasionally calls out differences between platforms.
