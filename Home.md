@@ -35,7 +35,7 @@ Welcome to the ADAL.NET wiki!
   - Best practices on handling ADAL.NET exceptions
 
 ### Advanced topics
-- Special case of applications using Broker on iOS and Android (Xamarin iOS and Android)
+- Special case of applications [using Broker on iOS and Android](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/leveraging-brokers-on-Android-and-iOS) (Xamarin iOS and Android)
 - Implementing a custom Token Cache serialization (.NET Desktop | .NET Core)
 - Troubleshooting an application using [Logging](Logging-in-ADAL.Net)
 - Enabling Telemetry
