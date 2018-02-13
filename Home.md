@@ -38,7 +38,6 @@ Welcome to the ADAL.NET wiki!
 1. Special case of applications [using Broker on iOS and Android](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/leveraging-brokers-on-Android-and-iOS) (Xamarin iOS and Android)
 1. Implementing a custom [Token Cache serialization](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Token-cache-serialization) (.NET Desktop | .NET Core)
 1. Troubleshooting an application using [Logging](Logging-in-ADAL.Net)
-1. Enabling Telemetry
 1. Users and [User management](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/User-management)
 
 ### Samples
