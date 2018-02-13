@@ -16,7 +16,7 @@ Welcome to the ADAL.NET wiki!
       - Properties specific to [iOS to fine grain control the UX](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#properties-of-platformparameter-specific-to-ios-to-fine-grain-control-the-ux)
       - Properties specific to [WinRT and UWP to use Corporate networks](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#properties-of-platformparameter-specific-to-winrt-and-uwp-corporate-network)
   - For interactive authentication, ADAL.NET uses an [embedded browser](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-uses-an-embedded-web-browser)
-  - [AcquireTokenSilentAsync](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-a-cached-token) using the token cache (and refreshing silently)
+  - [AcquireTokenSilentAsync using the token cache](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-a-cached-token) (and refreshing silently)
   - AcquireTokenSilentAsync using Windows Integrated Authentication on Windows (Kerberos)
   - Leverage [Device Code Flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) to acquire tokens on devices without a Web browser
   - Acquiring a token with username and password (not recommended)
