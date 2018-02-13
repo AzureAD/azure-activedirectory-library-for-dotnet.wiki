@@ -19,7 +19,7 @@ Welcome to the ADAL.NET wiki!
   - [AcquireTokenSilentAsync using the token cache](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-a-cached-token) (and refreshing silently)
   - AcquireTokenSilentAsync  [using Windows Integrated Authentication on Windows](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) (Kerberos)
   - Leverage [Device Code Flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) to acquire tokens on devices without a Web browser
-  - Acquiring a token with username and password (not recommended)
+  - Acquiring a token [with username and password](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password) (only for .NET Framework, and not recommended)
 
 - Acquiring tokens in **[Confidential client application flows](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Confidential-client-applications-flows)** (Web Apps, Web APIs, daemon apps)
   - Acquiring a token without a user (in the name of the application) with [Client credentials](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows)
