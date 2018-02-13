@@ -1,6 +1,6 @@
 ### Getting started with ADAL.NET
 - [Home](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki)
-- [Why use ADAL.NET?](ADAL.NET-supports-multiple-application-architectures,-and-multiple-platforms)
+- [Why use ADAL.NET?](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-supports-multiple-application-architectures-and-multiple-platforms)
 - [Register your app with AAD](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisite:-Register-your-application-with-Azure-Active-Directory)
 - [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD)
 - [Acquiring Tokens](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquring-a-token-return-AuthenticationResult-and-possibly-UserInfo)
