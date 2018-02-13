@@ -1,0 +1,82 @@
+### ADAL.NET provides the token cache serialization on most platforms
+In ADAL.NET a token cache is provided by default. The serialization is provided by default by the ADAL for a certain number of platforms where a secure storage is available for a user as part of the platform. This is for instance the case of UWP, Xamarin.iOS, Xamarin.Android. In the case of .NET Framework and .NET core, libraries also provide a default cache but this only lasts for the duration of the application. To understand why, remember that ADAL .NET desktop/core applications can be Web applications or Web API, which might use some specific caches mechanisms like databases, a redis cache, etc .... To have a persistent token cache application in .NET Desktop or Core developers need to customize the serialization. The way to do it, is different in ADAL.NET and MSAL.NET, though.
+
+### Custom token cache serialization in ADAL.NET public client applications
+The types participating in the Token cache customization in ADAL.NET are:
+- ``TokenCache``
+- ``TokenCache.TokenCacheNotification`` and ``TokenCacheNotificationArgs`` which are a delegate (and its associated event arg) that represents the signature of methods which will react to cache events (``AfterAccess``, ``BeforeAccess``, and ``BeforeWrite``)
+- ``TokenCacheItem`` which represents the information about items in the token cache.
+
+![image](https://user-images.githubusercontent.com/13203188/36143735-35f8aee0-10ac-11e8-8abc-1d73e9bdfdf1.png)
+
+When application developers using ADAL.NET want to implement a custom serialization, they will inherit from ``TokenCache`` and set at least the ``BeforeAccess`` (to deserialize the cache from its persistent storage) and ``AfterAccess`` (to serialize the cache to its persistent storage)
+Below is an example of a secure implementation of cache serialization for a desktop public client application
+
+```CSharp
+ // This is a simple persistent cache implementation for a desktop application.
+ // It uses DPAPI for storing tokens in a local file.
+ class FileCache : TokenCache
+ {
+  public string CacheFilePath;
+  private static readonly object FileLock = new object();
+
+  // Initializes the cache against a local file.
+  // If the file is already present, it loads its content in the ADAL cache
+  public FileCache(string filePath = @".\TokenCache.dat")
+  {
+   CacheFilePath = filePath;
+   this.AfterAccess = AfterAccessNotification;
+   this.BeforeAccess = BeforeAccessNotification;
+   lock (FileLock)
+   {
+    this.Deserialize(File.Exists(CacheFilePath) ? 
+         ProtectedData.Unprotect(File.ReadAllBytes(CacheFilePath), null, 
+                                 DataProtectionScope.CurrentUser) 
+                                                : null);
+   }
+  }
+
+  // Empties the persistent store.
+  public override void Clear()
+  {
+   base.Clear();
+   File.Delete(CacheFilePath);
+  }
+
+  // Triggered right before ADAL needs to access the cache.
+  // Reload the cache from the persistent store in case it changed since the last access.
+  void BeforeAccessNotification(TokenCacheNotificationArgs args)
+  {
+   lock (FileLock)
+   {
+    this.Deserialize(File.Exists(CacheFilePath) ?
+                     ProtectedData.Unprotect(File.ReadAllBytes(CacheFilePath), null, 
+                                             DataProtectionScope.CurrentUser) 
+                                                : null);
+   }
+  }
+
+  // Triggered right after ADAL accessed the cache.
+  void AfterAccessNotification(TokenCacheNotificationArgs args)
+  {
+   // if the access operation resulted in a cache update
+   if (this.HasStateChanged)
+   {
+    lock (FileLock)
+    {
+     // reflect changes in the persistent store
+     File.WriteAllBytes(CacheFilePath, ProtectedData.Protect(this.Serialize(), 
+                        null, DataProtectionScope.CurrentUser));
+     // once the write operation took place, restore the HasStateChanged bit to false
+     this.HasStateChanged = false;
+    }
+   }
+  }
+ }
+
+```
+
+### Custom token cache serialization in Web applications / Web API
+In ASP.NET Web applications, the persistent cache can be very different, for instance by writing the tokens to a database. This can be tricky to do the right thing, for instance for encryption. You can have an example of such a cache by creating a new ASP.NET application with Visual Studio, setting the authentication to "work & school account", and checking the "directory read" checkbox. The resulting project will have some code for the cache. 
+
+For more details, see for instance the DbTokenCache class in [TodoListService/DAL/DbTokenCache.cs](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof/blob/master/TodoListService/DAL/DbTokenCache.cs) in the [active-directory-dotnet-webapi-onbehalfof](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof) sample on GitHub
