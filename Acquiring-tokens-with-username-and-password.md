@@ -5,7 +5,12 @@ In general Microsoft does not advice customers to use it as it's less secure tha
 
 For more information about why you want to avoid using this grant, you can, for instance read the following article which explains [why Microsoft is working to make passwords a thing of the past ](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/) 
 
-##### Getting a token with a username and password
-you can get a token with a username and password by calling the same override as for the integrated windows authentication. This method is not available part of the ``AuthenticationContext`` class, but as an ``AcquireTokenAsync`` extension method of the ``AuthenticationContextIntegratedAuthExtensions`` class. This extension method takes as a parameter, in addition to the resource and clientId of the public client application an instance of ``UserCredential``, which in fact is in the case os username/password an instance of ``UserPasswordCredential``
+##### Getting a token with a username and password (.NET Framework only)
+you can get a token with a username and password by calling the same override as for the integrated windows authentication. You need to instanciate a ``UserPasswordCredential``, and use the corresponding override of ``AcquireTokenAsync``:
+```CSharp
+result = await context.AcquireTokenAsync(resource, clientId, new UserPasswordCredential("john@contoso.com", johnsPassword));
 
+```
 ![image](https://user-images.githubusercontent.com/13203188/36141924-d61bb616-10a6-11e8-86de-9bcf8653bdcc.png)
+
+> Note that this method is not available part of the ``AuthenticationContext`` class, but as an ``AcquireTokenAsync`` extension method of the ``AuthenticationContextIntegratedAuthExtensions`` class. This extension method takes as a parameter, in addition to the resource and clientId of the public client application an instance of ``UserCredential``, which in fact is, in the case os username/password, an instance of ``UserPasswordCredential``.
