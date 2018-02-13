@@ -6,6 +6,7 @@ Welcome to the ADAL.NET wiki!
 1. Instantiate a [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD): a connection to Azure AD
 1. [Acquire a token](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquring-a-token-return-AuthenticationResult-and-possibly-UserInfo) for a user or the application itself. This returns an [AuthenticationResult](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquring-a-token-return-AuthenticationResult-and-possibly-UserInfo#authenticationresult-properties-in-adalnet) itself providing the [UserInfo](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquring-a-token-return-AuthenticationResult-and-possibly-UserInfo#userinfo) if the token is for a user.
 1. [Use an access token](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Using-the-acquired-token-to-call-a-protected-Web-API) to call a protected Web API
+1. Follow best practices for a robust enterprise ready application
 
 ### Details on all the ways to acquire tokens
 #### Acquiring tokens in **Public client applications** (Desktop/Mobile apps)
