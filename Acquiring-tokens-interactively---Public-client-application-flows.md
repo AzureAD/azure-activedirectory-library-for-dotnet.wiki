@@ -51,20 +51,28 @@ Except for .NET Core, which does not provide any user interaction, the parameter
 	- ``RefreshSession``: the web browser is displayed, and the token gets updated claims. If the logon cookies are available (in the embedded web view) the user won't be prompted for credentials, and the dialog will quickly disappear (there will be a flash).
 	- ``SelectAccount``: this shows a dialog containing the identities under which the user has currently sessions. The user can add other accounts.
          ![image](https://user-images.githubusercontent.com/13203188/36097187-19f6c310-0ffa-11e8-8378-92381932dd0b.png)
-	- **Never: [except on Android and iOS]: **does not prompt the user for credentials. If the token does not exist in the cache, or needs to be refreshed with UI, the call to AcquireTokenAsync will fail with an exception of type AdalException, with the following message: ```user_interaction_required: One of two conditions was encountered: 
-1. The PromptBehavior.Never flag was passed, but the constraint could not be honored, because user interaction was required. 
-2. An error occurred during a silent web authentication that prevented the http authentication flow from completing in a short enough time frame```
-Note that exceptions are described in detail in another page. 
+
+	- ``Never``: [except on Android and iOS]: does not prompt the user for credentials. 	  
+- ``CallerActivity`` [Android] or ``OwnerWindows`` [.NET 4.5] enable application developers to control what window/activity will be the parent of the authentication dialog. A developer might want to provide this parent information for UX reasons: to ensure that the dialog to appear centered on the parent window and over it.
+
+
+Note that:
+- If you use ``PromptBehavior = Never`` and the token does not exist in the cache, or needs to be refreshed with UI, the call to AcquireTokenAsync will fail with an exception of type AdalException, with the following message: 
+  ```
+  user_interaction_required: One of two conditions was encountered: 
+  1. The PromptBehavior.Never flag was passed, but the constraint could not be honored, because user interaction was required. 
+  2. An error occurred during a silent web authentication that prevented the http authentication flow from completing in a  short enough time frame
+  ```
 
 - The following table summarizes the prompt values which are sent to AAD depending on the specified ``PromptBehavior``. This information can be useful if you need to use fiddler to debug your application and understand what happens:
-**Prompt behavior**|**Value of the ***prompt=*** Query parameter**
-Auto|ADAL does a best effort, and therefore, if the token exists in the cache, no prompt will be sent to AAD. If a token needs to be refreshed, this will happen, and if the user needs to be signed-in, the prompt=login will be sent.
-Always|prompt=login
-RefreshSession|Prompt=refresh_session
-SelectAccount|Prompt=select_account
-Never|Prompt=attempt_none. The behavior is the same as prompt=none for managed users (in AAD). However, for federated users, AAD redirects to ADFS as it cannot determine in advance whether ADFS can login the user silently (i.e. via WIA) or not.
 
-- ``CallerActivity`` [Android] or ``OwnerWindows`` [.NET 4.5] enable application developers to control what window/activity will be the parent of the authentication dialog. A developer might want to provide this parent information for UX reasons: to ensure that the dialog to appear centered on the parent window and over it.
+  **Prompt behavior**|**Value of the ***prompt=*** Query parameter**
+  ----|-----
+  Auto|ADAL does a best effort, and therefore, if the token exists in the cache, no prompt will be sent to AAD. If a token needs to be refreshed, this will happen, and if the user needs to be signed-in, the prompt=login will be sent.
+  Always|prompt=login
+  RefreshSession|Prompt=refresh_session
+  SelectAccount|Prompt=select_account
+  Never|Prompt=attempt_none. The behavior is the same as prompt=none for managed users (in AAD). However, for federated users, AAD redirects to ADFS as it cannot determine in advance whether ADFS can login the user silently (i.e. via WIA) or not.
 
 ### Property specific to mobile platforms relative to the brokers
 On Android and iOS,``UseBroker`` specifies if the authentication should be delegated to a broker. On Android, users can install Microsoft Authenticator or Company portal which are brokers. If they do, they can benefit from device id and SSO between applications and the web applications. On iOS or Windows Phone, they can install Microsoft Authenticator. On Windows there is another broker which is not yet supported by our authentication libraries: WAM (Web Authentication Manager). 
