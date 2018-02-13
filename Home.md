@@ -1,4 +1,4 @@
-Welcome to the ADAL.NET wiki!
+ADAL.NET
 
 ### Getting started
 1. Why use [ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-supports-multiple-application-architectures,-and-multiple-platforms) ? for which application architectures? and which target OS?
