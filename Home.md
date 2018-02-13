@@ -15,7 +15,7 @@ Welcome to the ADAL.NET wiki!
       - Property specific to mobile platforms [relative to the brokers](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#property-specific-to-mobile-platforms-relative-to-the-brokers)
       - Properties specific to [iOS to fine grain control the UX](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#properties-of-platformparameter-specific-to-ios-to-fine-grain-control-the-ux)
       - Properties specific to [WinRT and UWP to use Corporate networks](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#properties-of-platformparameter-specific-to-winrt-and-uwp-corporate-network)
-  - ADAL.NET and its embedded browser
+  - For interactive authentication, ADAL.NET uses an [embedded browser](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-uses-an-embedded-web-browser)
   - AcquireTokenSilentAsync using the token cache (and refreshing silently)
   - AcquireTokenSilentAsync using Windows Integrated Authentication on Windows (Kerberos)
   - Leverage [Device Code Flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) to acquire tokens on devices without a Web browser
