@@ -31,8 +31,8 @@ Welcome to the ADAL.NET wiki!
   - Acquiring a token for the signed-in user by [authorization code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps) (in Web Apps)
 
 - Exceptions in ADAL.NET
-  - Exception types
-  - Handling exceptions
+  - [Exception types](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET)
+  - Best practices on handling ADAL.NET exceptions
 
 ### Advanced topics
 - Special case of applications using Broker on iOS and Android (Xamarin iOS and Android)
