@@ -13,3 +13,6 @@ result = await context.AcquireTokenAsync(resource, clientId,
                                          new UserCredential("john@contoso.com"));
 
 ```
+
+![image](https://user-images.githubusercontent.com/13203188/36141983-090a3836-10a7-11e8-8ddd-a5343aef54cd.png)
+
