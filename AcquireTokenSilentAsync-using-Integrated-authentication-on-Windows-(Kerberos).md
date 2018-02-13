@@ -16,3 +16,5 @@ result = await context.AcquireTokenAsync(resource, clientId,
 
 ![image](https://user-images.githubusercontent.com/13203188/36141983-090a3836-10a7-11e8-8ddd-a5343aef54cd.png)
 
+
+> Note that this method is not available part of the ``AuthenticationContext`` class, but as an ``AcquireTokenAsync`` extension method of the ``AuthenticationContextIntegratedAuthExtensions`` class. This extension method takes as a parameter, in addition to the resource and clientId of the public client application an instance of ``UserCredential``.
