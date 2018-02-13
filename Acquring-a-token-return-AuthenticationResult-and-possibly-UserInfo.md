@@ -1,4 +1,18 @@
-There are several ways of acquiring a token. They are detailed in the next pages. Some require user interactions through a web browser (on public client applications). Some don't require user interactions. In general the way to acquire a token is different depending on if the application is a public client application (Desktop / Mobile) or a confidential client application (Web App, Web API, daemon application like a windows service)
+### Acquiring a token: this depends on the kind of application
+There are many ways of acquiring a token. They are detailed in the next topics. Some require user interactions through a web browser. Some don't require any user interactions. 
+In general the way to acquire a token is different depending on if the application is a public client application (Desktop / Mobile) or a confidential client application (Web App, Web API, daemon application like a windows service)
+- Public client application:
+  - will often [acquire token interactively](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows), having the user sign-in. 
+  - But it's also possible application running on a Windows machine joint to a domain or to Azure AD, to [get a token silently for the user signed-in on the machine](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) (leveraging Windows Integrated Authentication). 
+  - On .NET framework applications, it's also possible (but not recommended) to [get a token with a Username and password](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password).
+  - Finally for applications running on devices which don't have a Web browser, it's possible to acquire a token through the [device code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) mechanism, which provides the user with a URL and a code. The user goes to web browser on another device, enters the code and signs-in, which has Azure AD get him/her a token back on the Web-browser-less device.
+
+- Confidential client applications will rather:
+  - Acquire token **for the application itself** ([client credential](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows)), and not for a user. This can be used for synching tools, or tools which process users in general, not a particular user. 
+  - In the case of Web Apps or Web APIs **calling another Web API in the name of the user**, using the [On Behalf Of flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki) (and still identifying the application itself with client credentials) to acquire a token based on some User assertion (SAML for instance, or a JWT token). This can be used for applications which need to access resources of a particular user.
+  - **For Web apps**, acquire tokens [by authorization code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps) after letting the user sign-in through the authorization request URL. This is typically the mechanism used by an open id connect application, which lets the user sign-in using Open ID connect, but then wants to access Web APIs for this particular user.
+
+- For both Public client and confidential client applications, ADAL.NET maintains a token cache, and applications can try to get a token from the cache first
 
 In all cases, methods to acquire tokens return an ``AuthenticationResult`` (or in the case of the async methods a ``Task<AuthenticationResult>``.
 
@@ -16,7 +30,7 @@ When the token is delivered in the name of a user, ``AuthenticationResult`` also
 ![image](https://user-images.githubusercontent.com/13203188/36094503-da76035a-0fee-11e8-915d-7a0be9f02546.png)
 
 ### UserInfo
-In ADAL.NET, the information about the user is exposed through the ``UserInfo`` class which exposes:
+In ADAL.NET, when the token is acquired for a given user, the information about the user is exposed through the ``UserInfo`` class which exposes:
 - The displayable id for the user (this can be an email address)
 - The user's family name
 - The user's given name (which can be an email address)
@@ -25,4 +39,4 @@ In ADAL.NET, the information about the user is exposed through the ``UserInfo`` 
 - The password expiration date for the user. This can be null
 - A unique ID (this is usually a GUID) for the user in the identity provider.
 
-The AuthenticationResult in ADAL.NET does not expose the resource for which the token was issued.
+The AuthenticationResult in ADAL.NET does not expose the resource for which the token was issued. This means you can use the token to get access to another resource (which might require user interaction, for instance to consent)
