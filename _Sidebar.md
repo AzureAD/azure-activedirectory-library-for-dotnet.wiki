@@ -8,13 +8,24 @@
 ##### Desktop/Mobile apps
 - [Acquiring a token interactively](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows)
   - [PlatformParameters](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#controlling-the-interactivity-with-the-user-with-platformparameters)
+- Acquiring tokens silently
+  - [Leveraging the token cache](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-a-cached-token)
+  - [Windows Integrated Authentication](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos))
+  - [Username/password](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password)
 - [Device Code Flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers)
 
 ##### Web apps/Web APIs/daemon apps
 - [Client credentials](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows)
+- [Client assertion](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows#clientassertion-in-adalnet)
+- [on behalf of](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki) (Service to service calls)
+- by [authorization code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps)
 
 ### Advanced topics
-- [Logging in ADAL.NET](Logging-in-ADAL.Net)
+- [Exception types](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET)
+- [using Broker on iOS and Android](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/leveraging-brokers-on-Android-and-iOS)
+- [Logging](Logging-in-ADAL.Net)
+- [Token Cache serialization](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Token-cache-serialization)
+- [User management](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/User-management)
 
 ### News
 - [Releases](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases)
@@ -23,5 +34,6 @@
 - [ADAL.NET Build & Run](ADAL-.NET-Build-&-Run)
 
 ### FAQ
+- [embedded browser](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-uses-an-embedded-web-browser)
 - [Q&A](ADAL-.NET-Q-&-A)
 - [About non_https_redirect_failed Exceptions](Understanding-'non_https_redirect_failed'-AdalServiceException)
