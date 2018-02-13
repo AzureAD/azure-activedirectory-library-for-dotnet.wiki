@@ -1,4 +1,4 @@
-Confidential client applications have specific flows to acquire tokens:
-- Acquire token for the application itself (client credential), and not for a user.
-- In the case of Web Apps or Web APIs calling another Web API in the name of the user, using the On Behalf Of flow (and still identifying the application itself with client credentials) to acquire a token based on some User assertion (SAML for instance, or a JWT token)
-- For Web apps, acquire tokens by authorization code after getting the authorization request URL.
+In addition to [acquiring cached tokens](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-a-cached-token), confidential client applications have specific flows to acquire tokens:
+- Acquire token *for the application itself* ([client credential](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows)), and not for a user.
+- In the case of Web Apps or Web APIs *calling another Web API in the name of the user*, using the [On Behalf Of flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki) (and still identifying the application itself with client credentials) to acquire a token based on some User assertion (SAML for instance, or a JWT token)
+- For Web apps, acquire tokens [by authorization code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps) after letting the user sign-in through the authorization request URL.
