@@ -11,7 +11,7 @@ July 11th, 2017 | ADAL v3.14.1 | [Adal.NET 3.14.1 released](https://azure.micros
 For previous releases, or intermediate releases, see [releases](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases)
 
 ## Documentation
-### Getting started
+### Introduction
 1. Why use [ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-supports-multiple-application-architectures-and-multiple-platforms) ? for which application architectures? and which target OS?
 1. Pre-requisite: [Register your application](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisite:-Register-your-application-with-Azure-Active-Directory) with Azure Active Directory
 1. Instantiate a [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext:-the-connection-to-Azure-AD): a connection to Azure AD
