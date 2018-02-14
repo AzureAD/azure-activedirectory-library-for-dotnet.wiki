@@ -8,7 +8,7 @@ Jan 30th, 2018 | ADAL v3.19.1 | blog coming | Simplified Azure AD certificate Ro
 October 11th, 2017 | ADAL v3.17.0 | [Adal.NET 3.17 released](https://azure.microsoft.com/en-us/blog/adal-net-3-17-0-released-2/) | Support for conditional access, help customers not using the APIs that don't make sense depending on the platform. Support for PromptBehavior.SelectAccount and full support for certificates on .NET 4.7
 July 11th, 2017 | ADAL v3.14.1 | [Adal.NET 3.14.1 released](https://azure.microsoft.com/en-us/blog/adal-net-3-14-1-released/) | Support of ClientAssertionCertificate in .NET Core platform
 
-For previous releases, or intermediate releases, see [releases](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases)
+For previous, or intermediate releases, see [releases](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases). See also [Semantic versioning - API change management]https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Semantic-versioning.-API-change-management) to understand changes in ADAL.NET public API
 
 ## Documentation
 ### Introduction
