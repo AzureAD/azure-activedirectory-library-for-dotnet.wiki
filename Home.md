@@ -55,7 +55,7 @@ For previous, or intermediate releases, see [releases](https://github.com/AzureA
 ## Samples
 
 ## FAQ
-- For interactive authentication, ADAL.NET uses an [embedded browser](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-uses-an-embedded-web-browser)
+- How ADAL.NET uses a browser for [interactive authentication](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-uses-an-embedded-web-browser)
 - [Q&A](ADAL-.NET-Q-&-A)
 - [About non_https_redirect_failed Exceptions](Understanding-'non_https_redirect_failed'-AdalServiceException)
 
