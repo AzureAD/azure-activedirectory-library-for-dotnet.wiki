@@ -1,14 +1,24 @@
-#### Exceptions in ADAL.NET
-![image](https://user-images.githubusercontent.com/13203188/36143172-a47651da-10aa-11e8-9457-34f21f5d9baa.png)
-
+### Exceptions in ADAL.NET
 ADAL.NET proposes 5 exception classes:
 - ``AdalException`` is used directly for exceptions which are local to the library (such as trying to call ``AcquireTokenSilent`` whereas there is nothing in the cache), or as a base class for service exceptions (see below). AdalException exposes one member named ``ErrorCode`` which values are the static members of the ``AdalError`` class
 - ``AdalSilentTokenAcquisitionException`` is thrown when a call to ``AcquireTokenSilentAsync`` fails. In this case the ErrorCode is ``AdalError.FailedToAcquireTokenSilently``
 - ``AdalUserMismatchException``
 - ``AdalServiceException`` provides a representation of the STS errors: along with the error code, the Http ``StatusCode`` is exposed, as well as the ``HttpResponseHeaders`` and ``ServiceErrorCodes``
-- Finally, ``AdalClaimChallengeException`` is an exception thrown by the service in case a resource requires more claims from the user (for instance 2-factors authentication). The ``Claims`` member contain some json fragment with the claims which are expected. The public client application receiving this exception needs to call ``AcquireTokenAsync`` passing these claims in the optional claim parameters. If the exception is received in a Web API (for instance in the context of an OAuth 2.0 On-behalf-of flow), it needs to be surfaced back to the public client application one way or another, so that this one can call AcquireTokenAsync with the right claims. More details are provided in the [Developer Guidance for Azure Active Directory Conditional Access](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer). It's also illustrated in the [active-directory-dotnet-webapi-onbehalfof-ca](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca) sample (See the [AccessCaApiController.cs lines 92 to 96](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca/blob/master/TodoListService/Controllers/AccessCaApiController.cs))
+- Finally, ``AdalClaimChallengeException`` is an exception thrown by the service in case a resource requires more claims from the user (for instance 2-factors authentication).
+
+![image](https://user-images.githubusercontent.com/13203188/36143172-a47651da-10aa-11e8-9457-34f21f5d9baa.png)
+
+### Handling AdalClaimChallengeException
+#### Principle
+ The ``Claims`` member of ``AdalClaimChallengeException`` contains some json fragment with the claims which are expected. - when this exception is received by a public client application, the application needs to call ``AcquireTokenAsync`` passing these claims in the optional claim parameters. 
+- If the exception is received in a Web API (for instance in the context of an OAuth 2.0 On-behalf-of flow), it needs to be surfaced back to the public client application one way or another, so that this one can call AcquireTokenAsync with the right claims. 
+More details are provided in the [Developer Guidance for Azure Active Directory Conditional Access](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer).
+
+#### Sample
+ Handling Claim challenge exception is illustrated in the [active-directory-dotnet-webapi-onbehalfof-ca](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca) sample (See the [AccessCaApiController.cs lines 92 to 96](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca/blob/master/TodoListService/Controllers/AccessCaApiController.cs))
 We mentioned the ``AdalError`` class which contains all the error codes.
 
+### How to handle errors, depending on AdalError
 ![image](https://user-images.githubusercontent.com/13203188/36143242-d61fbd70-10aa-11e8-847d-cf1f41418bbe.png)
 
 Adal Error|Associated ADAL.NET Error message|Possible action to fix?
