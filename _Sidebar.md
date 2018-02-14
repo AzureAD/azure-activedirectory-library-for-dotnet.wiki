@@ -41,4 +41,5 @@
 - [About non_https_redirect_failed Exceptions](Understanding-'non_https_redirect_failed'-AdalServiceException)
 
 ### Other resources
+- [ADAL.NET reference documentation](https://docs.microsoft.com/active-directory/adal/microsoft.identitymodel.clients.activedirectory)
 - [Azure AD Developer guide](https://aka.ms/aaddev)
