@@ -3,7 +3,7 @@ ADAL.NET (Microsoft.IdentityModel.Clients.ActiveDirectory) is an authentication 
 ## Roadmap
  Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
-*future* | *ADAL v3.2* |  | *Common cache format for ADAL.NET and MSAL.NET so that you can upgrade your applications to MSAL.NET and keep the SSO state*
+*future* | *ADAL v3.20* |  | *Common cache format for ADAL.NET and MSAL.NET so that you can upgrade your applications to MSAL.NET and keep the SSO state*
 Jan 30th, 2018 | ADAL v3.19.1 | blog coming | Simplified Azure AD certificate Rollup, fixes SSO issues with brokers, [compliance with GDPR](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Logging-in-ADAL.Net#new-way-of-logging-controlling-pii-adalnet--318) 
 October 11th, 2017 | ADAL v3.17.0 | [Adal.NET 3.17 released](https://azure.microsoft.com/en-us/blog/adal-net-3-17-0-released-2/) | Support for conditional access, help customers not using the APIs that don't make sense depending on the platform. Support for PromptBehavior.SelectAccount and full support for certificates on .NET 4.7
 July 11th, 2017 | ADAL v3.14.1 | [Adal.NET 3.14.1 released](https://azure.microsoft.com/en-us/blog/adal-net-3-14-1-released/) | Support of ClientAssertionCertificate in .NET Core platform
