@@ -22,6 +22,7 @@ Acquiring a token interactively in ADAL.NET is done by calling certain overrides
  
 ![image](https://user-images.githubusercontent.com/13203188/36096273-f9a2ea5c-0ff5-11e8-81a7-058114a3ed60.png)
 
+### Overrides of AcquireTokenAsync
 Acquiring a token interactively with ADAL.NET requires to pass:
 - The ``resource`` for which you want an access token. Here you can pass either the Resource URI of a Web API, or the clientId of the target Web API. Both work, but it's important to realize that the token will contain the resource as requested (audience), and therefore the form to use is the one accepted by the Web API.
 - The ``clientId`` parameter is the clientId/applicationId of the public client application.
@@ -34,7 +35,11 @@ Acquiring a token interactively with ADAL.NET requires to pass:
   - The idea is that a previous call was successfully made to ``AcquireTokenAsync``, and the access token from the ``AuthenticationResult`` was used to access a Web API, but this Web API realized that it needed more claims about the user, that is more evidence of his/her identity (for instance it needed the user to do two factor authentication). At that moment, ADAL.NET throws an ``AdalClaimChallengeException``, which contains a ``Claims`` property. The client application must then call again AcquireTokenAsync passing as a ``Claim`` parameter the value of the Claims property from the AdalClaimChallengeException. 
   - This scenario is explained in details in the [Conditional Access](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer) article. 
   - There is also a sample in github illustrating it for ADAL.NET: [https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca) 
-  > Note that the override of AcquireTokenAsync taking a claim parameter does not even try to hit the cache, it's necessarily interactive. The reason is the token in the cache does not have the right claims (otherwise an AdalClaimChallengeException would not have been thrown), so there is no need looking at the cache
+
+### All overrides but one try to get token from the cache first
+Most overrides of AcquireTokenAsync, will try to get a token from the cache before presenting the interactive UI.
+
+There is one notable exception: the override of AcquireTokenAsync taking a ``claim`` parameter. It does not even try to hit the cache, it's necessarily interactive. The reason is the token in the cache does not have the right claims (otherwise an AdalClaimChallengeException would not have been thrown), so there is no need looking at the cache
 
 ## Controlling the interactivity with the user with PlatformParameters
 The interactive overrides of AcquireTokenAsync take an instance of PlatformParameter. This is a class which is different depending on the platforms, it's used to control the interaction of ADAL.NET with the user, and also, in the platform supporting it with the broker.
