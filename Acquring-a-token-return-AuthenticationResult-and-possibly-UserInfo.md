@@ -13,7 +13,7 @@ In general the way to acquire a token is different depending on if the applicati
   - In the case of Web Apps or Web APIs **calling another Web API in the name of the user**, using the [On Behalf Of flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki) (and still identifying the application itself with client credentials) to acquire a token based on some User assertion (SAML for instance, or a JWT token). This can be used for applications which need to access resources of a particular user.
   - **For Web apps**, acquire tokens [by authorization code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps) after letting the user sign-in through the authorization request URL. This is typically the mechanism used by an open id connect application, which lets the user sign-in using Open ID connect, but then wants to access Web APIs for this particular user.
 
-- For both Public client and confidential client applications, ADAL.NET maintains a token cache, and applications can try to get a token from the cache first
+- For both Public client and confidential client applications, ADAL.NET maintains a token cache, and applications can [try to get a token from the cache](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-a-cached-token) first
 
 In all cases, methods to acquire tokens return an ``AuthenticationResult`` (or in the case of the async methods a ``Task<AuthenticationResult>``.
 
