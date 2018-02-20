@@ -1,7 +1,11 @@
+## Personal Identifiable Information (PII) & Organizational Identifiable Information (OII)
+By default, ADAL.NET logging, from ADAL.NET 3.18, does not capture or log any PII or OII. The library allows you to turn this on. By turning on PII or OII, the app takes responsibility for safely handling highly-sensitive data and complying with any regulatory requirements.
+
+## Logging
 When you want to diagnose your application, and in particular the authentication part, you can enable logging. The way to do it is different depending on if you are using ADAL.NET before version 3.18, or after.
 ![Types involved in Logging in ADAL.Net](https://user-images.githubusercontent.com/13203188/35822254-ebe80180-0aab-11e8-9945-1e3c8fb641e1.png)
 
-## Legacy way of logging (ADAL < 3.18)
+### Legacy way of logging (ADAL < 3.18)
 In ADAL.NET before ADAL.NET 3.18, to log information, you need to create a class implementing the ``IAdalLogCallback`` interface. This interface has only one method, Log, which takes as parameters:
 - The ``LogLevel`` enumeration (Information, Verbose, Warning, Error)
 - The message to log
@@ -37,7 +41,7 @@ class MyLogger : IAdalLogCallback
  }
 ```
 
-## New way of logging, controlling PII (ADAL.Net > 3.18)
+### New way of logging, controlling PII (ADAL.Net > 3.18)
 Now, if you really need/want to log PII to help you with debugging, you can leverage another mechanism which disables the first one:
 - You can also subscribe to every message (including the ones filtered out because they contain PII information), by setting the ``LogCallback`` delegate of ``LoggerCallbackHandler``. You will be told by the ``containsPii`` parameter, if a message contains PII or not. Note that using ``LogCallback`` will disable logging the messages through the ``LoggerCallbackHandler.Callback`` property.
 - When you set the ``LogCallback`` property of the ``LoggerCallbackHandler`` static class, you can also control if you want to log PII or not by settting the ``PiiLoggingEnabled`` property. By default, this Boolean is set to false (still to help you being GDPR compliant). If you set it to true, messages will be logged twice (one which does not contain PII, for which ``containsPii`` will be false), and the second which will contain PII (and for which ``containsPii`` will be true)
