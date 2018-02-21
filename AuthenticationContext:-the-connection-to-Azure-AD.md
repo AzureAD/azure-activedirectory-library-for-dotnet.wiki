@@ -60,9 +60,10 @@ TokenCache tokenCache = DeserializeTokenCache();
 // Setting the authority
 string authority;
 var cacheElements = tokenCache.ReadItems();
+var authorities = cacheElements.Select(ce => ce.Authority).Distinct();
 if (cacheElements.Any())
 {
-    authority = cacheElements.First().Authority;
+    authority = ChooseAuthority(authorities);
 }
 else
 {
@@ -80,7 +81,7 @@ AuthenticationResult authenticationResult = await authenticationContext.AcquireT
 if (authority == commonAuthority)
 {
     // We now know the tenant (it's in authenticationResult.Authority
-    authenticationContext = new AuthenticationContext(authenticationResult.Authority);
+    authenticationContext = new AuthenticationContext(authenticationResult.Authority, tokenCache);
 }
 ```
 
