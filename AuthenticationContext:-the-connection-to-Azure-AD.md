@@ -28,6 +28,23 @@ The *authority* needs to be set to the URL to the STS. Examples of valid authori
 
 > Note that the authority might also be an Azure AD B2C tenant, but ADAL does not support B2C. 
 
+### Case of multi-tenant applications with a persistant cache
+In the case of multi-tenant application the instanciation of the AuthenticationContext is done in the following way:
+```CSharp
+var authenticationContext = new AuthenticationContext("https://login.microsoftonline.com/common");
+var authenticationResult = authenticationContext.AcquireTokenAsync( .... );
+```
+
+however, if you do only that, next time you call AcquireTokenSilentAsync, the cache won't be hit as you got an access token and a refresh token for the real tenant Id, and it was cached, whereas here you are requesting it for common.
+
+The right  pattern to use in multi-tenant applications is to create a new AuthenticationContext with the authority containing the real tenant ID:
+```CSharp
+var authenticationContext = new AuthenticationContext("https://login.microsoftonline.com/common");
+var authenticationResult = authenticationContext.AcquireTokenAsync( .... );
+
+// same authenticationContext
+authenticationContext = new AuthenticationContext(authenticationResult.Authority);
+```
 ### Advanced note: Server driven aliases of authorities (ADAL.NET >= 3.18)
 In the past, the Azure AD authority URL used to be https://login.windows.net. It has then changed to https://login.microsoftonline.com. Of course, there are still applications (for instance Office) which use the old base URL, whereas others use the new base URL. Azure AD maintains a dictionary of authority aliases and will both automatically redirect your application to https://login.microsoftonline.com and provide the same tokens for the aliases. 
 This redirection had, in past versions of ADAL, the effect of triggering un-necessary sign-ins for users - multiple authentication prompts, possibly within the same application, and "islands of SSO" effects when multiple applications were involved. The root cause of this behavior is that the ADAL libraries were using the authority URL passed in the AuthenticationContext constructor as a key for the token cache and were not aware of this aliasing. 
