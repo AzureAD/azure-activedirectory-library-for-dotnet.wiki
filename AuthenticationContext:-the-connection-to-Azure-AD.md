@@ -63,7 +63,7 @@ var cacheElements = tokenCache.ReadItems();
 var authorities = cacheElements.Select(ce => ce.Authority).Distinct();
 if (cacheElements.Any())
 {
-    authority = ChooseAuthority(authorities);
+    authority = authorities.First();
 }
 else
 {
