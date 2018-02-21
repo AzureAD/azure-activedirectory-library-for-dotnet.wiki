@@ -29,13 +29,13 @@ The *authority* needs to be set to the URL to the STS. Examples of valid authori
 > Note that the authority might also be an Azure AD B2C tenant, but ADAL does not support B2C. 
 
 ### Case of multi-tenant applications 
-In the case of multi-tenant application the instanciation of the AuthenticationContext is done in the following way:
+In the case of a multi-tenant application, the instanciation of the AuthenticationContext is done in the following way:
 ```CSharp
 var authenticationContext = new AuthenticationContext("https://login.microsoftonline.com/common");
 var authenticationResult = authenticationContext.AcquireTokenAsync( .... );
 ```
 
-however, if you do only that, next time you call AcquireTokenSilentAsync, the cache won't be hit as you got an access token and a refresh token for the real tenant Id, and it was cached, whereas here you are requesting it for common.
+however, if you do only that, next time you call ``AcquireTokenSilentAsync``, the cache won't be hit as you got an access token and a refresh token for the real tenant Id, and it was cached, whereas here you are requesting it for common.
 The right  pattern to use in multi-tenant applications is to create a new AuthenticationContext with the authority containing the real tenant ID. In practice this is different depending on the platforms, as the mobile platforms offer a default cache serialization, whereas .NET Framework and .NET core don't. See [Token cache serialization](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Token-cache-serialization)
 
 #### Multi-tenant applications on UWP, Xamarin.iOS or Xamarin.Android
@@ -63,7 +63,7 @@ var cacheElements = tokenCache.ReadItems();
 var authorities = cacheElements.Select(ce => ce.Authority).Distinct();
 if (cacheElements.Any())
 {
-    authority = authorities.First();
+    authority = authorities.First(); // or choose one ?
 }
 else
 {
