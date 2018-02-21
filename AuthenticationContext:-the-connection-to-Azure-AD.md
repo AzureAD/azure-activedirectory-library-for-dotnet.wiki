@@ -28,7 +28,7 @@ The *authority* needs to be set to the URL to the STS. Examples of valid authori
 
 > Note that the authority might also be an Azure AD B2C tenant, but ADAL does not support B2C. 
 
-### Case of multi-tenant applications with a persistant cache
+### Case of multi-tenant applications 
 In the case of multi-tenant application the instanciation of the AuthenticationContext is done in the following way:
 ```CSharp
 var authenticationContext = new AuthenticationContext("https://login.microsoftonline.com/common");
@@ -36,15 +36,54 @@ var authenticationResult = authenticationContext.AcquireTokenAsync( .... );
 ```
 
 however, if you do only that, next time you call AcquireTokenSilentAsync, the cache won't be hit as you got an access token and a refresh token for the real tenant Id, and it was cached, whereas here you are requesting it for common.
+The right  pattern to use in multi-tenant applications is to create a new AuthenticationContext with the authority containing the real tenant ID. In practice this is different depending on the platforms, as the mobile platforms offer a default cache serialization, whereas .NET Framework and .NET core don't. See [Token cache serialization](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Token-cache-serialization)
 
-The right  pattern to use in multi-tenant applications is to create a new AuthenticationContext with the authority containing the real tenant ID:
+#### Multi-tenant applications on UWP, Xamarin.iOS or Xamarin.Android
 ```CSharp
 var authenticationContext = new AuthenticationContext("https://login.microsoftonline.com/common");
 var authenticationResult = authenticationContext.AcquireTokenAsync( .... );
 
-// same authenticationContext
+// set the same authenticationContext variable. This time the app knows the tenant
 authenticationContext = new AuthenticationContext(authenticationResult.Authority);
 ```
+
+#### Multi-tenant applications for .NET Framework and .NET Core
+In the case of .NET Framework and .NET Core applications, assuming you wrote a method named ``DeserializeCache`` to deserialize the token cache (as explained in [Token cache serialization](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Token-cache-serialization)), the pattern is the following:
+```CSharp
+// Case of multi-tenant applications. We don't know yet what will be the tenant.
+string commonAuthority = "https://login.microsoftonline.com/common";
+
+// In the case you deserialize the token cache, you can already instanciate the authority based on the
+// authority of the previously cached token
+TokenCache tokenCache = DeserializeTokenCache();
+
+// Setting the authority
+string authority;
+var cacheElements = tokenCache.ReadItems();
+if (cacheElements.Any())
+{
+    authority = cacheElements.First().Authority;
+}
+else
+{
+    authority = commonAuthority;
+}
+
+// Instanciate the cache with the right authority
+AuthenticationContext authenticationContext = new AuthenticationContext(authority, tokenCache);
+
+// Acquire a token
+AuthenticationResult authenticationResult = await authenticationContext.AcquireTokenAsync("", (ClientAssertion)null);
+
+// Case where there was no cached token. the authority is still the common authority. We need to
+// re-instanciate an AuthenticationContext with the real (tenanted) authority
+if (authority == commonAuthority)
+{
+    // We now know the tenant (it's in authenticationResult.Authority
+    authenticationContext = new AuthenticationContext(authenticationResult.Authority);
+}
+```
+
 ### Advanced note: Server driven aliases of authorities (ADAL.NET >= 3.18)
 In the past, the Azure AD authority URL used to be https://login.windows.net. It has then changed to https://login.microsoftonline.com. Of course, there are still applications (for instance Office) which use the old base URL, whereas others use the new base URL. Azure AD maintains a dictionary of authority aliases and will both automatically redirect your application to https://login.microsoftonline.com and provide the same tokens for the aliases. 
 This redirection had, in past versions of ADAL, the effect of triggering un-necessary sign-ins for users - multiple authentication prompts, possibly within the same application, and "islands of SSO" effects when multiple applications were involved. The root cause of this behavior is that the ADAL libraries were using the authority URL passed in the AuthenticationContext constructor as a key for the token cache and were not aware of this aliasing. 
