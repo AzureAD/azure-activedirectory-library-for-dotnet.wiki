@@ -73,7 +73,7 @@ else
 AuthenticationContext authenticationContext = new AuthenticationContext(authority, tokenCache);
 
 // Acquire a token
-AuthenticationResult authenticationResult = await authenticationContext.AcquireTokenAsync("", (ClientAssertion)null);
+AuthenticationResult authenticationResult = await authenticationContext.AcquireTokenAsync(...);
 
 // Case where there was no cached token. the authority is still the common authority. We need to
 // re-instanciate an AuthenticationContext with the real (tenanted) authority
