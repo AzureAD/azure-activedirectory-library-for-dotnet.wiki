@@ -42,7 +42,7 @@ The right  pattern to use in multi-tenant applications is to create a new Authen
 
 ```CSharp
 // Case where the application does not know yet which tenant to use yet.
-// 1. Instanciate the cache with the right authority
+// 1. Instantiate the cache with the right authority
 string commonAuthority = "https://login.microsoftonline.com/common";
 AuthenticationContext authenticationContext = new AuthenticationContext(commonAuthority);
 
@@ -54,7 +54,7 @@ if (authorities.Any())
 {
     // 3. Pick an authority. Note that some applications even handle multiple authorities
     // (think of mail apps for several accounts for instance). In that case they could even 
-    // instanciate several authenticaiton contexts and get tokens for each
+    // instantiate several authenticaiton contexts and get tokens for each
     string authority = authorities.First(); // for instance
     authenticationContext = new AuthenticationContext(authority);
 }
@@ -63,7 +63,7 @@ if (authorities.Any())
 AuthenticationResult authenticationResult = await authenticationContext.AcquireTokenAsync(...);
 
 // 4. In the case where there was no cached tokens yet, we did not do 3). The authority is still the common authority. 
-// We need to re-instanciate an AuthenticationContext with the real (tenanted) authority
+// We need to re-instantiate an AuthenticationContext with the real (tenanted) authority
 if (authenticationContext.Authority == commonAuthority)
 {
     // We now know the tenant (it's in authenticationResult.Authority
