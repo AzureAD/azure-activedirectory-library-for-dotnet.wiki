@@ -17,9 +17,9 @@ The following tables summarizes the ways available to acquire tokens in public c
 Operating System | Library Platform | Kind of App | [Interactive]((https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows)) Auth | [WIA](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) | [U/P](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password) | [Device Code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers)
 -- | -------- | --- | ----------  | --- | --- | ----------------- 
 Windows desktop	| .NET Framework | Desktop (WPF, Windows.Forms, Console) | Y | Y | Y | (Y)
-Windows 10	| UWP	| Desktop / Mobile	| Y	| Y	| 	
-Windows 8.1	| Win RT	| Desktop	| Y	| Y	| 	
-Windows Phone 8.1	| Win RT	| Mobile	| Y	| Y		
+Windows 10	| UWP	| Store app	| Y	| Y	| 	
+Windows 8.1	| Win 8.1 Store App| Desktop	| Y	| Y	| 	
+Windows Phone 8.1	| Phone Store App	| Mobile	| Y	| Y		
 Android	| Xamarin Android	| Mobile	| Y	| 	| 	
 iOS	| Xamarin iOS	| Mobile	| Y	| 	| 	| 
 Mac OS, Linux, Windows	| .NET Core	| Console	| N/C	| 	| 	| Y
