@@ -34,8 +34,8 @@ The following table summarizes the ways available to acquire tokens in confident
 Operating System | Library Platform | Kind of App | [Client Credential](Client-credential-flows) | [On behalf of](Service-to-service-calls-on-behalf-of-the-user) | [Auth Code](Acquiring-tokens-with-authorization-codes-on-web-apps)
  -- | -------- | --- | ----------  | --- | --- 
 Windows	| .NET Framework | Web App | Y | | Y
-Windows | .NET Framework | Web API | Y | Y | 	
 Windows, MacOS, Linux | (ASP).NET Core | Web APP | Y | | Y | 	
+Windows | .NET Framework | Web API | Y | Y | 	
 Windows, MacOS, Linux | (ASP).NET Core | Web API | Y | Y | 	
 
 ### AuthenticationResult properties in ADAL.NET 
