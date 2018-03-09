@@ -1,0 +1,1 @@
+See [Acquiring-a-token-return-AuthenticationResult-and-possibly-UserInfo](Acquiring-a-token-return-AuthenticationResult-and-possibly-UserInfo)
