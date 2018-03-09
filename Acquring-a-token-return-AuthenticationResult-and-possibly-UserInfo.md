@@ -12,28 +12,30 @@ For both Public client and confidential client applications, ADAL.NET maintains 
 - On .NET framework applications, it's also possible (but not recommended) to [get a token with a Username and password](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password) (U/P).
 - Finally for applications running on devices which don't have a Web browser, it's possible to acquire a token through the [device code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers) (Device Code) mechanism, which provides the user with a URL and a code. The user goes to web browser on another device, enters the code and signs-in, which has Azure AD get him/her a token back on the Web-browser-less device.
 
-The following tables summarizes the ways available to acquire tokens in public client applications depending on the Operating system, and therefore the chosen platform, and the kind of application.
+The following table summarizes the ways available to acquire tokens in public client applications depending on the Operating system, and therefore the chosen platform, and the kind of application.
 
 Operating System | Library Platform | Kind of App | [Interactive]((https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows)) Auth | [WIA](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) | [U/P](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password) | [Device Code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers)
 -- | -------- | --- | ----------  | --- | --- | ----------------- 
 Windows desktop	| .NET Framework | Desktop (WPF, Windows.Forms, Console) | Y | Y | Y | (Y)
 Windows 10	| UWP	| Store app	| Y	| Y	| 	
-Windows 8.1	| Win 8.1 Store App| Desktop	| Y	| Y	| 	
-Windows Phone 8.1	| Phone Store App	| Mobile	| Y	| Y		
+Windows 8.1	| WinRT | Win 8.1 Store App | Y	| Y	| 	
+Windows Phone 8.1	|  WinRT | Win 8.1 Phone Store App | Y	| Y		
 Android	| Xamarin Android	| Mobile	| Y	| 	| 	
 iOS	| Xamarin iOS	| Mobile	| Y	| 	| 	| Y (iOT)
 Mac OS, Linux, Windows	| .NET Core	| Console	| N/C	| 	| 	| Y
 
-
-
 #### Confidential client applications will rather:
-- Acquire token **for the application itself** ([client credential](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows)), and not for a user. This can be used for synching tools, or tools which process users in general, not a particular user. 
-- In the case of Web Apps or Web APIs **calling another Web API in the name of the user**, using the [On Behalf Of flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki) (and still identifying the application itself with client credentials) to acquire a token based on some User assertion (SAML for instance, or a JWT token). This can be used for applications which need to access resources of a particular user.
-- **For Web apps**, acquire tokens [by authorization code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps) after letting the user sign-in through the authorization request URL. This is typically the mechanism used by an open id connect application, which lets the user sign-in using Open ID connect, but then wants to access Web APIs for this particular user.
+- Acquire token **for the application itself** ([client credential](Client-credential-flows)), and not for a user. This can be used for synching tools, or tools which process users in general, not a particular user. 
+- In the case of Web Apps or Web APIs **calling another Web API in the name of the user**, using the [On Behalf Of flow](Service-to-service-calls-on-behalf-of-the-user) (and still identifying the application itself with client credentials) to acquire a token based on some User assertion (SAML for instance, or a JWT token). This can be used for applications which need to access resources of a particular user.
+- **For Web apps**, acquire tokens [by authorization code](Acquiring-tokens-with-authorization-codes-on-web-apps) after letting the user sign-in through the authorization request URL. This is typically the mechanism used by an open id connect application, which lets the user sign-in using Open ID connect, but then wants to access Web APIs for this particular user.
 
-Public client applications
+The following table summarizes the ways available to acquire tokens in confidential client applications depending on the Operating system, and therefore the chosen platform, and the kind of application.
 
-
+Operating System | Library Platform | Kind of App | [Client Credential](Client-credential-flows) | [On behalf of](Service-to-service-calls-on-behalf-of-the-user) | [Auth Code](Acquiring-tokens-with-authorization-codes-on-web-apps) -- | -------- | --- | ----------  | --- | --- 
+Windows	| .NET Framework | Web App | Y | | Y
+Windows | .NET Framework | Web API | Y | Y | 	
+Windows, MacOS, Linux | (ASP).NET Core | Web APP | Y | | Y | 	
+Windows, MacOS, Linux | (ASP).NET Core | Web API | Y | Y | 	
 
 ### AuthenticationResult properties in ADAL.NET 
 In all cases above, methods to acquire tokens return an ``AuthenticationResult`` (or in the case of the async methods a ``Task<AuthenticationResult>``.
