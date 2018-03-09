@@ -18,9 +18,10 @@ For both Public client and confidential client applications, ADAL.NET maintains 
 - **For Web apps**, acquire tokens [by authorization code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps) after letting the user sign-in through the authorization request URL. This is typically the mechanism used by an open id connect application, which lets the user sign-in using Open ID connect, but then wants to access Web APIs for this particular user.
 
 Public client applications
-OS	| Platform	| App	| Interactive	| WIA	| U/P	| Device code flow
---- | ---  | ---  | ---  | ---  | --- 	| --- 
-Windows desktop	| .NET Framework	| Desktop (WPF, Windows.Forms, Console)	| Y	| Y	| Y	| (Y)
+
+OS | Platform | App | Interactive | WIA | U/P | Device code flow
+-- | -------- | --- | ----------  | --- | --- | ----------------- 
+Windows desktop	| .NET Framework | Desktop (WPF, Windows.Forms, Console) | Y | Y | Y | (Y)
 Windows 10	| UWP	| Desktop / Mobile	| Y	| Y	| 	
 Windows 8.1	| Win RT	| Desktop	| Y	| Y	| 	
 Windows Phone 8.1	| Win RT	| Mobile	| Y	| Y		
