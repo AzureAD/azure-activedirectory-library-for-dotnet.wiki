@@ -14,7 +14,7 @@ For both Public client and confidential client applications, ADAL.NET maintains 
 
 The following table summarizes the ways available to acquire tokens in public client applications depending on the Operating system, and therefore the chosen platform, and the kind of application.
 
-Operating System | Library Platform | Kind of App | [Interactive]((https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows)) Auth | [WIA](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) | [U/P](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password) | [Device Code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers)
+Operating System | Library Platform | Kind of App | [Interactive]((Acquiring-tokens-interactively---Public-client-application-flows)) Auth | [WIA](AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) | [U/P](Acquiring-tokens-with-username-and-password) | [Device Code](Device-profile-for-devices-without-web-browsers)
 -- | -------- | --- | ----------  | --- | --- | ----------------- 
 Windows desktop	| .NET Framework | Desktop (WPF, Windows.Forms, Console) | Y | Y | Y | (Y)
 Windows 10	| UWP	| Store app	| Y	| Y	| 	
@@ -31,7 +31,8 @@ Mac OS, Linux, Windows	| .NET Core	| Console	| N/C	| 	| 	| Y
 
 The following table summarizes the ways available to acquire tokens in confidential client applications depending on the Operating system, and therefore the chosen platform, and the kind of application.
 
-Operating System | Library Platform | Kind of App | [Client Credential](Client-credential-flows) | [On behalf of](Service-to-service-calls-on-behalf-of-the-user) | [Auth Code](Acquiring-tokens-with-authorization-codes-on-web-apps) -- | -------- | --- | ----------  | --- | --- 
+Operating System | Library Platform | Kind of App | [Client Credential](Client-credential-flows) | [On behalf of](Service-to-service-calls-on-behalf-of-the-user) | [Auth Code](Acquiring-tokens-with-authorization-codes-on-web-apps)
+ -- | -------- | --- | ----------  | --- | --- 
 Windows	| .NET Framework | Web App | Y | | Y
 Windows | .NET Framework | Web API | Y | Y | 	
 Windows, MacOS, Linux | (ASP).NET Core | Web APP | Y | | Y | 	
