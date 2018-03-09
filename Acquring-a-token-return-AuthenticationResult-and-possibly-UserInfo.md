@@ -21,7 +21,7 @@ Windows 10	| UWP	| Store app	| Y	| Y	|
 Windows 8.1	| Win 8.1 Store App| Desktop	| Y	| Y	| 	
 Windows Phone 8.1	| Phone Store App	| Mobile	| Y	| Y		
 Android	| Xamarin Android	| Mobile	| Y	| 	| 	
-iOS	| Xamarin iOS	| Mobile	| Y	| 	| 	| 
+iOS	| Xamarin iOS	| Mobile	| Y	| 	| 	| Y (iOT)
 Mac OS, Linux, Windows	| .NET Core	| Console	| N/C	| 	| 	| Y
 
 
