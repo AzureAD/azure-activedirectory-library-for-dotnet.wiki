@@ -19,6 +19,7 @@ For both Public client and confidential client applications, ADAL.NET maintains 
 
 Public client applications
 OS	| Platform	| App	| Interactive	| WIA	| U/P	| Device code flow
+--- | ---  | ---  | ---  | ---  | --- 	| --- 
 Windows desktop	| .NET Framework	| Desktop (WPF, Windows.Forms, Console)	| Y	| Y	| Y	| (Y)
 Windows 10	| UWP	| Desktop / Mobile	| Y	| Y	| 	
 Windows 8.1	| Win RT	| Desktop	| Y	| Y	| 	
