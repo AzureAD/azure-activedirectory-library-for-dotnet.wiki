@@ -15,7 +15,7 @@ For both Public client and confidential client applications, ADAL.NET maintains 
 ##### summary for public client applications
 The following table summarizes the ways available to acquire tokens in public client applications depending on the Operating system, and therefore the chosen platform, and the kind of application.
 
-Operating System | Library Platform | Kind of App | [Interactive]((Acquiring-tokens-interactively---Public-client-application-flows)) Auth | [WIA](AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) | [U/P](Acquiring-tokens-with-username-and-password) | [Device Code](Device-profile-for-devices-without-web-browsers)
+Operating System | Library Platform | Kind of App | [Interactive](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows) Auth | [WIA](AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos)) | [U/P](Acquiring-tokens-with-username-and-password) | [Device Code](Device-profile-for-devices-without-web-browsers)
 -- | -------- | --- | ----------  | --- | --- | ----------------- 
 Windows desktop	| .NET Framework | Desktop (WPF, Windows.Forms, Console) | Y | Y | Y | (Y)
 Windows 10	| UWP	| Store app	| Y	| Y	| 	
