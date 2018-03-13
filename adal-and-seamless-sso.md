@@ -3,5 +3,5 @@ Azure Active Directory Seamless Single Sign-On (Azure AD Seamless SSO) automatic
 More details are available in the [Azure Active Directory Seamless Single Sign-On](https://docs.microsoft.com/en-us/azure/active-directory/connect/active-directory-aadconnect-sso) article
 
 ## Which versions of ADAL work with Azure ADD Seamless SSO?
-- For a desktop/mobile application (public client application), the override to use in Adal to benefit from Seamless SSO is the [Windows Integrated Authentication(AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos))
+- For a desktop/mobile application (public client application), the override to use in Adal to benefit from Seamless SSO is the [Windows Integrated Authentication](AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos))
 - Seamless SSO works with versions of ADAL later than 3.18.
