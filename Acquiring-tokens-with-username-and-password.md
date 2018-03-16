@@ -14,3 +14,8 @@ result = await context.AcquireTokenAsync(resource, clientId, new UserPasswordCre
 ![image](https://user-images.githubusercontent.com/13203188/36141924-d61bb616-10a6-11e8-86de-9bcf8653bdcc.png)
 
 > Note that this method is not available part of the ``AuthenticationContext`` class, but as an ``AcquireTokenAsync`` extension method of the ``AuthenticationContextIntegratedAuthExtensions`` class. This extension method takes as a parameter, in addition to the resource and clientId of the public client application an instance of ``UserCredential``, which in fact is, in the case os username/password, an instance of ``UserPasswordCredential``.
+
+### Samples illustrating acquiring tokens with ADAL by username/password
+Sample  | Description
+------- | -----------
+[active-directory-dotnet-native-headless](https://github.com/azure-samples/active-directory-dotnet-native-headless) | A windows desktop program that demonstrates non-interactive authentication to Azure AD using a username & password and optionaly windows integrated authentication.
