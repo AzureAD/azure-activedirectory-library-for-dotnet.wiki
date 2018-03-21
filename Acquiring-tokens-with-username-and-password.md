@@ -18,4 +18,4 @@ result = await context.AcquireTokenAsync(resource, clientId, new UserPasswordCre
 ### Samples illustrating acquiring tokens with ADAL by username/password
 Sample  | Description
 ------- | -----------
-[active-directory-dotnet-native-headless](https://github.com/azure-samples/active-directory-dotnet-native-headless) | A windows desktop program that demonstrates non-interactive authentication to Azure AD using a username & password and optionaly windows integrated authentication.
+[active-directory-dotnet-native-headless](https://github.com/azure-samples/active-directory-dotnet-native-headless) | A windows desktop program that demonstrates non-interactive authentication to Azure AD using a username & password and optionaly windows integrated authentication. ![](https://github.com/Azure-Samples/active-directory-dotnet-native-headless/blob/master/ReadmeFiles/Topology.png)
