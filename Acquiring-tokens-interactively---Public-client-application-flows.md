@@ -134,7 +134,7 @@ WIA is not enabled by default because applications requesting the Enterprise Aut
 
 
 
-## Samples illustrating acquiring tokens interactively with MSAL.NET
+## Samples illustrating acquiring tokens interactively with ADAL.NET
 Sample | Platform | Description 
 ------ | -------- | -----------
 [active-directory-dotnet-native-desktop](http://github.com/azure-samples/https://GitHub/azure-samples/active-directory-dotnet-native-desktop) | Desktop (WPF) | A .NET 4.5 WPF application that authenticates a user and calls web API using Azure AD and OAuth 2.0 access tokens. ![](https://github.com/Azure-Samples/active-directory-dotnet-native-desktop/blob/master/ReadmeFiles/topology.png)
