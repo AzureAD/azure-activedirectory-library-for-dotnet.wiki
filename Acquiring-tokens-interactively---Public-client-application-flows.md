@@ -131,3 +131,10 @@ Setting this property to true assumes that the application developer has enabled
 WIA is not enabled by default because applications requesting the Enterprise Authentication or Shared User Certificates capabilities require a higher level of verification to be accepted into the Windows Store, and not all developers may wish to perform the higher level of verification. 
 
 > Note that the underlying implementation on the UWP platform (WAB) does not work correctly in Enterprise scenarios where Conditional Access was enabled. The symptom is that the user tries to sign-in with Windows hello, and is proposed to choose a certificate, but the certificate for the pin is not found, or the user chooses it, but never get prompted for the Pin. A workaround is to use an alternative method (username/password + phone authentication), but the experience is not good. In the future, ADAL and MSAL will need to leverage WAM, which will solve the problem.
+
+
+
+## Samples illustrating acquiring tokens interactively with MSAL.NET
+Sample | Platform | Description 
+------ | -------- | -----------
+[active-directory-dotnet-native-desktop](http://github.com/azure-samples/https://GitHub/azure-samples/active-directory-dotnet-native-desktop) | Desktop (WPF) | A .NET 4.5 WPF application that authenticates a user and calls web API using Azure AD and OAuth 2.0 access tokens. ![](https://github.com/Azure-Samples/active-directory-dotnet-native-desktop/blob/master/ReadmeFiles/topology.png)
