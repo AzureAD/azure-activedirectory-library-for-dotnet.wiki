@@ -66,7 +66,7 @@ It depends on the type of client application you use and the scenario you need f
 
 ###  Where is the token cache storage? 
 
-It depends on the platform. For desktop applications, the cache storage is memory, but you can use method serialize to store the content of the cache to any storage as a blob. You can then use the deserialize method to hydrate the cache from that blob. This is in fact a powerful tool for web applications with multiple users. A blob per user can be stored in a database. 
+It depends on the platform. For desktop applications, the cache storage is in memory, but you can use the serialize method to store the content of the cache to any storage as a blob. You can then use the deserialize method to hydrate the cache from that blob. This is in fact a powerful tool for web applications with multiple users. A blob per user can be stored in a database. 
 
 On mobile platforms including Windows store and Windows phone and also Xamarin iOS and Android (ADAL v3), there is default persistent storage. However, you still have the option of using the serialize/deserialize methods. Also, there are three events which are invoked before and after cache access as well as before writing to the cache. You can use these events for advanced scenarios. 
 
