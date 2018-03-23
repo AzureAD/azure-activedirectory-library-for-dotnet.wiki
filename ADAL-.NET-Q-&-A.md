@@ -28,7 +28,7 @@ ADAL .NET v1 supports ACS (Access Control Service) and basic functionality of AA
 
 ###  What is AuthenticationContext? 
 
-AuthenticationContext is the main class for ADAL with all the API needed for token acquisition from STS. It also stores some state between calls which reduces the need to store such information between calls. The main part of the state is token cache which is used for minimizing communication with the server as well as interaction with the user.  
+AuthenticationContext is the main class for ADAL with all the APIs needed for token acquisition from STS. It also stores some state between calls which reduces the need to store such information between calls. The main part of the state is token cache which is used for minimizing communication with the server as well as interaction with the user.  
 
 ###  Which constructor should I use to create AuthentictionContext? 
 
