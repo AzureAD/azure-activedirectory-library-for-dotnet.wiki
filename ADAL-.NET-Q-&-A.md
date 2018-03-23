@@ -86,7 +86,7 @@ Problems in ADAL could have various reasons. These are the common culprits:
 
 3. You are using an incorrect API for your task (ADAL has several similar overloads for the method AcquireToken). 
 
-4. There is a bug in ADAL! Yes, that is always possible. If you are certain that none of the items above is the reason for the failure, please report it to us and we will investigate and fix the bug if exists. 
+4. There is a bug in ADAL! Yes, that is always possible. If you are certain that none of the items above are the reason for the failure, please report it to us and we will investigate and fix the bug if exists. 
 
 ###  What tools can I use for diagnosing an issue in ADAL? 
 
