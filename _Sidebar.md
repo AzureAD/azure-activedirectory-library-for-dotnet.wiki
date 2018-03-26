@@ -34,6 +34,7 @@
 
 ### Contribute
 - [ADAL.NET Build & Run](ADAL-.NET-Build-&-Run)
+- [Visual Studio 2017 Required Components](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Visual-Studio-2017-Required-Components)
 
 ### FAQ
 - [embedded browser](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-uses-an-embedded-web-browser)
