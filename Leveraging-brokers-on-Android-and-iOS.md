@@ -1,6 +1,6 @@
 ### Why use brokers on Xamarin.iOS and Xamarin.Android applications?
 On Android and iOS, brokers enable:
-- Sigle Sign On (SSO). your users won't need to sign-in in each application
+- Single Sign On (SSO). Your users won't need to sign-in to each application
 - Device identification (by accessing the device certificate which was created on the device when it was workplace joint)
 - Application identification verification (is it really outlook which calls me?). The way it works is when an application calls the broker, it passes its redirect url, and the broker verifies it: 
 	- On iOS, the redirect URL is for instance ``ms-word://com.msft.com``, the broker parses and gets the appId (after the //) and verifies it's the same as the appId of the calling app, which it knows (by the OS)
