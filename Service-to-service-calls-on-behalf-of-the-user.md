@@ -33,3 +33,8 @@ result = await authContext.AcquireTokenAsync(graphResourceId,
                                              userAssertion);
 
 ```
+
+## Samples illustrating the on-behalf-of flow with ADAL.NET
+Sample | Platform | Description 
+------ | -------- | -----------
+[active-directory-dotnet-webapi-onbehalfof](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof) | Desktop (WPF), SPA (JavaScript), Web API (ASP.NET MVC) | A .NET 4.5 MVC Web API protected by Azure AD that receives tokens from a client and uses ADAL to get tokens for calling the Microsoft Graph ![](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof/blob/master/ReadmeFiles/Topology.png)
