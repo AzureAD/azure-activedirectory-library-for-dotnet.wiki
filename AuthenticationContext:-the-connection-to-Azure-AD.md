@@ -29,7 +29,7 @@ The *authority* needs to be set to the URL to the STS. Examples of valid authori
 > Note that the authority might also be an Azure AD B2C tenant, but ADAL does not support B2C. 
 
 ### Case when the authority is not known in advance.
-As described in [The Common Endpoint: Walks Like a Tenant, Talks Like a Tenant… But Is Not a Tenant](http://www.cloudidentity.com/blog/2014/08/26/the-common-endpoint-walks-like-a-tenant-talks-like-a-tenant-but-is-not-a-tenant/) "common" is a convention used to tell Azure AD “I don’t yet know which tenant should be used. Please render a generic credential gathering experience, and we’ll figure out the tenant depending on what account the user enters”. It's used for instance for multi-tenant applications.
+As described in [The Common Endpoint: Walks Like a Tenant, Talks Like a Tenant… But Is Not a Tenant](http://www.cloudidentity.com/blog/2014/08/26/the-common-endpoint-walks-like-a-tenant-talks-like-a-tenant-but-is-not-a-tenant/) "common" is a convention used to tell Azure AD “I don’t yet know which tenant should be used. Please render a generic credential gathering experience, and we’ll figure out the tenant depending on what account the user enters”. It's used, for example, for multi-tenant applications.
 
 In the case where the application does not know the tenant in advance, the instanciation of the AuthenticationContext is done in the following way:
 ```CSharp
@@ -42,7 +42,7 @@ The right  pattern to use in multi-tenant applications is to create a new Authen
 
 ```CSharp
 // Case where the application does not know yet which tenant to use yet.
-// 1. Instantiate the cache with the right authority
+// 1. Instantiate the cache with the common authority
 string commonAuthority = "https://login.microsoftonline.com/common";
 AuthenticationContext authenticationContext = new AuthenticationContext(commonAuthority);
 
@@ -53,9 +53,9 @@ IEnumerable<string> authorities = cacheElements.Select(e => e.Authority).Distinc
 if (authorities.Any())
 {
     // 3. Pick an authority. Note that some applications even handle multiple authorities
-    // (think of mail apps for several accounts for instance). In that case they could even 
-    // instantiate several authenticaiton contexts and get tokens for each
-    string authority = authorities.First(); // for instance
+    // (think of mail apps for several accounts). In that case they could even 
+    // instantiate several authentication contexts and get tokens for each
+    string authority = authorities.First(); // for example
     authenticationContext = new AuthenticationContext(authority);
 }
 
@@ -66,7 +66,7 @@ AuthenticationResult authenticationResult = await authenticationContext.AcquireT
 // We need to re-instantiate an AuthenticationContext with the real (tenanted) authority
 if (authenticationContext.Authority == commonAuthority)
 {
-    // We now know the tenant (it's in authenticationResult.Authority
+    // We now know the tenant (it's in authenticationResult.Authority)
     authenticationContext = new AuthenticationContext(authenticationResult.Authority);
 }
 ```
