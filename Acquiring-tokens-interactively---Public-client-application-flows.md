@@ -132,6 +132,16 @@ WIA is not enabled by default because applications requesting the Enterprise Aut
 
 > Note that the underlying implementation on the UWP platform (WAB) does not work correctly in Enterprise scenarios where Conditional Access was enabled. The symptom is that the user tries to sign-in with Windows hello, and is proposed to choose a certificate, but the certificate for the pin is not found, or the user chooses it, but never get prompted for the Pin. A workaround is to use an alternative method (username/password + phone authentication), but the experience is not good. In the future, ADAL and MSAL will need to leverage WAM, which will solve the problem.
 
+#### Getting the Redirect URI in the case of windows store applications
+In the case of windows store applications, you will need to discover the callback uri for your Windows Phone app. The simplest way to do it is to add a line in the Initialization method (for instance in the MainPage) and set a breakpoint on this line in the method:
+
+```CSharp
+var redirectURI = Windows.Security.Authentication.Web.WebAuthenticationBroker.GetCurrentApplicationCallbackUri();
+```
+
+then, run the app, and copy aside the value of redirectUri when the breakpoint is hit. It should look something like
+``ms-app://s-1-15-2-1352796503-54529114-405753024-3540103335-3203256200-511895534-1429095407/``
+Back on the ReplyURLs tab of your application in the Azure portal, add this value. See for instance the [nativeclient-windowsstore](https://github.com/azureadquickstarts/nativeclient-windowsstore) sample
 
 
 ## Samples illustrating acquiring tokens interactively with ADAL.NET
