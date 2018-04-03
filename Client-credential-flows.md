@@ -56,3 +56,9 @@ This is actually because:
 - Cryptographic operations are very expensive, and when using ``ClientAssertionCertificate``, they need to happen each time there is a call to AzureAD. 
 - Also, some developers don't feel comfortable passing a certificate to ADAL.NET. Therefore, they have the possibility of creating a client assertion themselves, and passing it to ADAL.NET
 Note that we don't have any example using it.
+
+
+## Samples illustrating acquiring tokens with the Client Credential flow
+Sample | Platform | Description 
+------ | -------- | -----------
+[active-directory-dotnet-daemon-certificate-credential](https://github.com/azure-samples/active-directory-dotnet-daemon-certificate-credential) | Desktop (WPF) | A .NET 4.5 daemon application that uses a certificate to authenticate with Azure AD and get OAuth 2.0 access tokens. ![](https://github.com/Azure-Samples/active-directory-dotnet-daemon-certificate-credential/blob/master/ReadmeFiles/Topology.png)
