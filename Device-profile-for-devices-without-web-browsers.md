@@ -34,7 +34,7 @@ static async Task<AuthenticationResult> GetTokenViaCode(AuthenticationContext ct
 this code is extracted from the sample below (method `GetTokenViaCode`, from the app root class `Program` in [program.cs](https://github.com/Azure-Samples/active-directory-dotnet-deviceprofile/blob/a1ae72fcc23263b4078af9de4af2dc6cdfafab41/DirSearcherClient/Program.cs#L202-L220))
 
 
-## Samples illustrating acquiring tokens interactively with ADAL.NET
+## Samples illustrating acquiring tokens using the device profile flow with ADAL.NET
 Sample | Platform | Description 
 ------ | -------- | -----------
 [active-directory-dotnet-deviceprofile](https://github.com/azure-samples/active-directory-dotnet-deviceprofile) | Desktop (.NET Core 2.0) | This sample demonstrates how to leverage ADAL .NET to authenticate user calls to a web API (in this case, the directory Graph) from apps that do not have the capability of offering an interactive authentication experience. ![](https://github.com/Azure-Samples/active-directory-dotnet-deviceprofile/blob/master/ReadmeFiles/Topology.png)
