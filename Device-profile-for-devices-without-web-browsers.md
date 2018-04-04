@@ -10,6 +10,31 @@ The flow is the following:
 ![image](https://user-images.githubusercontent.com/13203188/36099386-c37d74a8-1002-11e8-889b-fb5f1f87c5cd.png)
 
 - The application then displays to the user the content of the ``Message`` property of the ``DeviceCodeResult``. This message tells the user to go to a the URL of a web site where s/he will need to provide this code and sign-in with a web enabled device (other than the device running the application as this is a text only device). 
-- The application then executes ``AcquireTokenByDeviceCodeAsync`` which waits until the user has signed-in in the other web enabled device. At this time, the STS will return the token (the AuthenticationResult)
+- The application then executes ``AcquireTokenByDeviceCodeAsync`` which waits until the user has signed-in in the other web enabled device. At this time, the STS will return the token (the `AuthenticationResult`)
 
-This is illustrated nicely in the [https://github.com/Azure-Samples/active-directory-dotnet-deviceprofile](https://github.com/Azure-Samples/active-directory-dotnet-deviceprofile) sample (the code is in method [GetTokenViaCode](https://github.com/Azure-Samples/active-directory-dotnet-deviceprofile/blob/master/DirSearcherClient/Program.cs#L200-L218))
+```CSharp
+static async Task<AuthenticationResult> GetTokenViaCode(AuthenticationContext ctx)
+{
+    AuthenticationResult result = null;
+    try
+    {
+        DeviceCodeResult codeResult = await ctx.AcquireDeviceCodeAsync(resource, clientId);
+        Console.WriteLine("You need to sign in.");
+        Console.WriteLine("Message: " + codeResult.Message + "\n");
+        result = await ctx.AcquireTokenByDeviceCodeAsync(codeResult);
+    }
+    catch (Exception exc)
+    {
+        Console.WriteLine("Something went wrong.");
+        Console.WriteLine("Message: " + exc.Message + "\n");
+    }
+    return result;
+}
+```
+this code is extracted from the sample below (method `GetTokenViaCode`, from the app root class `Program` in [program.cs](https://github.com/Azure-Samples/active-directory-dotnet-deviceprofile/blob/a1ae72fcc23263b4078af9de4af2dc6cdfafab41/DirSearcherClient/Program.cs#L202-L220))
+
+
+## Samples illustrating acquiring tokens interactively with ADAL.NET
+Sample | Platform | Description 
+------ | -------- | -----------
+[active-directory-dotnet-deviceprofile](https://github.com/azure-samples/active-directory-dotnet-deviceprofile) | Desktop (.NET Core 2.0) | This sample demonstrates how to leverage ADAL .NET to authenticate user calls to a web API (in this case, the directory Graph) from apps that do not have the capability of offering an interactive authentication experience. ![](https://github.com/Azure-Samples/active-directory-dotnet-deviceprofile/blob/master/ReadmeFiles/Topology.png)
