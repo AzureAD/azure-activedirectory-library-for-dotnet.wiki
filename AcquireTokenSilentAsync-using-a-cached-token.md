@@ -1,21 +1,30 @@
 ### Token are cached
-Once ADAL.NET has acquired a token for a user for a Web API, it caches it. Next time the application wants a token, it can first call ``AcquireTokenSilentAsync`` to verify if an acceptable token is in the cache, and if not, call AcquireTokenAsync.
+
+Once ADAL.NET has acquired a token for a user for a Web API, it caches it. Next time the application wants a token, it can first call ``AcquireTokenSilentAsync`` to verify if an acceptable token is in the cache. It no token is in the cache, it calls `AcquireTokenAsync`.
 
 ### AcquireTokenAsync gets token from the cache
-Like ``AcquireTokenAsync``, in ADAL.NET, ``AcquireTokenSilentAsync`` has several overrides which are not available for public client applications. We'll see them later. For the moment, let's get interested in the last three overrides which are for public client applications. 
-![image](https://user-images.githubusercontent.com/13203188/36140810-eb0f4a46-10a2-11e8-84ec-44f46733aafa.png)
-Un-surprisingly, the overrides are very similar to the public application client overrides of ``AcquireTokenAsync``, and they take as parameters:
-- The ``resource`` for which you want an access token. you can pass here either the Resource URI of a Web API, or the clientId of the target Web API. Both work.
 
+Like ``AcquireTokenAsync``, in ADAL.NET, ``AcquireTokenSilentAsync`` has several overrides, which are not available for public client applications. You'll see them later. For the moment, let's get interested in the last three overrides, which are for public client applications.
+
+![image](https://user-images.githubusercontent.com/13203188/36140810-eb0f4a46-10a2-11e8-84ec-44f46733aafa.png)
+
+Unsurprisingly, the overrides are similar to the public application client overrides of ``AcquireTokenAsync``, and they take as parameters:
+
+- The ``resource`` for which you want an access token. you can pass here either the Resource URI of a Web API, or the clientId of the target Web API. Both work.
 - The ``clientId`` parameter is the clientId/applicationId of the public client application.
 - ``userId`` is optional. It's still set from the DisplayableId of a user
-- ``parameters`` is also still optional to describe the desired user interaction (See the same parameter ``AcquireTokenAsync``). Note that if you specify ``PromptBehaviors`` which would induce some user interaction (``Always``, ``SelectAccount``), the token acquisition is, nevertheless done silently (equivalent to ``RefreshSession``) as ``AcquireTokenSilent`` is ... silent, and therefore there is no user interaction.
+- ``parameters`` is also still optional to describe the desired user interaction (See the same parameter `AcquireTokenAsync`). If you specify `PromptBehaviors` which would induce some user interaction (``Always``, ``SelectAccount``), the token acquisition is, nevertheless done silently (equivalent to ``RefreshSession``). This behavior is because ``AcquireTokenSilent`` is ... silent, and therefore there is no user interaction.
 
 ### Recommended pattern to acquire a token
-Now that you have seen both ``AcquireTokenAsync``, ``AcquireTokenSilentAsync``, it's the right moment to present the recommended usage pattern for calling these methods. The idea is that the developer wants to minimize the number of signings for the user, and therefore, first tries to acquire a token silently, and if this fails s/he tries to get one interactively.
-Note that ``AcquireTokenSilent`` can fail for several reasons, such as the cache does not contain a token for the user, or the token has expired. For these reasons a call to AcquireTokenAsync will usually get at token. But there are also issues such as network problems, STS un-availability, etc . which won't be directly solvable (and will be seen in more details in the topic about best practices for Handling errors.
 
-In ADAL.NET the recommended pattern is the following:
+Now that you have seen both ``AcquireTokenAsync``, ``AcquireTokenSilentAsync``, it's the right moment to present the recommended usage pattern for calling these methods. The idea is that you want to minimize the number of signings for the user, and therefore you'd want to:
+
+- first try to acquire a token silently, 
+- and if this call fails you try to get one interactively.
+
+Note that ``AcquireTokenSilent`` can fail for several reasons, such as the cache does not contain a token for the user, or the token has expired. For these reasons, a call to AcquireTokenAsync will usually get at token. But there are also issues such as network problems, STS unavailability, etc., which won't be directly solvable. You will see them in more details in the article about [best practices for Handling errors](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-devhowto-adal-error-handling).
+
+In ADAL.NET the recommended pattern is the following code snippet:
 
 ```CSharp
 // STS
@@ -38,7 +47,7 @@ try
 }
 catch (AdalException adalException)
 {
- if (adalException.ErrorCode == AdalError.FailedToAcquireTokenSilently 
+ if (adalException.ErrorCode == AdalError.FailedToAcquireTokenSilently
      || adalException.ErrorCode == AdalError.InteractionRequired)
   {
    result = await ac.AcquireTokenAsync(resource, clientId,redirectUri,
