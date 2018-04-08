@@ -1,0 +1,9 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/AuthenticationContext
+/Pre-requisite
+/AuthenticationContext:-the-connection-to-Azure-AD.md
+/Pre-requisite:-Register-your-application-with-Azure-Active-Directory.md
