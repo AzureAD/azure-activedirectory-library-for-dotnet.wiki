@@ -83,7 +83,7 @@ For more details, see for instance the DbTokenCache class in [TodoListService/DA
 
 
 
-## Samples illustrating token cache serialization
+## Some of the samples illustrating token cache serialization
 Sample | Platform | Description 
 ------ | -------- | -----------
 [active-directory-dotnet-native-desktop](https://GitHub.com/azure-samples/active-directory-dotnet-native-desktop) | Desktop (WPF) -> ASP.NET | A .NET 4.5 WPF application that authenticates a user and calls web API using Azure AD and OAuth 2.0 access tokens. This is a client side file cache ![](https://github.com/Azure-Samples/active-directory-dotnet-native-desktop/blob/master/ReadmeFiles/topology.png)
