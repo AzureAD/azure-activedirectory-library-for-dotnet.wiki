@@ -47,7 +47,7 @@ Except for .NET Core, which does not provide any user interaction, the parameter
 - ``PromptBehavior``: It's an enumeration. It's the only parameter which is common to all the platforms, even if not all the constants are defined in all the platforms. Its values are:
 	- ``Auto``: the user is prompted for credentials only when needed. 
 		- If a token already exists in the cache, no dialog is presented at all. 
-		- If no token exists in the cache, but the user is known, or a session cookie is available in the web browser control used for the interaction, the dialog flashes but disappear immediately.
+		- If no token exists in the cache, but the user is known, or a session cookie is available in the web browser control used for the interaction, the dialog flashes but disappears immediately.
 		- If no token exists in the cache and the user is not known, the dialog is presented for the user to log-in
 	- ``Always``: the user is always prompted for credentials, even if a token exists in the cache, and if a user has a session. This is useful when the application wants to give the user an opportunity to sign-in with a different identity without giving any hint of previous identities. Note that the sign-in dialog is presented with the email and phone field completely blank
          ![image](https://user-images.githubusercontent.com/13203188/36097158-f59f33da-0ff9-11e8-847c-43f1ce70938b.png)
