@@ -1,5 +1,13 @@
 ### ADAL.NET provides the token cache serialization on most platforms
-In ADAL.NET a token cache is provided by default. The serialization is provided by default by the ADAL for a certain number of platforms where a secure storage is available for a user as part of the platform. This is for instance the case of UWP, Xamarin.iOS, Xamarin.Android. In the case of .NET Framework and .NET core, libraries also provide a default cache but this only lasts for the duration of the application. To understand why, remember that ADAL .NET desktop/core applications can be Web applications or Web API, which might use some specific caches mechanisms like databases, a redis cache, etc .... To have a persistent token cache application in .NET Desktop or Core developers need to customize the serialization. The way to do it, is different in ADAL.NET and MSAL.NET, though.
+#### Token cache serialization is provided by default on UWP, Xamarin.iOS and Xamarin.Android
+In ADAL.NET a token cache is provided by default. The serialization is provided by default by the ADAL for a certain number of platforms where a secure storage is available for a user as part of the platform. This is for instance the case of UWP, Xamarin.iOS, Xamarin.Android. 
+
+#### On iOS you need to enable KeyChain Groups
+On iOS, you will need to enable `KeyChain Groups` in the `Entitlements.plist` files, otherwise the tokens won't be persisted in the key chain.
+
+#### A custom serialization is needed on .NET Framework and .NET Core
+In the case of .NET Framework and .NET core, libraries also provide a default cache but this only lasts for the duration of the application. To understand why, remember that ADAL .NET desktop/core applications can be Web applications or Web API, which might use some specific caches mechanisms like databases, a redis cache, etc .... To have a persistent token cache application in .NET Desktop or Core developers need to customize the serialization. The way to do it, is different in ADAL.NET and MSAL.NET, though.
+
 
 ### Custom token cache serialization in ADAL.NET public client applications
 The types participating in the Token cache customization in ADAL.NET are:
