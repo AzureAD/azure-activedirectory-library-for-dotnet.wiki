@@ -82,7 +82,7 @@ On Android and iOS,``UseBroker`` specifies if the authentication should be deleg
 Note that on iOS and Android, when requiring a broker, you also need to handle the response from the broker:
 
 #### On Android
-On Android, you need to override the ``OnActivityResult`` method of the Activity and call the SetAuthenticationAgentContinuationEventArgs method of the AuthenticationAgentContinnuationHelper ADAL class.
+On Android, you need to override the ``OnActivityResult`` method of the Activity and call the SetAuthenticationAgentContinuationEventArgs method of the AuthenticationAgentContinuationHelper ADAL class.
 
 ```CSharp
 protected override void OnActivityResult(int requestCode, 
