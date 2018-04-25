@@ -28,6 +28,7 @@
 - [Logging](Logging-in-ADAL.Net)
 - [Token Cache serialization](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Token-cache-serialization)
 - [User management](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/User-management)
+- [Using ADAL with a proxy](with-proxy)
 
 ### News
 - [Releases](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases)
