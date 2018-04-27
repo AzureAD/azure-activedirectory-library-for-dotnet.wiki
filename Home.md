@@ -58,6 +58,10 @@ For previous, or intermediate releases, see [releases](https://github.com/AzureA
 
 ## Samples
 
+Articles of a given topic in the conceptual documentation contains links (at the bottom of the page) to relevant samples for the topic
+
+See also [Azure AD V1 samples by scenario](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-code-samples). All the .NET | ASP.NET | .NET Core | ASP.NET Core samples leverage ADAL.NET
+
 ## FAQ
 - How ADAL.NET uses a browser for [interactive authentication](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-uses-an-embedded-web-browser)
 - [Q&A](ADAL-.NET-Q-&-A)
