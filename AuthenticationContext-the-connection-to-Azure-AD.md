@@ -38,7 +38,9 @@ var authenticationResult = authenticationContext.AcquireTokenAsync( .... );
 ```
 
 however, if you do only that, next time you call ``AcquireTokenSilentAsync``, the cache won't be hit as you got an access token and a refresh token for the real tenant Id, and it was cached, whereas here you are requesting it for common.
-The right  pattern to use in multi-tenant applications is to create a new AuthenticationContext with the authority containing the real tenant ID. 
+The right  pattern to use in multi-tenant applications is to create a new AuthenticationContext with the authority containing the real tenant ID.
+
+The code snippets below show the case of a UWP or Xamarin.iOS or Xamarin.Android application (where the cache is automatically serialized by ADAL.NET). In the case of .NET Framework or .NET Core you would have to deserialize the cache and pass it to the constructor of `AuthenticationContext` in step 1.
 
 ```CSharp
 // Case where the application does not know yet which tenant to use yet.
@@ -56,7 +58,7 @@ if (authorities.Any())
     // (think of mail apps for several accounts). In that case they could even 
     // instantiate several authentication contexts and get tokens for each
     string authority = authorities.First(); // for example
-    authenticationContext = new AuthenticationContext(authority);
+    authenticationContext = new AuthenticationContext(authority, authenticationContext.TokenCache);
 }
 
 // 3. Acquire a token
@@ -67,11 +69,12 @@ AuthenticationResult authenticationResult = await authenticationContext.AcquireT
 if (authenticationContext.Authority == commonAuthority)
 {
     // We now know the tenant (it's in authenticationResult.Authority)
-    authenticationContext = new AuthenticationContext(authenticationResult.Authority);
+    authenticationContext = new AuthenticationContext(authenticationResult.Authority, authenticationContext.TokenCache);
 }
 ```
 
 ### Advanced note: Server driven aliases of authorities (ADAL.NET >= 3.18)
+
 In the past, the Azure AD authority URL used to be https://login.windows.net. It has then changed to https://login.microsoftonline.com. Of course, there are still applications (for instance Office) which use the old base URL, whereas others use the new base URL. Azure AD maintains a dictionary of authority aliases and will both automatically redirect your application to https://login.microsoftonline.com and provide the same tokens for the aliases. 
 This redirection had, in past versions of ADAL, the effect of triggering un-necessary sign-ins for users - multiple authentication prompts, possibly within the same application, and "islands of SSO" effects when multiple applications were involved. The root cause of this behavior is that the ADAL libraries were using the authority URL passed in the AuthenticationContext constructor as a key for the token cache and were not aware of this aliasing. 
 To avoid un-necessary authentication user prompts, recent versions of ADAL (for .NET from ADAL.NET 3.18) start by downloading the authority aliases dictionary from the STS and then take them into account when building the token cache keys.
