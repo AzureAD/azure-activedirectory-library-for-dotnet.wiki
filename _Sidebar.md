@@ -29,6 +29,7 @@
 - [Token Cache serialization](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Token-cache-serialization)
 - [User management](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/User-management)
 - [Using ADAL with a proxy](with-proxy)
+- [Authentication context in multi-tenant scenarios](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext-the-connection-to-Azure-AD#case-when-the-authority-is-not-known-in-advance)
 
 ### News
 - [Releases](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases)
