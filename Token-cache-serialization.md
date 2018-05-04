@@ -1,4 +1,7 @@
 ### ADAL.NET provides the token cache serialization on most platforms
+
+It's relatively expensive to get an access token, because it requires an HTTP request to the token endpoint. Therefore, it's good to cache tokens whenever possible. ADAL.NET provides a default implementation for public client applications, in most platforms. You have to do something on Web App / Web APIs, but also desktop applications.
+
 #### Token cache serialization is provided by default on UWP, Xamarin.iOS and Xamarin.Android
 In ADAL.NET a token cache is provided by default. The serialization is provided by default by the ADAL for a certain number of platforms where a secure storage is available for a user as part of the platform. This is for instance the case of UWP, Xamarin.iOS, Xamarin.Android. 
 
@@ -6,8 +9,7 @@ In ADAL.NET a token cache is provided by default. The serialization is provided 
 On iOS, you will need to enable `KeyChain Groups` in the `Entitlements.plist` files, otherwise the tokens won't be persisted in the key chain.
 
 #### A custom serialization is needed on .NET Framework and .NET Core
-In the case of .NET Framework and .NET core, libraries also provide a default cache but this only lasts for the duration of the application. To understand why, remember that ADAL .NET desktop/core applications can be Web applications or Web API, which might use some specific caches mechanisms like databases, a redis cache, etc .... To have a persistent token cache application in .NET Desktop or Core developers need to customize the serialization. The way to do it, is different in ADAL.NET and MSAL.NET, though.
-
+In the case of .NET Framework and .NET core, libraries also provide a default cache but this only lasts for the duration of the application. To understand why, remember that ADAL .NET desktop/core applications can be Web applications or Web API, which might use some specific caches mechanisms like databases, a redis cache, etc .... To have a persistent token cache application in .NET Desktop or Core developers need to customize the serialization. The way to do it, is different for public client applications and confidential client applications.
 
 ### Custom token cache serialization in ADAL.NET public client applications
 The types participating in the Token cache customization in ADAL.NET are:
@@ -85,10 +87,19 @@ Below is an example of a secure implementation of cache serialization for a desk
 ```
 
 ### Custom token cache serialization in Web applications / Web API
-In ASP.NET Web applications, the persistent cache can be very different, for instance by writing the tokens to a database. This can be tricky to do the right thing, for instance for encryption. You can have an example of such a cache by creating a new ASP.NET application with Visual Studio, setting the authentication to "work & school account", and checking the "directory read" checkbox. The resulting project will have some code for the cache. 
+
+The default default token cache implementation in ADAL.NET is intended for native client apps, and is not suitable for web apps:
+- It is a static instance, and not thread safe.
+- It doesn't scale to large numbers of users, because tokens from all users go into the same dictionary.
+- It can't be shared across web servers in a farm.
+
+Instead, you should implement a custom token cache that derives from the ADAL TokenCache class but is suitable for a server environment and provides the desirable level of isolation between tokens for different users.
+
+For instance, in ASP.NET Web applications, the persistent cache can write tokens to a database. This can be tricky to do the right thing, for instance for encryption. You can have an example of such a cache by creating a new ASP.NET application with Visual Studio, setting the authentication to "work & school account", and checking the "directory read" checkbox. The resulting project will have some code for the cache. 
 
 For more details, see for instance the DbTokenCache class in [TodoListService/DAL/DbTokenCache.cs](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof/blob/master/TodoListService/DAL/DbTokenCache.cs) in the [active-directory-dotnet-webapi-onbehalfof](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof) sample on GitHub
 
+You might also want read Azure / Architecture / [Manage Identity in Multitenant Applications](https://docs.microsoft.com/en-us/azure/architecture/multitenant-identity/) / [Cache access tokens](https://docs.microsoft.com/en-us/azure/architecture/multitenant-identity/token-cache) which discusses Encrypting cached tokens and a distributed token cache implementation.
 
 
 ## Some of the samples illustrating token cache serialization
