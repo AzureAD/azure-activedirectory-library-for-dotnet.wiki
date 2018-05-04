@@ -95,15 +95,18 @@ The default default token cache implementation in ADAL.NET is intended for nativ
 
 Instead, you should implement a custom token cache that derives from the ADAL TokenCache class but is suitable for a server environment and provides the desirable level of isolation between tokens for different users.
 
+#### ASP.NET Web apps cache
+
 For instance, in ASP.NET Web applications, the persistent cache can write tokens to a database. This can be tricky to do the right thing, for instance for encryption. You can have an example of such a cache by creating a new ASP.NET application with Visual Studio, setting the authentication to "work & school account", and checking the "directory read" checkbox. The resulting project will have some code for the cache. 
 
 For more details, see for instance the DbTokenCache class in [TodoListService/DAL/DbTokenCache.cs](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof/blob/master/TodoListService/DAL/DbTokenCache.cs) in the [active-directory-dotnet-webapi-onbehalfof](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof) sample on GitHub
 
-You might also want read Azure / Architecture / [Manage Identity in Multitenant Applications](https://docs.microsoft.com/en-us/azure/architecture/multitenant-identity/) / [Cache access tokens](https://docs.microsoft.com/en-us/azure/architecture/multitenant-identity/token-cache) which discusses Encrypting cached tokens and a distributed token cache implementation.
+#### More advanced scenarios
 
+You might also want read Azure / Architecture / [Manage Identity in Multitenant Applications](https://docs.microsoft.com/en-us/azure/architecture/multitenant-identity/) / [Cache access tokens](https://docs.microsoft.com/en-us/azure/architecture/multitenant-identity/token-cache) which discusses Encrypting cached tokens and a distributed token cache implementation.
 
 ## Some of the samples illustrating token cache serialization
 Sample | Platform | Description 
 ------ | -------- | -----------
-[active-directory-dotnet-native-desktop](https://GitHub.com/azure-samples/active-directory-dotnet-native-desktop) | Desktop (WPF) -> ASP.NET | A .NET 4.5 WPF application that authenticates a user and calls web API using Azure AD and OAuth 2.0 access tokens. This is a client side file cache ![](https://github.com/Azure-Samples/active-directory-dotnet-native-desktop/blob/master/ReadmeFiles/topology.png)
-[active-directory-dotnet-webapi-onbehalfof](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof) | Desktop (WPF), SPA (JavaScript), Web API (ASP.NET MVC) | A .NET 4.5 MVC Web API protected by Azure AD that receives tokens from a client and uses ADAL to get tokens for calling the Microsoft Graph.  Shows a database cache on the service side ![](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof/blob/master/ReadmeFiles/Topology.png)
+[active-directory-dotnet-native-desktop](https://GitHub.com/azure-samples/active-directory-dotnet-native-desktop) | Desktop (WPF) -> ASP.NET | A .NET 4.5 WPF application that authenticates a user and calls web API using Azure AD and OAuth 2.0 access tokens. **This is a client side file cache** ![](https://github.com/Azure-Samples/active-directory-dotnet-native-desktop/blob/master/ReadmeFiles/topology.png)
+[active-directory-dotnet-webapi-onbehalfof](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof) | Desktop (WPF), SPA (JavaScript), Web API (ASP.NET MVC) | A .NET 4.5 MVC Web API protected by Azure AD that receives tokens from a client and uses ADAL to get tokens for calling the Microsoft Graph.  Shows a **database cache on the service side** ![](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof/blob/master/ReadmeFiles/Topology.png)
