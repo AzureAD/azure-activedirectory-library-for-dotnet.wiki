@@ -76,7 +76,7 @@ class Program
 
 ```
 
-## How to disabling logging in ADAL
+## How to disable logging in ADAL
 In ADAL V3, to disable logging:
 ``
 LoggerCallbackHandler.UseDefaultLogging = false;
