@@ -9,9 +9,9 @@ One important understanding with authentication libraries and Azure AD is the fa
 - Enabling the user to consent to let the application access resources / scopes in his name just after the authentication.
 - Last, but not least, the password (if one was typed) is never stored by the application, nor the library.
 
-MSAL.NET also uses an embedded web view for the .NET Desktop, and WAB for the UWP platforms and windows phone 8.1 applications, but can leverage the **system web browser** for Xamarin iOS and Xamarin Android applications. Using the system browser has the big advantage of sharing the SSO state with other applications and with web applications without needing a browser. 
+MSAL.NET also uses an embedded web view for the .NET Desktop, and WAB for the UWP platforms and windows phone 8.1 applications, but can leverage the **system web browser** for Xamarin iOS and Xamarin Android applications. 
 
-This was done in the Xamarin iOS and Xamarin Android platforms because on those, the system web browser occupies the whole screen, and the user experience is positive. The system web view is not distinguishable from a dialog. 
+Using the system browser has the big advantage of sharing the SSO state with other applications and with web applications without needing a browser. This was done in the Xamarin iOS and Xamarin Android platforms because on those, the system web browser occupies the whole screen, and the user experience is positive. The system web view is not distinguishable from a dialog. 
 
 For desktop applications, however, launching a System web view leads to a very weird user experience, as the user sees the browser, where they might already have other tabs opened, and there the user gets a page asking them to close this window. If the user does not pay attention, they can close the whole browser (including other tabs which are unrelated to the authentication). This would also require opening local ports and listening on them, which might require advanced permissions for the application.
 
