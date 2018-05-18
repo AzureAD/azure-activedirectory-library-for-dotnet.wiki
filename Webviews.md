@@ -19,7 +19,7 @@ ADAL.NET *does not* support the system browser option.
 
 ### Embedded Webviews in ADAL.NET and MSAL.NET
 To host the user interaction with the STS, MSAL.NET also supports an **embedded** webview option. For ADAL.NET embedded webview is the only option supported. For all the platforms that provide UI (not .NET Core), a dialog is provided by the library embedding a Web browser control. 
-As developer using MSAL.NET, you may choose to use either embedded webviews or system browsers, depending on the user experience and security concerns you want to target.
+As a developer using MSAL.NET, you may choose to use either embedded webviews or system browsers, depending on the user experience and security concerns you want to target.
 
 Note, finally, that for .NET Core, acquisition of tokens interactively is not available. Indeed, .NET Core does not provide UI yet.
 
