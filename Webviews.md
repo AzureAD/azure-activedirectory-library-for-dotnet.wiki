@@ -1,7 +1,7 @@
 # Embedded Webview and System Browser in ADAL.NET and MSAL.NET
 
 ### System browsers in MSAL.NET
-There is one important understanding with authentication libraries and Azure AD is the fact that when getting a token interactively, the content of the dialog box is not provided by the library, but really by the STS. The authentication endpoint sends some HTML and JavaScript which control the interaction. Delegating this dialog (this dance) to the STS has many advantages:
+One important understanding with authentication libraries and Azure AD is the fact that when getting a token interactively, the content of the dialog box is not provided by the library, but really by the STS. The authentication endpoint sends some HTML and JavaScript which control the interaction. Delegating this dialog (this dance) to the STS has many advantages:
 - Enabling redirections to other identity providers (for instance login-in with a work school account or a personal account with MSAL, or with a social account with B2C)
 - Letting the STS control conditional access, for instance by having the user do multiple factor authentication during this authentication phase (entering a windows hello pin, or being called on their phone, or on an authentication app on their phone). In cases where multi factor authentication is required and the user has not set it up yet, they can even set it up just in time in the same dialog, entering their mobile phone number, and being guided to install an authentication application and scan a QR tag to add their account. This is an amazing experience!
 - Letting the user change their password in this same dialog when the password has expired (providing additional fields for the old password and the new password)
