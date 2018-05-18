@@ -13,6 +13,7 @@
   - Using [Windows Integrated Authentication](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AcquireTokenSilentAsync-using-Integrated-authentication-on-Windows-(Kerberos))
   - Using [Username/password](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-username-and-password)
 - Using [Device Code Flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers)
+- Webviews [Embedded Webview and System Browser in ADAL.NET and MSAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Webviews)
 
 ##### Web apps/Web APIs/daemon apps
 - With no user
