@@ -58,7 +58,7 @@ public UIParent(Activity activity, bool useEmbeddedWebview) :this(activity)
 }
 ```
   - In your Android app, in `MainActivity.cs` you can decide how to implement the webview options. 
-**Remember** You must have ANDROID included as a constant in the csproj file of the Android app: `<DefineConstants>ANDROID</DefineConstants>`
+
 ```C#
 // Use only embedded webview
 App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, true);
@@ -68,8 +68,7 @@ App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity);
 
 ```
   - In your iOS app, in `AppDelegate.cs` you can use either system browser or embedded webview. 
-**Remember** You must 
-have iOS included as a constant in the csproj file of the iOS app: `<DefineConstants>iOS</DefineConstants>`
+
 ```C#
 // Use only embedded webview
 App.UIParent = new UIParent(true);
