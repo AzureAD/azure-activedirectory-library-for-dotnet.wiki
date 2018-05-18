@@ -58,8 +58,8 @@ public UIParent(Activity activity, bool useEmbeddedWebview) :this(activity)
 }
 ```
   //TODO Examples of calling the overload 
-- Worried about the user experience with system browser and the Android device not having Chrome? Then call the `IsSystemWebViewAvailable()` method in `UIParent` which will return a bool. Returns *true* if the PackageManager detects Chrome or Chrome custom tabs and *false* if they are not detected on the device. Now, as the developer, you can make a decision:
-  - You can return a custom error message to the user. For example: "Please install Chrome or Chrome custom tabs to continue with authentication" -OR-
+- Worried about the user experience with system browser and the Android device not having Chrome? Then call the `IsSystemWebViewAvailable()` method in `UIParent`. This method returns *true* if the PackageManager detects Chrome or Chrome custom tabs and *false* if they are not detected on the device. Now, as the developer, you can make a decision:
+  - You can return a custom error message to the user. For example: "Please install Chrome to continue with authentication" -OR-
   - You can fallback to the embedded webview option and launch the UI as an embedded webview
   
 //TODO Examples
