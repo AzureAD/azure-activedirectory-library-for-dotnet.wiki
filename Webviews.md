@@ -41,30 +41,69 @@ ADAL.NET only supports embedded webview, which is set by default in the library.
 
 #### MSAL.NET
 As a developer using MSAL.NET, you have several options for displaying the interactive dialog from STS:
-- **System browser.** The system browser is set by default in the library. Please note that when using system browser in Android, the device must have Chrome or Chrome custom tabs installed. If not, authentication will fail. Please see the section on "	" for more information.
+- **System browser.** The system browser is set by default in the library. Please note that when using system browser in Android, the device must have Chrome or Chrome custom tabs installed. If not, authentication will fail. Please see the section on [Debugging issues with Chrome](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Webviews/_edit#debugging-issues-with-chrome) for more information.
 - **Embedded webview.** To use only embedded webview in MSAL.NET, there are overloads of the `UIParent()` available for Android and iOS. 
 >In the code for iOS:
-```   
+```C#   
 public UIParent(bool useEmbeddedWebview)
 {
     CoreUIParent.UseEmbeddedWebview = useEmbeddedWebview;
 }
 ```
 >In the code for Android:
-```
+```C#
 public UIParent(Activity activity, bool useEmbeddedWebview) :this(activity)
 {
     CoreUIParent.UseEmbeddedWebview = useEmbeddedWebview;
 }
 ```
-  //TODO Examples of calling the overload 
-- Worried about the user experience with system browser and the Android device not having Chrome? Then call the `IsSystemWebViewAvailable()` method in `UIParent`. This method returns *true* if the PackageManager detects Chrome or Chrome custom tabs and *false* if they are not detected on the device. Now, as the developer, you can make a decision:
+  - In your Android app, in `MainActivity.cs` you can decide how to implement the webview options. 
+**Remember** You must have ANDROID included as a constant in the csproj file of the Android app: `<DefineConstants>ANDROID</DefineConstants>`
+```C#
+// Use only embedded webview
+App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, true);
+
+// Use only system browser
+App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity);
+
+```
+  - In your iOS app, in `AppDelegate.cs` you can use either system browser or embedded webview. 
+**Remember** You must 
+have iOS included as a constant in the csproj file of the iOS app: `<DefineConstants>iOS</DefineConstants>`
+```C#
+// Use only embedded webview
+App.UIParent = new UIParent(true);
+
+// Use only system browser
+LoadApplication(new App());
+```
+- Worried about the user experience with system browser and the Android device not having Chrome? Then call the `IsSystemWebViewAvailable()` method in `UIParent`. This method returns *true* if the PackageManager detects Chrome or Chrome custom tabs and *false* if they are not detected on the device. 
+
+Now, as the developer, you can make a decision:
   - You can return a custom error message to the user. For example: "Please install Chrome to continue with authentication" -OR-
   - You can fallback to the embedded webview option and launch the UI as an embedded webview
-  
-//TODO Examples
+```C#
+bool useEmbeddedWebview = UIParent.IsSystemWebviewAvailable();
+if (useEmbeddedWebview)
+{
+    // Chrome present on device, use system browser
+    App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity);
+}
+else
+{
+    // Chrome not present on device, use embedded webview
+    App.UIParent = new UIParent(Xamarin.Forms.Forms.Context as Activity, true);
+}
+```
 
 //TODO include sample
 
-//TODO include chrome error debugging samples of error messages
+### Debugging issues with Chrome
+System browser in MSAL.NET can only launch with Chrome or Chrome custom tabs available on the device. If the device does not have this installed, authentication will fail. You might get one of the following errors:
+
+```No Activity found to handle Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https://login.microsoftonline.com/... pkg=com.android.chrome launchParam=MultiScreenLaunchParams { mDisplayId=0 mFlags=0 }```
+
+Based on the error message, `pkg=com.android.chrome`, Chrome is not installed on the device. 
+
+You might also get an `ActivityNotFoundException` related to Chrome not being installed on the device
   
