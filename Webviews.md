@@ -40,7 +40,7 @@ Note, finally, that for .NET Core, acquisition of tokens interactively is not av
 ADAL.NET only supports embedded webview, which is set by default in the library.
 
 #### MSAL.NET
-As a deverloper using MSAL.NET, you have several options for displaying the interactive dialog from STS:
+As a developer using MSAL.NET, you have several options for displaying the interactive dialog from STS:
 - **System browser.** The system browser is set by default in the library. Please note that when using system browser in Android, the device must have Chrome or Chrome custom tabs installed. If not, authentication will fail. Please see the section on "	" for more information.
 - **Embedded webview.** To use only embedded webview in MSAL.NET, there are overloads of the `UIParent()` available for Android and iOS. 
 >In the code for iOS:
