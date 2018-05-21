@@ -1,5 +1,7 @@
 This is documentation about how to build an run the project. I wrote this because I had a lot of problems building the project (it is not the obvious build an run in visual studio) and I would figure that somebody else would have the same problems. 
 
+Before you build and run you will need a set of SDK's and tools installed on your box. You can see the [pre-requisites here](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisites-to-build-ADAL.NET-and-MSAL.NET)
+
 Please [click here](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Visual-Studio-2017-Required-Components) to view the the Visual Studio 2017 required components.
 
 ## Build ADAL
