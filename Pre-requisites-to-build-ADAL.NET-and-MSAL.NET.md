@@ -8,7 +8,7 @@ _Visual Studio 2017 (including latest updates)_
 - Ensure to install Xamarin components and all the Windows SDK target packs (ensure to install everything via the Individual components tab in Visual Studio Installer). 
 
 _Java SDK:_ 
- - 23 (v6), 24(v7.0), 25(v7.1), 26(v8.0), 27(v8.1) (Open VS2017 and goto tools -> Android - SDK Manager.)
+ - 23 (v6), 24 (v7.0), 25 (v7.1), 26 (v8.0), 27 (v8.1) (Open VS2017 and goto tools -> Android - SDK Manager.)
 
 _Java Development Kit:_ [Download](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 
