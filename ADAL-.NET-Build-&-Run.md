@@ -4,6 +4,17 @@ Before you build and run you will need a set of SDK's and tools installed on you
 
 Please [click here](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Visual-Studio-2017-Required-Components) to view the the Visual Studio 2017 required components.
 
+## Build ADAL/MSAL (the dev branch) 
+1. To build for targets for Windows 8.1 for the following target platforms ARM, x86 and x64 you'll need VS2015 (latest update). See also [prerequisites](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisites-to-build-ADAL.NET-and-MSAL.NET) for additional details.
+1.1 Open the VS2015 Developer Command Prompt and navigate to the folder where you have the GitHub project.
+1.1 Start the build using the buildVS2015.cmd script.
+
+1. To build targets for Xamarin Android (MonoAnroid7), Xamarin iOS (Xamarin.iOS10), Windows (net45), UWP (win81, netstandard1.1;netstandard1.3) you will need VS2017 (latest update). See also [prerequisites](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisites-to-build-ADAL.NET-and-MSAL.NET) for additional details.
+1.1 Open the VS2017 Developer Command Prompt and navigate to the folder where you have the GitHub project.
+1.1 Restore packages using the restore.cmd script.
+1.1 Build using the buildVS2017.cmd script. (This only builds the core components and the unit tests)
+1.1 To build everything run the buildAll.cmd script
+
 ## Build ADAL
 1. First open the Developer command prompt as administrator
 1. Change the branch to adalv3/dev
