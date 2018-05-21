@@ -5,6 +5,8 @@ Before you build and run you will need a set of SDK's and tools installed on you
 Please [click here](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Visual-Studio-2017-Required-Components) to view the the Visual Studio 2017 required components.
 
 ## Build ADAL/MSAL (Branch: dev) 
+Important: At this point in time all tools has to be run as Admin.
+
 _To build for targets for Windows 8.1 for the following target platforms ARM, x86 and x64 you'll need VS2015 (latest update). See also [prerequisites](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisites-to-build-ADAL.NET-and-MSAL.NET) for additional details._
 
 1. Open the VS2015 Developer Command Prompt and navigate to the folder where you have the GitHub project.
