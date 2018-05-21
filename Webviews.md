@@ -27,12 +27,11 @@ Note, finally, that for .NET Core, acquisition of tokens interactively is not av
 
 **Interactive sign-in with MSAL.NET using embedded webview:** 
 
-//TODO add image
-
+![embedded](https://user-images.githubusercontent.com/19942418/40319714-f5df7a36-5cdd-11e8-9efc-9f1b6661f4be.PNG)
 
 **Interactive sign-in with MSAL.NET using system browser:** 
 
-//TODO add image
+![systemBrowser](https://user-images.githubusercontent.com/19942418/40319616-a563346c-5cdd-11e8-82d3-2328bef9c172.PNG)
 
 ### Developer Options
 
