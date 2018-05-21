@@ -10,11 +10,12 @@ _To build for targets for Windows 8.1 for the following target platforms ARM, x8
 1. Open the VS2015 Developer Command Prompt and navigate to the folder where you have the GitHub project.
 1. Start the build using the buildVS2015.cmd script.
 
-### To build targets for Xamarin Android (MonoAnroid7), Xamarin iOS (Xamarin.iOS10), Windows (net45), UWP (win81, netstandard1.1;netstandard1.3) you will need VS2017 (latest update). See also [prerequisites](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisites-to-build-ADAL.NET-and-MSAL.NET) for additional details.
+_To build targets for Xamarin Android (MonoAnroid7), Xamarin iOS (Xamarin.iOS10), Windows (net45), UWP (win81, netstandard1.1;netstandard1.3) you will need VS2017 (latest update). See also [prerequisites](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisites-to-build-ADAL.NET-and-MSAL.NET) for additional details._
 1. Open the VS2017 Developer Command Prompt and navigate to the folder where you have the GitHub project.
 1. Restore packages using the restore.cmd script.
 1. Build using the buildVS2017.cmd script. (This only builds the core components and the unit tests)
-1. To build everything run the buildAll.cmd script
+1. To build everything run the buildAll.cmd script (This script also does the strongnaming required to run and build the unit tests and the sample apps)
+1. You can run the strongname.cmd to ensure you have strong naming disabled for your dev box. This is required to run tests and sample apps with bits that are not signed.
 
 ## Build ADAL (Branch: adalv3/dev)
 1. First open the Developer command prompt as administrator
