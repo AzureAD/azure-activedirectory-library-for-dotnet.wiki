@@ -15,7 +15,7 @@ _To build targets for Xamarin Android (MonoAnroid7), Xamarin iOS (Xamarin.iOS10)
 1. Restore packages using the `restore.cmd` script.
 1. Build using the `buildVS2017.cmd` script. (This only builds the core components and the unit tests)
 1. To build everything run the `buildAll.cmd` script (This script also does the strongnaming required to run and build the unit tests and the sample apps)
-1. You can run the strongname.cmd to ensure you have strong naming disabled for your dev box. This is required to run tests and sample apps with bits that are not signed.
+1. You can run the `strongname.cmd` to ensure you have strong naming disabled for your dev box. This is required to run tests and sample apps with bits that are not signed.
 - Note: `build.cmd` calls `buildVS2017.cmd`. 
 
 ## Build ADAL (Branch: adalv3/dev)
