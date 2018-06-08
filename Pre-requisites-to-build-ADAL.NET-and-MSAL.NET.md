@@ -1,8 +1,8 @@
-# Components required to build the library
+## Components required to build the library
 
 The following are instructions to setup Visual Studio to build the Combined.NoWinRT.sln
 
-# Minimal Visual Studio 2017 installation 
+## Minimal Visual Studio 2017 installation 
 
 * Install or update Visual Studio 2017 with the following workloads: Universal Windows Platform, Mobile Development with .NET and .NET Core cross-platform development 
 * Then from the "Individual Components" tab, you'll need these additional items: 
@@ -20,7 +20,8 @@ The following are instructions to setup Visual Studio to build the Combined.NoWi
 This should be enough to allow you to build the libraries from the **adalv3/dev branch**. For the **dev branch**, you also need to install Visual Studio 2015 (see below) 
 
  ### Troubleshooting
-If you get an exception similar to "System.InvalidOperationException: Could not determine Android SDK location" while restoring the NuGet packages, make sure you have the latest Android SDK installed (27 at the time of writing). If you do, you probably hit a bug with the VS installer - uninstall and reinstall the SDK from the Visual Studio Installer. 
+* If you get an exception similar to "System.InvalidOperationException: Could not determine Android SDK location" while restoring the NuGet packages, make sure you have the latest Android SDK installed (27 at the time of writing). If you do, you probably hit a bug with the VS installer - uninstall and reinstall the SDK from the Visual Studio Installer. 
+* If you get exceptions requiring you to install netcore4.5, this can only be fixed by installing Visual Studio 2015 
 
 ## Minimal Visual Studio 2015 installation
 
