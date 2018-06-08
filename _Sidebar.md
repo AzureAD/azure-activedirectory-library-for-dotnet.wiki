@@ -38,7 +38,6 @@
 ### Contribute
 - [ADAL.NET Build & Run](ADAL-.NET-Build-&-Run)
 - [ADAL.NET and MSAL.NET Prerequisites](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisites-to-build-ADAL.NET-and-MSAL.NET)
-- [Visual Studio 2017 Required Components](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Visual-Studio-2017-Required-Components)
 
 ### FAQ
 - [embedded browser](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-uses-an-embedded-web-browser)
