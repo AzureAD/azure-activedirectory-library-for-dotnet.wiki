@@ -1,17 +1,25 @@
-In order to build the multi platform targets you will need a set of SDK's installed on the machine you build on. 
+Components required to build the library
+The following are instructions to setup Visual Studio to build the Combined.NoWinRT.sln
 
-_Visual Studio 2015 (including latest updates)_
- - You'll need to install the mobile components and various Windows SDK's and also you should ensure you have components for WinRT development.
+Minimal Visual Studio 2017 installation
+Install or update Visual Studio 2017 with the following workloads: Universal Windows Platform, Mobile Development with .NET and .NET Core cross-platform development
 
-_Visual Studio 2017 (including latest updates)_
- - Workloads: Universal Windows Platform development, .NET desktop development, ASP.NET and Web Development, Mobile development with .NET (Xamarin)
-- Ensure to install Xamarin components and all the Windows SDK target packs (ensure to install everything via the Individual components tab in Visual Studio Installer). 
+Then from the "Individual Components" tab, you'll need these additional items:
 
-_Java SDK:_ 
- - 23 (v6), 24 (v7.0), 25 (v7.1), 26 (v8.0), 27 (v8.1) (Open VS2017 and goto tools -> Android - SDK Manager.)
+.NET Framework 4.5 targeting pack
+.NET Framework 4.5.2 targeting pack
+.NET Framework 4.6.1 SDK
+.NET Framework 4.6.1 targeting pack
+.NET Framework 4.6.2 targeting pack
+Android SDK setup (API level 27)
+Android SDK level 24 and 26 are also required. These are not installed through the VS Installer, so instead use the Android SDK Manager (Visual Studio > Tools > Android > Android SDK Manager…)
 
-_Java Development Kit:_ [Download](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+This should be enough to allow you to build the libraries from the adalv3/dev branch. For the dev branch, you also need to install Visual Studio 2015 (see below)
 
-_To build iOS you will need a Mac with XCode and a developer certificate._
+Troubleshooting
+If you get an exception similar to "System.InvalidOperationException: Could not determine Android SDK location" while restoring the NuGet packages, make sure you have the latest Android SDK installed (27 at the time of writing). If you do, you probably hit a bug with the VS installer - uninstall and reinstall the SDK from the Visual Studio Installer.
 
+Minimal Visual Studio 2015 installation
+This is an additional requirement to build the dev branch.
 
+Perform a custom install of Visual Studio 2015 Update 3 and include "Windows 8.1 and Windows Phone 8.0 / 8.1 Tools" and "Universal Windows Apps" components.
