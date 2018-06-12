@@ -55,8 +55,6 @@ Your app can prompt for MFA up-front, but it would only be for an MFA policy. Th
 You have 2 options: 
 1.	the best option is to expect these errors, and build any necessary experience around them. This will allow your app handle CA across the board, and not have to prompt non-CA'd users.
 2.	Request the resources that are generating this error in the initial Auth request.  This will tell the token service you need to fulfill any authorization requirements up-front.  
- 
-In terms of how to code this, I'm not intimately familiar with the oidc middleware, and have added Jean-Marc Prieur who can help with the pattern. 
 
 
 
