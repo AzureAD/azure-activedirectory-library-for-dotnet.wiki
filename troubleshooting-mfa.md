@@ -39,7 +39,7 @@ You have a Web Application signing-users and you want to call a Web API (for ins
 ```
 or 
 
-You have a Web API calling a downstream Web API for which the tenant administrator has enabled MFA (similar code, using the [on behalf of flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Service-to-service-calls-on-behalf-of-the-user)
+You have a Web API calling a downstream Web API for which the tenant administrator has enabled MFA (similar code, using the [on behalf of flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Service-to-service-calls-on-behalf-of-the-user)), like the [active-directory-dotnet-webapi-onbehalfof-ca](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca) sample.
 
 ### What happens?
 
