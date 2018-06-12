@@ -50,11 +50,9 @@ This error is likely generated as a result of Conditional Access: https://docs.m
  
 ## What can you do?
 
-Your app can prompt for MFA up-front, but it would only be for an MFA policy. That is to say, you can force all users to MFA, but not necessarily comply with Conditional Access.
- 
 You have 2 options: 
-1.	the best option is to expect these errors, and build any necessary experience around them. This will allow your app handle CA across the board, and not have to prompt non-CA'd users.
-2.	Request the resources that are generating this error in the initial Auth request.  This will tell the token service you need to fulfill any authorization requirements up-front.  
+1.	the best option is to expect these errors, and build any necessary experience around them. This will allow your app handle CA across the board, and not have to prompt non-CA'd users. For this, check the [Handling AdalClaimChallengeException](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET#handling-adalclaimchallengeexception). This is the best option.
+2.	Request the resources that are generating this error as required resources (and grant permissions if needed).  This will tell the token service you need to fulfill any authorization requirements up-front.  
 
 
 
