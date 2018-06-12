@@ -22,7 +22,7 @@
 - In the name of a user
   - [on behalf of](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Service-to-service-calls-on-behalf-of-the-user) (Service to service calls)
   - by [authorization code](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-with-authorization-codes-on-web-apps) (Web Apps)
-- Use [async controller actions](Use async controller actions)
+- Use [async controller actions](./use-async-controller-actions)
 
 ### Advanced topics
 - [Exception types](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET)
