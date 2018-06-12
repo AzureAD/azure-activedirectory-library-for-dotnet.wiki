@@ -3,34 +3,38 @@
 ### Context
 You have a Web Application signing-users and you want to call a Web API (for instance the Microsoft Graph) but the tenant administrator has enabled MFA on this Web API (or on one of it's downstream API, see below)
 ```CSharp
-            .AddOpenIdConnect(opts =>
-            {
-                […]
+ .AddOpenIdConnect(opts =>
+ {
+  […]
+
+  opts.Events = new OpenIdConnectEvents
+  {
+   OnTokenValidated = async ctx =>
+   {
+    await DoSomethingWithIdentity(ctx);
+   }
+  };
+ }
  
-                opts.Events = new OpenIdConnectEvents
-                {
-                    OnTokenValidated = async ctx =>
-                    {
-                        await DoSomethingWithIdentity(ctx);
-                    }
-                };
-            }
+ private static async Task DoSomethingWithIdentity(TokenValidatedContext context)
+ {
+  // Create an AAD client that will act on the user's behalf
+  var authContext = new AuthenticationContext(context.Options.Authority);
+  ClientCredential clientCred = new ClientCredential(context.Options.ClientId,
+                                                     context.Options.ClientSecret);
+  ClaimsIdentity claimsIdentity = context.Principal.Identity as ClaimsIdentity;
+  if (claimsIdentity == null)
+  {
+   return;
+  }
  
-        private static async Task DoSomethingWithIdentity(TokenValidatedContext context)
-        {
-            // Create an AAD client that will act on the user's behalf
-            var authContext = new AuthenticationContext(context.Options.Authority);
-            ClientCredential clientCred = new ClientCredential(context.Options.ClientId, context.Options.ClientSecret);
-            ClaimsIdentity claimsIdentity = context.Principal.Identity as ClaimsIdentity;
-            if (claimsIdentity == null)
-            {
-                return;
-            }
- 
-            // Get auth for the app to act on behalf of the user
-            UserAssertion userAssertion = new UserAssertion(context.ProtocolMessage.IdToken, "urn:ietf:params:oauth:grant-type:jwt-bearer", claimsIdentity.Name);
-            AuthenticationResult authResult = = await authContext.AcquireTokenAsync(GraphResourceUrl, clientCred, userAssertion).ConfigureAwait(false);
- 
+  // Get auth for the app to act on behalf of the user
+  UserAssertion userAssertion = new UserAssertion(context.ProtocolMessage.IdToken, 
+                                                  "urn:ietf:params:oauth:grant-type:jwt-bearer",
+                                                  claimsIdentity.Name);
+            AuthenticationResult authResult = = await authContext.AcquireTokenAsync(GraphResourceUrl, 
+                                                                                    clientCred,
+                                                                                    userAssertion).ConfigureAwait(false);
             […]
 ```
 or 
@@ -51,8 +55,8 @@ This error is likely generated as a result of Conditional Access: https://docs.m
 ## What can you do?
 
 You have 2 options: 
-1.	the best option is to expect these errors, and build any necessary experience around them. This will allow your app handle CA across the board, and not have to prompt non-CA'd users. For this, check the [Handling AdalClaimChallengeException](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET#handling-adalclaimchallengeexception). This is the best option.
-2.	Request the resources that are generating this error as required resources (and grant permissions if needed).  This will tell the token service you need to fulfill any authorization requirements up-front.  
+1.	The best option is to expect these errors, and build any necessary experience around them. This will allow your app handle CA across the board, and not have to prompt non-CA'd users. For this, check the [Handling AdalClaimChallengeException](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET#handling-adalclaimchallengeexception). This is the best option.
+2.	You can also request the resources that are generating this error (declare them as required resources and grant permissions if needed).  This will tell the token service you need to fulfill any authorization requirements up-front.  
 
 
 
