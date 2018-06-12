@@ -43,21 +43,22 @@ You have a Web API calling a downstream Web API for which the tenant administrat
 
 ### What happens?
 
-For some users, you get the following error:
+For some users, when you call the `AcquireTokenAsync` method, you get the following error:
 ```Text
-AdalClaimChallengeException: AADSTS50079: Due to a configuration change made by your administrator, or because you moved to a new location, you must enroll in multi-factor authentication to access '00000003-0000-0000-c000-000000000000'.
+AdalClaimChallengeException: AADSTS50079: Due to a configuration change made by your administrator,
+or because you moved to a new location,
+you must enroll in multi-factor authentication to access '00000003-0000-0000-c000-000000000000'.
 ```
 
 ## Why to you get this error?
 
-This error is likely generated as a result of Conditional Access: https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer.  Simply, IT admins can apply Conditional Access policies onto resources and apps that require extra conditions to be met before granting authorization. In this case, it's MFA; in another, it might be IP range restrictions or risk-rating. 
+This error is likely generated as a result of Conditional Access. The following document provides more details: https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer. IT admins can apply Conditional Access policies onto resources and apps that require extra conditions to be met before granting authorization. In the case of the issue above, it's MFA; in another, it might be IP range restrictions or risk-rating. 
  
 ## What can you do?
 
 You have 2 options: 
-1.	The best option is to expect these errors, and build any necessary experience around them. This will allow your app handle CA across the board, and not have to prompt non-CA'd users. For this, check the [Handling AdalClaimChallengeException](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET#handling-adalclaimchallengeexception). This is the best option.
+1.	The best option is to expect these errors, and build any necessary experience around them. This will allow your app handle CA across the board, and not have to prompt non-CA'd users. For this, check the [Handling AdalClaimChallengeException](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET#handling-adalclaimchallengeexception).
 2.	You can also request the resources that are generating this error (declare them as required resources and grant permissions if needed).  This will tell the token service you need to fulfill any authorization requirements up-front.  
-
 
 
 
