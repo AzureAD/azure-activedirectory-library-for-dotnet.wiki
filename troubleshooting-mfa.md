@@ -32,10 +32,10 @@ You have a Web Application signing-users and you want to call a Web API (for ins
   UserAssertion userAssertion = new UserAssertion(context.ProtocolMessage.IdToken, 
                                                   "urn:ietf:params:oauth:grant-type:jwt-bearer",
                                                   claimsIdentity.Name);
-            AuthenticationResult authResult = = await authContext.AcquireTokenAsync(GraphResourceUrl, 
-                                                                                    clientCred,
-                                                                                    userAssertion).ConfigureAwait(false);
-            […]
+  AuthenticationResult authResult = = await authContext.AcquireTokenAsync(GraphResourceUrl, 
+                                                                          clientCred,
+                                                                          userAssertion).ConfigureAwait(false);
+  […]
 ```
 or 
 
