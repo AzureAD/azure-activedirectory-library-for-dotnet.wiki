@@ -40,12 +40,9 @@ Packaging MSAL is done manually, by laying out the assemblies and the nuspec fil
 
 1. Make sure you have build MSAL in release mode. When building, you can pass extra params that control assembly versioning: /p:$(CoreSemVer) /p:$(MsalClientSemVer)
 1. Layout the assemblies and the nuspec file
-
-msbuild msal/src/Microsoft.Identity.Client/Microsoft.Identity.Client.csproj /t:LayoutNuGet /p:PackagePdb=true /p:NugetPackageRootFolder=<layout dir>
-
+`msbuild msal/src/Microsoft.Identity.Client/Microsoft.Identity.Client.csproj /t:LayoutNuGet /p:PackagePdb=true /p:NugetPackageRootFolder=<layout dir>`
 1. Package using nuget.exe (the tool has to be downloaded)
-
-nuget pack <layout dir> -Properties Configuration=Release;version=<package version> -Symbols
+`nuget pack <layout dir> -Properties Configuration=Release;version=<package version> -Symbols`
 
 ## Build ADAL (Branch: adalv3/dev)
 1. First open the Developer command prompt as administrator
