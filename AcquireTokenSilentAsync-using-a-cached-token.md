@@ -1,6 +1,11 @@
 ### Token are cached
 
-Once ADAL.NET has acquired a token for a user for a Web API, it caches it. Next time the application wants a token, it can first call ``AcquireTokenSilentAsync`` to verify if an acceptable token is in the cache. It no token is in the cache, it calls `AcquireTokenAsync`.
+Once ADAL.NET has acquired a token for a user for a Web API, it caches it, along with a Refresh token. Next time the application wants a token, it can first call ``AcquireTokenSilentAsync`` to verify if an acceptable token is in the cache:
+- If there is such a token and it has not expired, it's returned, which is fast
+- If there is a token but it has expired, ``AcquireTokenSilentAsync`` will use the cached refresh token in order to refresh the access token (request another access token and refresh token from Azure AD).
+- If no token is in the cache, ``AcquireTokenSilentAsync`` will throw an ``AdalSilentTokenAcquisitionException``, and the application will need to calls `AcquireTokenAsync` (which might require some user interaction)
+
+**Note** ADAL v2 used to expose the refresh token because you had to handle refresh yourself. With ADAL v3, this is done automatically by the library
 
 ### AcquireTokenAsync gets token from the cache
 
@@ -22,7 +27,7 @@ Now that you have seen both ``AcquireTokenAsync``, ``AcquireTokenSilentAsync``, 
 - first try to acquire a token silently, 
 - and if this call fails you try to get one interactively.
 
-Note that ``AcquireTokenSilent`` can fail for several reasons, such as the cache does not contain a token for the user, or the token has expired. For these reasons, a call to AcquireTokenAsync will usually get at token. But there are also issues such as network problems, STS unavailability, etc., which won't be directly solvable. You will see them in more details in the article about [best practices for Handling errors](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-devhowto-adal-error-handling).
+Note that ``AcquireTokenSilent`` can fail for several reasons, such as the cache does not contain a token for the user, or the token has expired and cannot be refreshed. For these reasons, a call to AcquireTokenAsync will usually get at token. But there are also issues such as network problems, STS unavailability, etc., which won't be directly solvable. You will see them in more details in the article about [best practices for Handling errors](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-devhowto-adal-error-handling).
 
 In ADAL.NET the recommended pattern is the following code snippet:
 
