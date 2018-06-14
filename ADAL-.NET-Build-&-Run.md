@@ -23,10 +23,14 @@ _To build targets for Xamarin Android (MonoAnroid7), Xamarin iOS (Xamarin.iOS10)
 ## Build ADAL manually (Branch: dev)
 All steps are to be performed from the Visual Studio 2017 Developer Prompt, unless stated otherwise.
 
-1. NuGet restore packages for Combined.NoWinRT.sln - msbuild /t:restore Combined.NoWinRT.sln 
+1. NuGet restore packages for Combined.NoWinRT.sln 
+ `msbuild /t:restore Combined.NoWinRT.sln` 
 1. NuGet restore packages for adal\ADAL.NET.VS2015.sln 
-1. msbuild Combined.NoWinRT.sln /p:configuration=Release
+1. Build Combined.NoWinRT.sln 
+`msbuild Combined.NoWinRT.sln /p:configuration=Release`
 1. (from the VS 2015 developer prompt) msbuild adal\ADAL.NET.VS2015.sln /p:configuration=Release
+
+Troubleshooting: if you get messages related to Designer.cs not present, try to build in VS 2017 as well
 
 ## Build MSAL manually (Branch: dev)
 
