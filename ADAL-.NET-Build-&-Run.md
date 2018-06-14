@@ -20,6 +20,33 @@ _To build targets for Xamarin Android (MonoAnroid7), Xamarin iOS (Xamarin.iOS10)
 1. You can run the `strongname.cmd` to ensure you have strong naming disabled for your dev box. This is required to run tests and sample apps with bits that are not signed.
 - Note: `build.cmd` calls `buildVS2017.cmd`. 
 
+## Build ADAL manually (Branch: dev)
+All steps are to be performed from the Visual Studio 2017 Developer Prompt, unless stated otherwise.
+
+1. NuGet restore packages for Combined.NoWinRT.sln - msbuild /t:restore Combined.NoWinRT.sln 
+1. NuGet restore packages for adal\ADAL.NET.VS2015.sln 
+1. msbuild Combined.NoWinRT.sln /p:configuration=Release
+1. (from the VS 2015 developer prompt) msbuild adal\ADAL.NET.VS2015.sln /p:configuration=Release
+
+## Build MSAL manually (Branch: dev)
+
+1. First, build ADAL following the instructions above
+1. NuGet restore packages for msal\MSAL.sln
+1. msbuild msal\MSAL.sln
+
+## Package MSAL
+
+Packaging MSAL is done manually, by laying out the assemblies and the nuspec file. This is because the new way of packaging (msbuild /t:pack) does not yet support the scenario of packaging 2 assemblies (see https://github.com/NuGet/Home/issues/3891)
+
+1. Make sure you have build MSAL in release mode. When building, you can pass extra params that control assembly versioning: /p:$(CoreSemVer) /p:$(MsalClientSemVer)
+1. Layout the assemblies and the nuspec file
+
+msbuild msal/src/Microsoft.Identity.Client/Microsoft.Identity.Client.csproj /t:LayoutNuGet /p:PackagePdb=true /p:NugetPackageRootFolder=<layout dir>
+
+1. Package using nuget.exe (the tool has to be downloaded)
+
+nuget pack <layout dir> -Properties Configuration=Release;version=<package version> -Symbols
+
 ## Build ADAL (Branch: adalv3/dev)
 1. First open the Developer command prompt as administrator
 1. Change the branch to adalv3/dev
