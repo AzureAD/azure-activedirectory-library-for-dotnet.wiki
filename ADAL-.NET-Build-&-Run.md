@@ -28,7 +28,7 @@ All steps are to be performed from the Visual Studio 2017 Developer Prompt, unle
 1. NuGet restore packages for adal\ADAL.NET.VS2015.sln 
 1. Build Combined.NoWinRT.sln 
 `msbuild Combined.NoWinRT.sln /p:configuration=Release`
-1. (from the VS 2015 developer prompt) msbuild adal\ADAL.NET.VS2015.sln /p:configuration=Release
+1. (from the VS 2015 developer prompt) `msbuild adal\ADAL.NET.VS2015.sln /p:configuration=Release`
 
 Troubleshooting: if you get messages related to Designer.cs not present, try to build in VS 2017 as well
 
@@ -36,7 +36,7 @@ Troubleshooting: if you get messages related to Designer.cs not present, try to 
 
 1. First, build ADAL following the instructions above
 1. NuGet restore packages for msal\MSAL.sln
-1. msbuild msal\MSAL.sln
+1. `msbuild msal\MSAL.sln /p:Configuration=Release`
 
 ## Package MSAL
 
