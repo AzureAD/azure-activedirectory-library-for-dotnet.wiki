@@ -42,9 +42,17 @@ Troubleshooting: if you get messages related to Designer.cs not present, try to 
 
 Packaging MSAL is done manually, by laying out the assemblies and the nuspec file. This is because the new way of packaging (msbuild /t:pack) does not yet support the scenario of packaging 2 assemblies (see https://github.com/NuGet/Home/issues/3891)
 
-1. Make sure you have build MSAL in release mode. When building, you can pass extra params that control assembly versioning: /p:$(CoreSemVer) /p:$(MsalClientSemVer)
+1. Make sure you have built MSAL in release mode. When building, you can pass extra params that control assembly versioning: /p:CoreSemVer=1.2.3-internal /p:MsalClientSemVer=4.5.7-beta2
 1. Layout the assemblies and the nuspec file
-`msbuild msal/src/Microsoft.Identity.Client/Microsoft.Identity.Client.csproj /t:LayoutNuGet /p:PackagePdb=true /p:NugetPackageRootFolder=<layout dir>`
+`msbuild msal/src/Microsoft.Identity.Client/Microsoft.Identity.Client.csproj /t:LayoutNuGet  /p:NugetPackageRootFolder=<layout dir>`
+1. Package using nuget.exe (the tool has to be downloaded)
+`nuget pack <layout dir> -Properties Configuration=Release;version=<package version> -Symbols`
+
+## Package ADAL 
+
+1. Make sure you have built ADAL in release mode. When building, you can pass extra params that control versioning /p:AdalClientSemVer=1.0.0 /p:CoreSemVer=2.1.1-rc
+1. Layout the assemblies and the nuspec file 
+`msbuild adal\src\Microsoft.IdentityModel.Clients.ActiveDirectory.Platform.csproj /t:LayoutNuGet /p:NugetPackageRootFolder=<layout dir>`
 1. Package using nuget.exe (the tool has to be downloaded)
 `nuget pack <layout dir> -Properties Configuration=Release;version=<package version> -Symbols`
 
