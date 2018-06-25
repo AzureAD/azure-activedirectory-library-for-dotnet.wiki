@@ -23,7 +23,7 @@ When application developers using ADAL.NET want to implement a custom serializat
 Below is an example of a secure implementation of cache serialization for a desktop public client application
 
 ```CSharp
- using Microsoft.IdentityModel.Clients.ActiveDirectory;
+using Microsoft.IdentityModel.Clients.ActiveDirectory;
 using System.IO;
 using System.Security.Cryptography;
 
