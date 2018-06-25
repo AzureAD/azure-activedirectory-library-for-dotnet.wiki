@@ -27,7 +27,7 @@ using Microsoft.IdentityModel.Clients.ActiveDirectory;
 using System.IO;
 using System.Security.Cryptography;
 
-// need to install the nuget package System.Security.Cryptography.ProtectedData
+// Please install the nuget package System.Security.Cryptography.ProtectedData
 namespace cache.example
 {
     // This is a simple persistent cache implementation for a desktop application.
