@@ -9,7 +9,7 @@ In ADAL.NET a token cache is provided by default. The serialization is provided 
 On iOS, you will need to enable `KeyChain Groups` in the `Entitlements.plist` files, otherwise the tokens won't be persisted in the key chain.
 
 #### A custom serialization is needed on .NET Framework and .NET Core
-In the case of .NET Framework and .NET core, libraries also provide a default cache but this only lasts for the duration of the application. To understand why, remember that ADAL .NET desktop/core applications can be Web applications or Web API, which might use some specific caches mechanisms like databases, a redis cache, etc .... To have a persistent token cache application in .NET Desktop or Core developers need to customize the serialization. The way to do it, is different for public client applications and confidential client applications.
+In the case of .NET Framework and .NET core, libraries also provide a default cache but this only lasts for the duration of the application. To understand why, remember that ADAL .NET desktop/core applications can be Web applications or Web API, which might use some specific caches mechanisms like databases, a Redis cache, etc .... To have a persistent token cache application in .NET Desktop or Core developers need to customize the serialization. The way to do it is different for public client applications and confidential client applications.
 
 ### Custom token cache serialization in ADAL.NET public client applications
 The types participating in the Token cache customization in ADAL.NET are:
