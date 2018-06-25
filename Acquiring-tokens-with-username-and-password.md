@@ -6,7 +6,7 @@ In general Microsoft does not advise customers to use it as it's less secure tha
 For more information about why you want to avoid using this grant, you can, for instance read the following article which explains [why Microsoft is working to make passwords a thing of the past ](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/) 
 
 ##### Getting a token with a username and password (.NET Framework only)
-you can get a token with a username and password by calling the same override as for the integrated windows authentication. You need to instanciate a ``UserPasswordCredential``, and use the corresponding override of ``AcquireTokenAsync``:
+You can get a token with a username and password by calling the same override as for the integrated windows authentication. You need to instanciate a ``UserPasswordCredential``, and use the corresponding override of ``AcquireTokenAsync``:
 ```CSharp
 result = await context.AcquireTokenAsync(resource, clientId, new UserPasswordCredential("john@contoso.com", johnsPassword));
 
