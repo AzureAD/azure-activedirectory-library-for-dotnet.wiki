@@ -27,7 +27,7 @@ Below is an example of a secure implementation of cache serialization for a desk
  // It uses DPAPI for storing tokens in a local file.
  class FileCache : TokenCache
  {
-  public string CacheFilePath {get; set;}
+  
   private static readonly object FileLock = new object();
 
   // Initializes the cache against a local file.
@@ -45,6 +45,8 @@ Below is an example of a secure implementation of cache serialization for a desk
                                                 : null);
    }
   }
+
+  public string CacheFilePath {get; set;}
 
   // Empties the persistent store.
   public override void Clear()
