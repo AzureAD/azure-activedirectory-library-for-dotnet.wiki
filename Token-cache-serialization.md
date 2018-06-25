@@ -5,7 +5,7 @@ It's relatively expensive to get an access token, because it requires an HTTP re
 #### Token cache serialization is provided by default on UWP, Xamarin.iOS and Xamarin.Android
 In ADAL.NET a token cache is provided by default. The serialization is provided by default by the ADAL for a certain number of platforms where a secure storage is available for a user as part of the platform. This is the case of UWP, Xamarin.iOS and Xamarin.Android. 
 
-#### On iOS you need to enable KeyChain Groups
+##### On iOS you need to enable KeyChain Groups
 On iOS, you will need to enable `KeyChain Groups` in the `Entitlements.plist` files, otherwise the tokens won't be persisted in the key chain.
 
 #### A custom serialization is needed on .NET Framework and .NET Core
