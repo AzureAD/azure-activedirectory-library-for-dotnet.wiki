@@ -10,7 +10,7 @@ The following are instructions to setup Visual Studio to build the Combined.NoWi
   * Mobile Development with .NET 
   * .NET Core cross-platform development 
 
-* Then from the "Individual Components" tab, you'll need these additional items: 
+* Then from the "Individual Components" tab,make sure these additional items are selected:
 
     * .NET Framework 4.5 targeting pack
     * .NET Framework 4.5.2 targeting pack
