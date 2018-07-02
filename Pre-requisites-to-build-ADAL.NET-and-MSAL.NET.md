@@ -8,7 +8,7 @@ The following are instructions to setup Visual Studio to build the Combined.NoWi
 
   * Universal Windows Platform
   * Mobile Development with .NET 
-  *.NET Core cross-platform development 
+  * .NET Core cross-platform development 
 
 * Then from the "Individual Components" tab, you'll need these additional items: 
 
