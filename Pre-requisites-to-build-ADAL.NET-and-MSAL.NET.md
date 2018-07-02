@@ -4,7 +4,12 @@ The following are instructions to setup Visual Studio to build the Combined.NoWi
 
 ## Minimal Visual Studio 2017 installation 
 
-* Install or update Visual Studio 2017 with the following workloads: Universal Windows Platform, Mobile Development with .NET and .NET Core cross-platform development 
+* Install or update Visual Studio 2017 with the following workloads: 
+
+  * Universal Windows Platform
+  * Mobile Development with .NET 
+  *.NET Core cross-platform development 
+
 * Then from the "Individual Components" tab, you'll need these additional items: 
 
     * .NET Framework 4.5 targeting pack
