@@ -6,7 +6,10 @@ It's relatively expensive to get an access token, because it requires an HTTP re
 In ADAL.NET a token cache is provided by default. The serialization is provided by default by the ADAL for a certain number of platforms where a secure storage is available for a user as part of the platform. This is the case of UWP, Xamarin.iOS and Xamarin.Android. 
 
 ##### On iOS you need to enable KeyChain Groups
-On iOS, you will need to enable `KeyChain Groups` in the `Entitlements.plist` files, otherwise the tokens won't be persisted in the key chain.
+
+On iOS, you will need to enable keychain groups in the `Entitlements.plist` file to the custom entitlements, in order for tokens to be persisted in the key chain.
+
+Also, ensure the iOS bundle identifier matches the keyvault entitlement. Finally, when signing a certificate, make sure XCode uses the same Apple Id. 
 
 #### A custom serialization is needed on .NET Framework and .NET Core
 In the case of .NET Framework and .NET core, libraries also provide a default cache but this only lasts for the duration of the application. To understand why, remember that ADAL .NET desktop/core applications can be Web applications or Web API, which might use some specific caches mechanisms like databases, a Redis cache, etc .... To have a persistent token cache application in .NET Desktop or Core developers need to customize the serialization. The way to do it is different for public client applications and confidential client applications.
