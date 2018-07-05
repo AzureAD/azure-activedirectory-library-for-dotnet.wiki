@@ -9,7 +9,9 @@ In ADAL.NET a token cache is provided by default. The serialization is provided 
 
 On iOS, you will need to enable keychain groups in the `Entitlements.plist` file to the custom entitlements, in order for tokens to be persisted in the key chain.
 
-Also, ensure the iOS bundle identifier matches the keyvault entitlement. Finally, when signing a certificate, make sure XCode uses the same Apple Id. 
+Also, ensure the iOS bundle identifier matches the keyvault entitlement. When signing a certificate, make sure XCode uses the same Apple Id. 
+
+Sometimes, you might need to include the app identifier prefix in the key chain gropus in `Entitlements.plist`. The app identifier prefix is created when you register an application with Apple and have a profile created with them.
 
 #### A custom serialization is needed on .NET Framework and .NET Core
 In the case of .NET Framework and .NET core, libraries also provide a default cache but this only lasts for the duration of the application. To understand why, remember that ADAL .NET desktop/core applications can be Web applications or Web API, which might use some specific caches mechanisms like databases, a Redis cache, etc .... To have a persistent token cache application in .NET Desktop or Core developers need to customize the serialization. The way to do it is different for public client applications and confidential client applications.
