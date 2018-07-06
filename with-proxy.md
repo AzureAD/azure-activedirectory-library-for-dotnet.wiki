@@ -6,7 +6,7 @@ ADAL.NET does not propose any API to set a proxy, however you can use the system
 
 
 ```CSharp
-#using using System.Net;
+using System.Net;
 ...
 {
  // Set the proxy
