@@ -54,7 +54,9 @@ Now decide if you want your feature or bug fix to go into the current stable ver
 
 **Bug fixes for the current stable version need to go to 'servicing' branch.**
 
-**New features for the next version should go to 'dev' branch.** 
+**New features for the next version that includes both ADAL and MSAL should go to 'dev' branch.** 
+
+**Features for ADAL.NET 3.x go to the 'adalv3/dev' branch **
 
 The master branch is effectively frozen; patches that change the SDKs
 protocols or API surface area or affect the run-time behavior of the SDK will be rejected.
