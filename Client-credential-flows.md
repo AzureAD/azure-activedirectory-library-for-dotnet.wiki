@@ -1,6 +1,6 @@
 There are three types of client secrets in ADAL.NET:
 - Application secrets
-- certificates
+- Certificates
 - Optimized client assertions
 
 ### Client Credentials with application secret in ADAL.NET
