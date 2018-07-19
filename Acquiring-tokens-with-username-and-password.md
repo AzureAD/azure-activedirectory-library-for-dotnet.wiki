@@ -15,6 +15,10 @@ result = await context.AcquireTokenAsync(resource, clientId, new UserPasswordCre
 
 > Note that this method is not available part of the ``AuthenticationContext`` class, but as an ``AcquireTokenAsync`` extension method of the ``AuthenticationContextIntegratedAuthExtensions`` class. This extension method takes as a parameter, in addition to the resource and clientId of the public client application an instance of ``UserCredential``, which in fact is, in the case of username/password, an instance of ``UserPasswordCredential``.
 
+##### Using the username/password flow from PowerShell
+
+The username/password override is actually not an override, but an extension method. If you need to use this flow in PowerShell please see the comments in [issue #1130](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1130#issuecomment-406248731)
+
 ### Samples illustrating acquiring tokens with ADAL by username/password
 Sample  | Description
 ------- | -----------
