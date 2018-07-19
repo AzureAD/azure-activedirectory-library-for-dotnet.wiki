@@ -10,7 +10,7 @@ ADAL is available for many programming languages and platforms. ADAL .NET is a l
 
 ### What platforms does each version of ADAL .NET support? 
 
-ADAL .NET v1.0 only supports Windows desktop applications. ADAL .NET v2.0 supports desktop applications, Windows 8 store, Windows Phone 8.1 store, .NET Core CLR and Windows Phone 8.1 Silverlight. ADAL .NET v3 supports all the platforms of v2.0 except Silverlight. It also supports Xamarin and Xamarin Forms for developing iOS and Android applications. 
+ADAL .NET v1.0 only supports Windows desktop applications. ADAL .NET 2.x supports desktop applications, Windows 8 store, Windows Phone 8.1 store, .NET Core CLR and Windows Phone 8.1 Silverlight. ADAL .NET v3 supports all the platforms supported by ADAL 2.x except Silverlight. It also supports Xamarin and Xamarin Forms for developing iOS and Android applications. 
 
 ### What standard protocols does ADAL follow for token acquisition? 
 
