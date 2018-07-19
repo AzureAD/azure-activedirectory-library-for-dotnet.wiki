@@ -3,7 +3,7 @@ Before using ADAL.NET you will have to [register you applications](https://docs.
 Azure AD currently supports several kinds of applications, depending on the type of users they target:
 - Azure AD v1.0 applications, let users sign-in with their work and school account, use ADAL.NET and need to be registered in the Azure portal ([https://portal.azure.com](https://portal.azure.com/)). If you are not familiar with v1.0 application registration, you might want to follow the following tutorial: [Integrate Azure AD into a Windows Desktop WPF App](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-devquickstarts-dotnet). Reading the following article will also be valuable: [Integrating applications with Azure Active Directory](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-integrating-applications)
 
-- Azure AD v2 application lets users sign-in with their work and school accounts or their personal accounts. Use [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet), which is a different library, currently in Preview, if that's what you want to do
+- Azure AD v2.0 application lets users sign-in with their work and school accounts or their personal accounts. Use [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet), which is a different library, currently in Preview, if that's what you want to do
 
 The picture below shows in which case you want to use ADAL.NET: when you want the users of the application to sign-in with Azure AD (work and school accounts), or Active Directory FederationServices ([ADFS](https://docs.microsoft.com/en-us/windows-server/identity/active-directory-federation-services))
 
