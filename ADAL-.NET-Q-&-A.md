@@ -10,7 +10,7 @@ ADAL is available for many programming languages and platforms. ADAL .NET is a l
 
 ### What platforms does each version of ADAL .NET support? 
 
-ADAL .NET v1 only supports Windows desktop applications. ADAL .NET v2 supports desktop applications, Windows 8 store, Windows Phone 8.1 store, .NET Core CLR and Windows Phone 8.1 Silverlight. ADAL .NET v3 supports all the platforms of v2 except Silverlight. It also supports Xamarin and Xamarin Forms for developing iOS and Android applications. 
+ADAL .NET v1.0 only supports Windows desktop applications. ADAL .NET v2.0 supports desktop applications, Windows 8 store, Windows Phone 8.1 store, .NET Core CLR and Windows Phone 8.1 Silverlight. ADAL .NET v3 supports all the platforms of v2.0 except Silverlight. It also supports Xamarin and Xamarin Forms for developing iOS and Android applications. 
 
 ### What standard protocols does ADAL follow for token acquisition? 
 
@@ -22,7 +22,7 @@ No. ADAL is a client library for Azure Active Directory (AAD) and Active Directo
 
 ### What STS’s does each version of ADAL support? 
 
-ADAL .NET v1 supports ACS (Access Control Service) and basic functionality of AAD. ADAL .NET v2 and v3 support AAD and ADFS 3.0, but note that ADFS does not offer all the functionality of AAD, so ADAL support for ADFS is currently limited to interactive scenarios for public (native) clients. ADAL also supports federation between AAD and ADFS which enables AAD login for ADFS users and Windows Integrated Authentication (WIA) for AAD via ADFS. 
+ADAL .NET v1.0 supports ACS (Access Control Service) and basic functionality of AAD. ADAL .NET 2.x and 3.x support AAD and ADFS 3.0, but note that ADFS does not offer all the functionality of AAD, so ADAL support for ADFS is currently limited to interactive scenarios for public (native) clients. ADAL also supports federation between AAD and ADFS which enables AAD login for ADFS users and Windows Integrated Authentication (WIA) for AAD via ADFS. 
 
 ## API Ramp Up 
 
