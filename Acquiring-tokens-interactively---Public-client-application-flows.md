@@ -1,5 +1,5 @@
 ADAL.NET applications can acquire a Token by calling ``AcquireTokenAsync``. There are several overrides of this method:
-- They don't take the same parameters to express what is (or are) the Web API(s) for which the token is requested. ADAL is about the Azure AD v1 endpoint, and therefore gets tokens for a resource
+- They don't take the same parameters to express what is (or are) the Web API(s) for which the token is requested. ADAL is about the Azure AD v1.0 endpoint, and therefore gets tokens for a resource
 - They have ways of controlling what UI will be presented to the user.
 - They are .NET async methods, which return a Task<AuthenticationResult>
 
