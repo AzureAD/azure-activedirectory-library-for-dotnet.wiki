@@ -1,7 +1,7 @@
 ADAL.NET, has one class representing a connection to Azure AD: AuthenticationContext.
 
 ### What is AuthenticationContext?
-An ``AuthenticationContext`` represents the authority you want to use for gaining access to resources (ie the authority you refer to when you need tokens). Contrary to MSAL, ``AuthenticationContext`` does not even represent an Azure AD v1 application: as you can see in the class diagram representation below ``ClientID`` (ApplicationID) of the application is not passed at the construction of this class, but needs to be passed in all (AcquireTokenXXX) requests, and sometimes even in the constructor of data structures. The AuthenticationContext is really:
+An ``AuthenticationContext`` represents the authority you want to use for gaining access to resources (ie the authority you refer to when you need tokens). Contrary to MSAL, ``AuthenticationContext`` does not even represent an Azure AD v1.0 application: as you can see in the class diagram representation below ``ClientID`` (ApplicationID) of the application is not passed at the construction of this class, but needs to be passed in all (AcquireTokenXXX) requests, and sometimes even in the constructor of data structures. The AuthenticationContext is really:
 - a connection to the Security Token Service (STS) or *authorization server* , through the Authority. 
 - and a token cache. 
 
