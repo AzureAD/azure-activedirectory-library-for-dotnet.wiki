@@ -15,7 +15,7 @@ ADAL.NET proposes 5 exception classes:
 More details are provided in the [Developer Guidance for Azure Active Directory Conditional Access](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer).
 
 #### Sample
- Handling Claim challenge exception is illustrated in the [active-directory-dotnet-webapi-onbehalfof-ca](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca) sample (See the [AccessCaApiController.cs lines 92 to 96](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca/blob/master/TodoListService/Controllers/AccessCaApiController.cs))
+ Handling Claim challenge exception is illustrated in the [active-directory-dotnet-webapi-onbehalfof-ca](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca) sample (See the [AccessCaApiController.cs lines 95 to 100(https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca/blob/master/TodoListService/Controllers/AccessCaApiController.cs#L95-L100))
 We mentioned the ``AdalError`` class which contains all the error codes.
 
 ### How to handle errors, depending on AdalError
