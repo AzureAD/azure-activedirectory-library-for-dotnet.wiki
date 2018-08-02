@@ -58,7 +58,7 @@ This error is likely generated as a result of Conditional Access. The following 
 
 You have 2 options: 
 1.	The best option is to expect these errors, and build any necessary experience around them. This will allow your app handle CA across the board, and not have to prompt non-CA'd users. For this, check the [Handling AdalClaimChallengeException](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET#handling-adalclaimchallengeexception).
-2.	You can also request the resources that are generating this error (declare them as required resources and grant permissions if needed).  This will tell the token service you need to fulfill any authorization requirements up-front.  
+2.	You can also request the resources that are generating this error (declare them as required resources in the app registration portal, and grant permissions if needed).  This will tell the token service you need to fulfill any authorization requirements up-front.  
 
 
 
