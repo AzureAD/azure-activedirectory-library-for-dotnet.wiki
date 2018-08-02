@@ -52,7 +52,7 @@ FederatedServiceReturnedError||ADFS specific
 StsMetadataRequestFailed|Metadata request to Access Control service failed. Check InnerException for more details|
 NoDataFromSts||
 UserMismatch|User '{0}' returned by service does not match user '{1}' in the request|
-UnknownUserType|Unknown User Type| This error happens when, in non-interactive flows (resource owner password credentials grant), ADAL.NET is not able to identify whether the user is a federated or managed (which is needed in order to know where to send the credentials). Managed users are user of an Azure AD tenant. Federated users are managed by another authority than Azure AD.   
+UnknownUserType|Unknown User Type| This error happens when, in non-interactive flows (resource owner password credentials grant), ADAL.NET is not able to identify whether the user is a federated or managed (which is needed in order to know where to send the credentials). Managed users are user of an Azure AD tenant. Federated users are managed by another authority than Azure AD. If you look at the logs with PII (See [New way of logging, controlling PII (ADAL.Net > 3.18)](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Logging-in-ADAL.Net#new-way-of-logging-controlling-pii-adalnet--318) ), they state the username and the account type found in the discovery response, which can help you understanding the issue   
 UnknownUser|Could not identify logged in user|
 UserRealmDiscoveryFailed|User realm discovery failed|
 AccessingWsMetadataExchangeFailed||ADFS specific. The WS metadata manifest was not retrieved
