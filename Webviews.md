@@ -11,11 +11,14 @@ One important understanding with authentication libraries and Azure AD is the fa
 - Enabling the user to consent to let the application access resources / scopes in his name just after the authentication.
 - Last, but not least, the password (if one was typed) is never stored by the application, nor the library.
 
+## therefore interactive authentication is not available in .NET Core
+
+Acquisition of tokens interactively is not available for .NET Core. Indeed, .NET Core does not provide UI components yet (and authentication requires a web browser). If you want to use .NET Core, you probably want to have a look at the [Device profile flow](Device-profile-for-devices-without-web-browsers) (also named Device code flow)
+
+
 ## ADAL.NET embbeds a web browser
 
 To host the user interaction with the STS, ADAL.NET supports an **embedded** webview option. For ADAL.NET embedded webview is the only option supported. For all the platforms that provide UI (not .NET Core), a dialog is provided by the library embedding a Web browser control.
-
-Note, finally, that for .NET Core, acquisition of tokens interactively is not available. Indeed, .NET Core does not provide UI yet.
 
 ## MSAL.NET supports both embedded and system web browers
 
