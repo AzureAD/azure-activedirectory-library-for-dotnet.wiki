@@ -4,6 +4,19 @@ Before you build and run you will need a set of SDK's and tools installed on you
 
 Please [click here](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Visual-Studio-2017-Required-Components) to view the the Visual Studio 2017 required components.
 
+## Build ADAL and MSAL manually (Branch: dev)
+
+From the Visual Studio 2017 Developer Prompt:
+
+1. NuGet restore packages for Combined.NoWinRT.sln 
+ `msbuild /t:restore Combined.NoWinRT.sln` 
+1. Build Combined.NoWinRT.sln or from Visual Studio
+`msbuild Combined.NoWinRT.sln /p:configuration=Release`
+1. Disable strong name validation for the entire box or for specific assemblies:
+`sn.exe -Vr *`
+
+Troubleshooting: if you get messages related to Designer.cs not present, try to build in VS 2017 as well
+
 ## Build ADAL/MSAL with a script (Branch: dev) 
 Important: At this point in time all tools has to be run as Admin.
 
@@ -16,15 +29,6 @@ _To build targets for Xamarin Android (MonoAnroid7), Xamarin iOS (Xamarin.iOS10)
 1. You can run the `strongname.cmd` to ensure you have strong naming disabled for your dev box. This is required to run tests and sample apps with bits that are not signed.
 - Note: `build.cmd` calls `buildVS2017.cmd`. 
 
-## Build ADAL and MSAL manually (Branch: dev)
-All steps are to be performed from the Visual Studio 2017 Developer Prompt, unless stated otherwise.
-
-1. NuGet restore packages for Combined.NoWinRT.sln 
- `msbuild /t:restore Combined.NoWinRT.sln` 
-1. Build Combined.NoWinRT.sln 
-`msbuild Combined.NoWinRT.sln /p:configuration=Release`
-
-Troubleshooting: if you get messages related to Designer.cs not present, try to build in VS 2017 as well
 
 ## Package MSAL
 
