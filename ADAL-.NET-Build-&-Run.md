@@ -11,10 +11,10 @@ From the Visual Studio 2017 Developer Prompt:
 1. NuGet restore packages for Combined.NoWinRT.sln 
 
  `msbuild /t:restore Combined.NoWinRT.sln` 
-1. Build Combined.NoWinRT.sln or from Visual Studio
+2. Build Combined.NoWinRT.sln or from Visual Studio
 
 `msbuild Combined.NoWinRT.sln /p:configuration=Release`
-1. Disable strong name validation for the entire box or for specific assemblies:
+3. Disable strong name validation for the entire box or for specific assemblies:
 
 `sn.exe -Vr *`
 
