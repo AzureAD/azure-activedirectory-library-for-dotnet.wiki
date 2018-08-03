@@ -9,10 +9,13 @@ Please [click here](https://github.com/AzureAD/azure-activedirectory-library-for
 From the Visual Studio 2017 Developer Prompt:
 
 1. NuGet restore packages for Combined.NoWinRT.sln 
+
  `msbuild /t:restore Combined.NoWinRT.sln` 
 1. Build Combined.NoWinRT.sln or from Visual Studio
+
 `msbuild Combined.NoWinRT.sln /p:configuration=Release`
 1. Disable strong name validation for the entire box or for specific assemblies:
+
 `sn.exe -Vr *`
 
 Troubleshooting: if you get messages related to Designer.cs not present, try to build in VS 2017 as well
