@@ -11,24 +11,35 @@ The flow is the following:
 
 - The application then displays to the user the content of the ``Message`` property of the ``DeviceCodeResult``. This message tells the user to go to a the URL of a web site where s/he will need to provide this code and sign-in with a web enabled device (other than the device running the application as this is a text only device). 
 - The application then executes ``AcquireTokenByDeviceCodeAsync`` which waits until the user has signed-in in the other web enabled device. At this time, the STS will return the token (the `AuthenticationResult`)
+- Since `AcquireDeviceCodeAsync` does not check the token Cache (see documentation) you might want to consider calling AcquireTokenSilentAsync first which will return the cached token
 
 ```CSharp
 static async Task<AuthenticationResult> GetTokenViaCode(AuthenticationContext ctx)
 {
-    AuthenticationResult result = null;
-    try
-    {
-        DeviceCodeResult codeResult = await ctx.AcquireDeviceCodeAsync(resource, clientId);
-        Console.WriteLine("You need to sign in.");
-        Console.WriteLine("Message: " + codeResult.Message + "\n");
-        result = await ctx.AcquireTokenByDeviceCodeAsync(codeResult);
-    }
-    catch (Exception exc)
-    {
-        Console.WriteLine("Something went wrong.");
-        Console.WriteLine("Message: " + exc.Message + "\n");
-    }
-    return result;
+ AuthenticationResult result = null;
+ try
+ {
+  result = await ac.AcquireTokenSilentAsync(resource, clientId);
+ }
+ catch (AdalException adalException)
+ {
+  if (adalException.ErrorCode == AdalError.FailedToAcquireTokenSilently
+   || adalException.ErrorCode == AdalError.InteractionRequired)
+  {
+  try
+  {
+   DeviceCodeResult codeResult = await ctx.AcquireDeviceCodeAsync(resource, clientId);
+   Console.WriteLine("You need to sign in.");
+   Console.WriteLine("Message: " + codeResult.Message + "\n");
+   result = await ctx.AcquireTokenByDeviceCodeAsync(codeResult);
+  }
+  catch (Exception exc)
+  {
+   Console.WriteLine("Something went wrong.");
+   Console.WriteLine("Message: " + exc.Message + "\n");
+  }
+ }
+ return result;
 }
 ```
 this code is extracted from the sample below (method `GetTokenViaCode`, from the app root class `Program` in [program.cs](https://github.com/Azure-Samples/active-directory-dotnet-deviceprofile/blob/a1ae72fcc23263b4078af9de4af2dc6cdfafab41/DirSearcherClient/Program.cs#L202-L220))
