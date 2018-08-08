@@ -15,6 +15,8 @@ You might need to include the app identifier prefix in the key chain groups in `
 
 ![app identifier prefix screenshot](app-identifier-prefix.png)
 
+##### Enable token cache sharing across iOS applications
+
 #### A custom serialization is needed on .NET Framework and .NET Core
 In the case of .NET Framework and .NET core, libraries also provide a default cache but this only lasts for the duration of the application. To understand why, remember that ADAL .NET desktop/core applications can be Web applications or Web API, which might use some specific caches mechanisms like databases, a Redis cache, etc .... To have a persistent token cache application in .NET Desktop or Core developers need to customize the serialization. The way to do it is different for public client applications and confidential client applications.
 
