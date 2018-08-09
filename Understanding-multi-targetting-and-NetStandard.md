@@ -114,7 +114,7 @@ public void Foo()
 #if NETSTANDARD1_3
     throw new PlatformNotSupportedException();
 #endif
-#elif UWP
+#elif WINDOWS_APP
     // uwp implementation or exception
 #else
     // other implementations ...
