@@ -112,12 +112,12 @@ So a safer way to write code in libraries like MSAL is:
 public void Foo() 
 {
 #if NETSTANDARD1_3
-throw new PlatformNotSupportedException();
+    throw new PlatformNotSupportedException();
 #endif
 #elseif UWP
-// uwp implementation or exception
+    // uwp implementation or exception
 #else
-// other implementations ...
+    // other implementations ...
 #endif
 }
 ```
