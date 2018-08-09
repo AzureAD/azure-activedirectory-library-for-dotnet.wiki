@@ -4,7 +4,7 @@
 
 Consider the following programming metaphor - NetStandard is an interface and platforms such as net45, monoandroid8.0, netcoreapp are implementations of this interface. This means that the platform (e.g. net45) can have more public APIs than netstandard. 
 
-Our libraries are built against multiple frameworks, at the time of writing these are: 
+Our libraries are built against multiple frameworks, at the time of writing, these are: 
 
 - netstandard1.3;
 - net45;
@@ -16,7 +16,7 @@ Our libraries are built against multiple frameworks, at the time of writing thes
 
 ## How does .net resolve these platforms
 
-When we build the package, msbuild runs a foreach loop on the paltforms above. It buils a distinct DLL for each of them. If you have a look at a nupkg (just rename it to zip and look inside the archive), you'll see this. 
+When we build the package, msbuild runs a foreach loop on the paltforms above. It builds a distinct DLL for each of them. If you have a look at a nupkg (just rename it to zip and look inside the archive), you'll see this. 
 
 It's actually NuGet that figures out which DLL is needed for a specific application. You can use [this tool](http://nugettoolsdev.azurewebsites.net/3.5.0-beta2-1484/get-nearest-framework?project=netcoreapp1.0&package=netstandard1.3%0D%0Auap10.0%0D%0Anet45) to simulate NuGet. 
 
@@ -55,7 +55,7 @@ Consider that MSAL library is built against the frameworks described above and I
 | Windows 8.0  | Error |
 
 
-Note that all of the platforms are backwards compatible, like concentric cirlcles, e.g,: 
+Note that all of the platforms are backwards compatible, like concentric circles, e.g,: 
 
 netstandard1.0 implements netstandard1.1 implements netstandard 1:3 etc.
 net45 extends net46 extends net461 etc.
@@ -69,7 +69,7 @@ You might be wondering why would anyone build an app / library against netstanda
 
 ### What happens to NetStandard at runtime
 
-Since netstandard is an interface, it cannot function on its own, i.e. all the methods in all the classes in netstandard.dll do nothing or throw exceptions. When an application, for example ne45, takes a dependency on a netstandard library, the developer codes against these empty / exception throwing methods. But at runtime, these methods are typeforwareded to an actual implementation. 
+Since netstandard is an interface, it cannot function on its own, i.e. all the methods in all the classes in netstandard.dll do nothing or throw exceptions. When an application, for example net45, takes a dependency on a netstandard library, the developer codes against these empty / exception throwing methods. But at runtime, these methods are typeforwarded to an actual implementation. 
 
 For example you might write Environment.GetEnvironmentVariable() in your netstandard library, and this will be typeforwarded to the actual implementation of getting env variables in .netcore, iOS, android, uwp etc. 
 
@@ -89,7 +89,7 @@ The structure is similar to the diagram below - a common.dll has all the common 
 
 #### And here is the catch: 
 
-At **build time**, Visual Studio will tell you that you can use any API from the netstandard1.3 MSAL. This is because Common.dll is build against netstandard2.0 and MSAL is build against a bunch of stuff including netstandard1.3. 
+At **build time**, Visual Studio will tell you that you can use any API from the netstandard1.3 MSAL. This is because Common.dll is built against netstandard2.0 and MSAL is built against a bunch of stuff including netstandard1.3. 
 
 At **run time**, .NET will actually use the UWP (or iOS or Android) MSAL library, depending on what application you run. 
 
@@ -101,7 +101,7 @@ public void Foo() {...}
 #endif
 ```
 
-You'll be able to take a dependency on Foo from the XForms app, but an **runtime** you'll get a method not implemented exception. 
+You'll be able to take a dependency on Foo from the XForms app, but at **runtime** you'll get a method not implemented exception. 
 
 #### Prefer throwing PlatformNotSupported to #if
 
