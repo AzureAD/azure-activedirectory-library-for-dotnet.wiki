@@ -57,8 +57,8 @@ Consider that MSAL library is built against the frameworks described above and I
 
 Note that all of the platforms are backwards compatible, like concentric circles, e.g,: 
 
-netstandard1.0 extends netstandard1.1 extends netstandard 1:3 etc.
-net45 extends net46 extends net461 etc.
+netstandard1.3 extends netstandard1.2 extends netstandard1.1 etc.
+net461 extends net46 extends net45 etc.
 
 ### What does it mean to build against NetStandard
 
