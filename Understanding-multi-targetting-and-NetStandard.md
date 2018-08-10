@@ -85,6 +85,7 @@ When we develop multi-framework code, like ADAL and MSAL, we have 2 mechanisms o
 The structure is similar to the diagram below - a common.dll has all the common code and actual libraries have the platform specific code: 
 
 |Common.DLL (netstandard2.0)| ---> |MSAL|
+
 |UWP.DLL|, |iOS.DLL|, |Android.DLL| --> |Common.DLL|
 
 #### And here is the catch: 
