@@ -14,7 +14,7 @@ ADAL.NET supports several platforms:
 - [Xamarin](https://www.xamarin.com/) Android, 
 - Xamarin iOS,
 - [UWP](https://docs.microsoft.com/en-us/windows/uwp/get-started/universal-application-platform-guide), 
-- Windows 8.1 (WinRT). 
+- Windows 8.1 (WinRT). The last version of ADAL supporting Windows 8.1 and Windows Phone 8.1 is ADAL 3.19.8. Support for these platform was dropped in ADAL 4.x
 
 > Important
 
