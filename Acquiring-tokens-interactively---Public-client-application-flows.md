@@ -120,7 +120,7 @@ On iOS, PlatformParameter has other members enabling application developer to co
 - ``TransitioningDelegate`` (of type UIKit.UIModalPresentationStyle) enables application developers to fine tune the transitions by providing custom code.
 
 ### Properties of PlatformParameter specific to WinRT and UWP (Corporate network)
-WinRT has the following property ``UseCorporateNetwork`` is a boolean which enables the Win8.1 and UWP application to benefit from windows integrated authentication (and therefore SSO with the user signed-in with the operating system) if this user is signed-in with an account in a federated Azure AD tenant. This leverages WAB (Web Authentication Broker). 
+The WinRT (until ADAL 3.x) and UWP platforms have the following property ``UseCorporateNetwork`` is a boolean which enables the Win8.1 and UWP application to benefit from windows integrated authentication (and therefore SSO with the user signed-in with the operating system) if this user is signed-in with an account in a federated Azure AD tenant. This leverages WAB (Web Authentication Broker).
 
 **Important:**
 Setting this property to true assumes that the application developer has enabled Windows Integrated Authentication (WIA) in the application. For this:
@@ -133,6 +133,8 @@ WIA is not enabled by default because applications requesting the Enterprise Aut
 > Note that the underlying implementation on the UWP platform (WAB) does not work correctly in Enterprise scenarios where Conditional Access was enabled. The symptom is that the user tries to sign-in with Windows hello, and is proposed to choose a certificate, but the certificate for the pin is not found, or the user chooses it, but never get prompted for the Pin. A workaround is to use an alternative method (username/password + phone authentication), but the experience is not good. In the future, ADAL and MSAL will need to leverage WAM, which will solve the problem.
 
 #### Getting the Redirect URI in the case of windows 8.1 store applications
+> Note: Support for Win8.1 and Windows Phone 8.1 stopped in ADAL 4.x. Windows 10 application (UWP) are still supported
+
 In the case of windows store applications, you will need to discover the callback uri for your Windows Phone app. The simplest way to do it is to add a line in the Initialization method (for instance in the MainPage) and set a breakpoint on this line in the method:
 
 ```CSharp
