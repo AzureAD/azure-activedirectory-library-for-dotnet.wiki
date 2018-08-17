@@ -34,6 +34,11 @@ result = await authContext.AcquireTokenAsync(graphResourceId,
 
 ```
 
+## Handling claim challenge exceptions.
+See [Handling ADAL.NET claim challenge exceptions](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET#handling-adalclaimchallengeexception)
+See also [Developer Guidance for Azure Active Directory Conditional Access](https://docs.microsoft.com/en-us/azure/active-directory/develop/conditional-access-dev-guide)
+
+
 ## Samples illustrating the on-behalf-of flow with ADAL.NET
 Sample | Platform | Description 
 ------ | -------- | -----------
