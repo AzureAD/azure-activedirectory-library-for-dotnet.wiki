@@ -51,3 +51,6 @@
 ### Other resources
 - [ADAL.NET reference documentation](https://docs.microsoft.com/active-directory/adal/microsoft.identitymodel.clients.activedirectory)
 - [Azure AD Developer guide](https://aka.ms/aaddev)
+
+### Log messages
+- [Cache persistence errors](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/net-cache-persistence-errors)
