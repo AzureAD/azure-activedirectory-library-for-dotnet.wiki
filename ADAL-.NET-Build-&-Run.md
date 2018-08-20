@@ -69,3 +69,7 @@ To fix this follow these steps
 4. Now you can run the project!
 
 I got all the info from the following [issue](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/858).
+
+## Android Emulator Hardware Acceleration
+The Android Emulator now supports [Hyper-V as well as HAXM](https://docs.microsoft.com/en-us/xamarin/android/get-started/installation/android-emulator/hardware-acceleration?tabs=vswin)
+
