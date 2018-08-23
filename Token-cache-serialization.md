@@ -28,37 +28,37 @@ The types participating in the Token cache customization in ADAL.NET are:
 
 ![image](https://user-images.githubusercontent.com/13203188/36143735-35f8aee0-10ac-11e8-8abc-1d73e9bdfdf1.png)
 
-When application developers using ADAL.NET want to implement a custom serialization, they will inherit from ``TokenCache`` and set at least the ``BeforeAccess`` (to deserialize the cache from its persistent storage) and ``AfterAccess`` (to serialize the cache to its persistent storage)
-Below is an example of a secure implementation of cache serialization for a desktop public client application
+When application developers using ADAL.NET want to implement a custom serialization, they will inherit from ``TokenCache`` and set at least the ``BeforeAccess`` (to deserialize the cache from its persistent storage) and ``AfterAccess`` (to serialize the cache to its persistent storage).
+
+In ADAL V4.x you have two options, depending on if you want to serialize the cache only to the ADAL V3 format, or if you also want to serialize it with the new unified cache format, which is common with MSAL, but also across the platforms.
+
+#### Custom serialization in legacy format (ADAL V3 compatible)
+
+Below is an example of a secure implementation of cache serialization for a desktop public client application (.NET Framework). This serializes the cache with the ADAL 3.x format, and this code can be used in ADAL 3.x and ADAL 4.x applications if you don't want additional compatibility with MSAL (next generation's library)
 
 ```CSharp
 using Microsoft.IdentityModel.Clients.ActiveDirectory;
 using System.IO;
 using System.Security.Cryptography;
 
-// Please install the nuget package System.Security.Cryptography.ProtectedData
-namespace cache.example
+namespace ADALV3Sample
 {
-    // This is a simple persistent cache implementation for a desktop application.
-    // It uses DPAPI for storing tokens in a local file.
-    class EncryptedFileCache : TokenCache
+    // This is a simple persistent cache implementation for an ADAL V3 desktop application
+    class FilesBasedAdalV3TokenCache : TokenCache
     {
-        private static readonly object fileLock = new object();
-        private string cacheFilePath;
+        public string CacheFilePath { get; }
+        private static readonly object FileLock = new object();
 
         // Initializes the cache against a local file.
-        // If the file is already present, it loads its content in the ADAL cache
-        public EncryptedFileCache(string filePath = @".\TokenCache.dat")
+        // If the file is already rpesent, it loads its content in the ADAL cache
+        public FilesBasedAdalV3TokenCache(string filePath)
         {
-            cacheFilePath = filePath;
+            CacheFilePath = filePath;
             this.AfterAccess = AfterAccessNotification;
             this.BeforeAccess = BeforeAccessNotification;
-            lock (fileLock)
+            lock (FileLock)
             {
-                this.Deserialize(File.Exists(cacheFilePath) ?
-                     ProtectedData.Unprotect(File.ReadAllBytes(cacheFilePath), null,
-                                             DataProtectionScope.CurrentUser)
-                                                            : null);
+                this.Deserialize(ReadFromFileIfExists(CacheFilePath));
             }
         }
 
@@ -66,19 +66,16 @@ namespace cache.example
         public override void Clear()
         {
             base.Clear();
-            File.Delete(cacheFilePath);
+            File.Delete(CacheFilePath);
         }
 
         // Triggered right before ADAL needs to access the cache.
         // Reload the cache from the persistent store in case it changed since the last access.
         void BeforeAccessNotification(TokenCacheNotificationArgs args)
         {
-            lock (fileLock)
+            lock (FileLock)
             {
-                this.Deserialize(File.Exists(cacheFilePath) ?
-                                 ProtectedData.Unprotect(File.ReadAllBytes(cacheFilePath), null,
-                                                         DataProtectionScope.CurrentUser)
-                                                            : null);
+                this.Deserialize(ReadFromFileIfExists(CacheFilePath));
             }
         }
 
@@ -88,20 +85,158 @@ namespace cache.example
             // if the access operation resulted in a cache update
             if (this.HasStateChanged)
             {
-                lock (fileLock)
+                lock (FileLock)
                 {
                     // reflect changes in the persistent store
-                    File.WriteAllBytes(cacheFilePath, ProtectedData.Protect(this.Serialize(),
-                                       null, DataProtectionScope.CurrentUser));
+                    WriteToFileIfNotNull(CacheFilePath, this.Serialize());
                     // once the write operation took place, restore the HasStateChanged bit to false
                     this.HasStateChanged = false;
                 }
             }
         }
+
+        /// <summary>
+        /// Read the content of a file if it exists
+        /// </summary>
+        /// <param name="path">File path</param>
+        /// <returns>Content of the file (in bytes)</returns>
+        private byte[] ReadFromFileIfExists(string path)
+        {
+            byte[] protectedBytes = (!string.IsNullOrEmpty(path) && File.Exists(path)) 
+                ? File.ReadAllBytes(path) : null;
+            byte[] unprotectedBytes = (protectedBytes != null) 
+                ? ProtectedData.Unprotect(protectedBytes, null, DataProtectionScope.CurrentUser) : null;
+            return unprotectedBytes;
+        }
+
+        /// <summary>
+        /// Writes a blob of bytes to a file. If the blob is <c>null</c>, deletes the file
+        /// </summary>
+        /// <param name="path">path to the file to write</param>
+        /// <param name="blob">Blob of bytes to write</param>
+        private static void WriteToFileIfNotNull(string path, byte[] blob)
+        {
+            if (blob != null)
+            {
+                byte[] protectedBytes = ProtectedData.Protect(blob, null, DataProtectionScope.CurrentUser);
+                File.WriteAllBytes(path, protectedBytes);
+            }
+            else
+            {
+                File.Delete(path);
+            }
+        }
     }
 }
 
+```
 
+#### Custom serialization in dual format (ADAL V3 compatible and Unified cache)
+
+From ADAL 4.x, if can also enable backward and forward compatibility with the unified cache format (which is the same across ADAL and MSAL, and also across platforms). For this you will need to do a bit more work and serialize the AdalV3 compatible cache and the ADAL V4. / MSAL 2.x unified format cache in different locations. Here is an example on how you would want to do it:
+
+```CSharp
+using Microsoft.Identity.Core.Cache;
+using Microsoft.IdentityModel.Clients.ActiveDirectory;
+using System.IO;
+using System.Security.Cryptography;
+
+namespace ADALV4Sample
+{
+    // This is a simple persistent cache implementation for a desktop application (from ADAL 4.x)
+    class FilesBasedTokenCache : TokenCache
+    {
+        public string AdalV3CacheFilePath { get; }
+        public string UnifiedCacheFilePath { get; }
+        private static readonly object FileLock = new object();
+
+        // Initializes the cache against a local file.
+        // If the file is already rpesent, it loads its content in the ADAL cache
+        public FilesBasedTokenCache(string adalV3FilePath, string unifiedCacheFilePath)
+        {
+            AdalV3CacheFilePath = adalV3FilePath;
+            this.AfterAccess = AfterAccessNotification;
+            this.UnifiedCacheFilePath = unifiedCacheFilePath;
+            this.BeforeAccess = BeforeAccessNotification;
+            lock (FileLock)
+            {
+                CacheData cacheData = new CacheData();
+                cacheData.AdalV3State = ReadFromFileIfExists(AdalV3CacheFilePath);
+                cacheData.UnifiedState = ReadFromFileIfExists(UnifiedCacheFilePath);
+                this.DeserializeAdalAndUnifiedCache(cacheData);
+            }
+        }
+
+        // Empties the persistent store.
+        public override void Clear()
+        {
+            base.Clear();
+            File.Delete(AdalV3CacheFilePath);
+            File.Delete(UnifiedCacheFilePath);
+        }
+
+        // Triggered right before ADAL needs to access the cache.
+        // Reload the cache from the persistent store in case it changed since the last access.
+        void BeforeAccessNotification(TokenCacheNotificationArgs args)
+        {
+            lock (FileLock)
+            {
+                CacheData cacheData = new CacheData();
+                cacheData.AdalV3State = ReadFromFileIfExists(AdalV3CacheFilePath);
+                cacheData.UnifiedState = ReadFromFileIfExists(UnifiedCacheFilePath);
+                this.DeserializeAdalAndUnifiedCache(cacheData);
+            }
+        }
+
+        // Triggered right after ADAL accessed the cache.
+        void AfterAccessNotification(TokenCacheNotificationArgs args)
+        {
+            // if the access operation resulted in a cache update
+            if (this.HasStateChanged)
+            {
+                lock (FileLock)
+                {
+                    // reflect changes in the persistent store
+                    CacheData cacheData = this.SerializeAdalAndUnifiedCache();
+                    WriteToFileIfNotNull(AdalV3CacheFilePath, cacheData.AdalV3State);
+                    WriteToFileIfNotNull(UnifiedCacheFilePath, cacheData.UnifiedState);
+                    // once the write operation took place, restore the HasStateChanged bit to false
+                    this.HasStateChanged = false;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Read the content of a file if it exists
+        /// </summary>
+        /// <param name="path">File path</param>
+        /// <returns>Content of the file (in bytes)</returns>
+        private byte[] ReadFromFileIfExists(string path)
+        {
+            byte[] protectedBytes = (!string.IsNullOrEmpty(path) && File.Exists(path)) ? File.ReadAllBytes(path) : null;
+            byte[] unprotectedBytes = (protectedBytes != null) ? ProtectedData.Unprotect(protectedBytes, null, DataProtectionScope.CurrentUser) : null;
+            return unprotectedBytes;
+        }
+
+        /// <summary>
+        /// Writes a blob of bytes to a file. If the blob is <c>null</c>, deletes the file
+        /// </summary>
+        /// <param name="path">path to the file to write</param>
+        /// <param name="blob">Blob of bytes to write</param>
+        private static void WriteToFileIfNotNull(string path, byte[] blob)
+        {
+            if (blob != null)
+            {
+                byte[] protectedBytes = ProtectedData.Protect(blob, null, DataProtectionScope.CurrentUser);
+                File.WriteAllBytes(path, protectedBytes);
+            }
+            else
+            {
+                File.Delete(path);
+            }
+        }
+    }
+}
 ```
 
 ### Custom token cache serialization in Web applications / Web API
