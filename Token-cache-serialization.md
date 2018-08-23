@@ -133,7 +133,31 @@ namespace ADALV3Sample
 
 #### Custom serialization in dual format (ADAL V3 compatible and Unified cache)
 
-From ADAL 4.x, if can also enable backward and forward compatibility with the unified cache format (which is the same across ADAL and MSAL, and also across platforms). For this you will need to do a bit more work and serialize the AdalV3 compatible cache and the ADAL V4. / MSAL 2.x unified format cache in different locations. Here is an example on how you would want to do it:
+ADAL V4, in addition to the pre-existing `Deserialize(byte[] adalState)` method, introduces methods that enable you to serialize and deserialize the cache in a dual format:
+
+```CSharp
+public class TokenCache 
+{
+ …
+ public void DeserializeAdalAndUnifiedCache(CacheData cacheData);
+ public CacheData SerializeAdalAndUnifiedCache();
+ …
+}
+```
+
+with `CacheData` being a new data structure, shared by both ADAL V4 and MSAL V2, and containing blobs corresponding to the token cache in both the ADAL V3 format, and the new Unified cache format, which is shared between ADAL and MSAL and across platforms (See next paragraph for an example for iOS)
+
+```CSharp
+namespace Microsoft.Identity.Core.Cache 
+{
+    public class CacheData
+    {
+        public byte[] AdalV3State { get; set; }
+        public byte[] UnifiedState { get; set; }
+    }
+}
+```
+In ADAL.NET V4, you can add serialization with the new Unified cache format (which is really a json blob), therefore getting compatibility with MSAL.NET V2.x. The code to write is then slightly different as you will serialize both cache representations to two different files. Here is some ready to reuse code for .NET framework applications:
 
 ```CSharp
 using Microsoft.Identity.Core.Cache;
