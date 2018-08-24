@@ -42,6 +42,8 @@
 - [ADAL.NET Build & Run](ADAL-.NET-Build-&-Run)
 - [ADAL.NET and MSAL.NET Prerequisites](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisites-to-build-ADAL.NET-and-MSAL.NET)
 - [Understanding multi-targetting and netstandard](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Understanding-multi-targetting-and-NetStandard)
+- [Understanding code sharing](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Sharing-Code)
+- [Understanding strong naming](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Strong-Naming)
 
 ### FAQ
 - [embedded browser](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-uses-an-embedded-web-browser)
