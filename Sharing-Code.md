@@ -36,7 +36,9 @@ The unified solution still contains a Core.dll with associated unit tests. Howev
 
 ### Authoring code and tests
 
-If you add new code to core, you'll need to copy any <PackageReference/> to ADAL and MSAL (you'll get errors if you don't anyway).
+Adding and removing code should not be a problem. 
+
+If you take a new dependency on a NuGet package from core, you'll need to copy it to ADAL and MSAL (you'll get errors if you don't anyway).
 
 If you add or remove  platform specific code to core, outside the Platform directories, you'll need to update the ADAL and MSAL csproj for the conditional compilation.
 
