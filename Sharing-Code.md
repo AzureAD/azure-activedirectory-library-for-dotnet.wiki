@@ -14,12 +14,12 @@ We have looked at 3 possibilities of sharing code and decided on #3:
 **PROS:** Core.dll does not have a public API therefore it is not packaged; sharing code is simple;
 **CONS:** ADAL and MSAL will NOT run togheter because .net will load core.dll only once and all the dependency injections will fail (e.g. CoreLogger will be initialized to AdalLogger and then to MsalLogger and will remain as MsalLogger even if called from ADAL); 
 
-1. Share code through a common assembly - core.dll. Package core.dll separately.
+2. Share code through a common assembly - core.dll. Package core.dll separately.
 
 **PROS:** sometimes ADAL and MSAL will be able to run toghter
 **CONS:** If ADAL 4.0 depends on Core 1.5 and MSAL 2.0 depends on Core 1.4, then a user consuming both can add an [assembly binding configuration](https://stackoverflow.com/questions/3158928/referencing-2-different-versions-of-log4net-in-the-same-solution) to use both - not a great user experience but it works. If however ADAL 4.0 and MSAL 2.0 both depend on Core 1.2, then the assembly loader will load Core 1.2 a single time and the problem of Approach #1 occurs;
 
-1. Do not share code through a common assembly. Instead, include code files to be shared in ADAL and MSAL. 
+3. Do not share code through a common assembly. Instead, include code files to be shared in ADAL and MSAL. 
 
 **PROS:** code sharing still works; no more core.dll; simplified packaging tasks (no more manual updating of nuspec)
 **CONS:** Some developer tasks become more complex - conditional compilation details from Core will need to be duplicated in ADAL and MSAL
