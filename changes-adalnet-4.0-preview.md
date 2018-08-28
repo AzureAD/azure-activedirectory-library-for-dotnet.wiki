@@ -1,6 +1,6 @@
 ## Changes in ADAL.NET from 3.x to 4.x
 
-ADAL.NET and MSAL.NET are multi-platform, running on .NET Framework .NET Core, UWP, and also Xamarin.iOS and Xamarin.Android. We have simplified and modernized the platforms supported by ADAL.NET and MSAL.NET.
+ADAL.NET and MSAL.NET are multi-platform, running on .NET Framework, .NET Core, UWP, and also Xamarin.iOS and Xamarin.Android. We have simplified and modernized the platforms supported by ADAL.NET and MSAL.NET.
 
 ### Changes in ADAL.NET's structure
 
@@ -19,7 +19,8 @@ ADAL.NET and MSAL.NET are multi-platform, running on .NET Framework .NET Core, U
 - NetStandard1.3
 - NetCore45, which was for windows store applications (Win8)
 - MonoAndroid7 (For Xamarin.Android)
-- Xamarin.iOS10Portable-net45+win (PCL, but it's better to use NetStandard 1.1 anyway for PCL libraries)
+- Xamarin.iOS10
+- Portable-net45+win (PCL, but it's better to use NetStandard 1.1 anyway for PCL libraries)
 
 </td>
 <td>
@@ -43,7 +44,7 @@ ADAL.NET and MSAL.NET are multi-platform, running on .NET Framework .NET Core, U
 
 ### No significant breaking changes in ADAL.NET
 
-There are no major breaking changes in ADAL.NET public API beyond the changes in the platforms, the removal of the assembly named `Microsoft.Identity.Models.Clients.ActiveDirectory.Platform.dll (which was only here for binary compatibility in the ADAL 3.x series)` and the removal of a type that should not have been public in the internal sub namespace (`WebBrowserNavigateErrorEventHandler` in the net45 platform, `Resource` in the Xamarin.Android platform). We bumped-up the major version from 3. to 4. because of these breaking changes (mostly binary).
+There are no major breaking changes in ADAL.NET public API beyond the changes in the platforms, the removal of the assembly named `Microsoft.Identity.Models.Clients.ActiveDirectory.Platform.dll` (which was only here for binary compatibility in the ADAL 3.x series) and the removal of a type that should not have been public in the internal sub namespace (`WebBrowserNavigateErrorEventHandler` in the net45 platform, `Resource` in the Xamarin.Android platform). We bumped-up the major version from 3. to 4. because of these breaking changes (mostly binary).
 
 ### Addition to ADAL.NET's public API
 
@@ -83,7 +84,7 @@ Note that on mobile platforms (UWP, Xamarin.iOS, Xamarin.Android), you will bene
 
 #### Enabling SSO between apps on Xamarin.iOS
 
-On the iOS platform, the unified token cache format and location is even shared with ADAL.iOS and MSAL.iOS, therefore enabling SSO between a native IOS application (leveraging ADAL.iOS or MSAL.iOS) and a Xamarin ADAL.NET or MSAL.NET application. This is something that some of you requested in order to move legacy native applications to Xamarin, without losing the SSO state.
+On the iOS platform, the unified token cache format and location is even shared with ADAL.iOS and MSAL.iOS, therefore enabling SSO between a native iOS application (leveraging ADAL.iOS or MSAL.iOS) and a Xamarin ADAL.NET or MSAL.NET application. This is something that some of you requested in order to move legacy native applications to Xamarin, without losing the SSO state.
 For this, in ADAL.NET, in the Xamarin.iOS platform, AuthenticationContext has a new property named `KeychainSecurityGroup`. This Xamarin iOS specific property enables you to direct the application to share the token cache with other applications sharing the same keychain security group. If you provide this key, you must add the capability to your Application Entitlement. For more info, see [Enable token cache sharing across iOS applications](https://aka.ms/adal-net-sharing-cache-on-ios).
 
 **Note:** This API may change in a future release to align better with the ADAL.iOS (native) library.
