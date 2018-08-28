@@ -20,12 +20,12 @@ You might need to include the app identifier prefix in the key chain groups in `
 From ADAL 4.x, you can specify the Keychain Security Group to use for persisting the token cache. This enables you to share the token cache between several applications having the same keychain security group (ADAL.NET and MSAL.NET Xamarin.iOS applications as well as native iOS applications developed with [ADAL.objc](https://github.com/AzureAD/azure-activedirectory-library-for-objc) or [MSAL.objc](https://github.com/AzureAD/microsoft-authentication-library-for-objc)). For this you need to set the `KeychainSecurityGroup` property of `AuthenticationContext` to the same value in all the applications.
 
 #### A custom serialization is needed on .NET Framework and .NET Core
-In the case of .NET Framework and .NET core, libraries also provide a default cache but this only lasts for the duration of the application. To understand why, remember that ADAL .NET desktop/core applications can be Web applications or Web API, which might use some specific caches mechanisms like databases, a Redis cache, etc .... To have a persistent token cache application in .NET Desktop or Core developers need to customize the serialization. The way to do it is different for public client applications and confidential client applications.
+In the case of .NET Framework and .NET core, the libraries also provide a default cache but this only lasts for the duration of the application. To understand why, remember that ADAL .NET desktop/core applications can be Web applications or Web API, which might use some specific cache mechanisms like databases, a Redis cache, etc .... To have a persistent token cache application in .NET Desktop or Core developers need to customize the serialization. The way to do it is different for public client applications and confidential client applications.
 
 ### Custom token cache serialization in ADAL.NET public client applications
 The types participating in the Token cache customization in ADAL.NET are:
 - ``TokenCache``
-- ``TokenCache.TokenCacheNotification`` and ``TokenCacheNotificationArgs`` which are a delegate (and its associated event arg) that represents the signature of methods which will react to cache events (``AfterAccess``, ``BeforeAccess``, and ``BeforeWrite``)
+- ``TokenCache.TokenCacheNotification`` and ``TokenCacheNotificationArgs`` which is a delegate (and its associated event arg) that represents the signature of methods which will react to cache events (``AfterAccess``, ``BeforeAccess``, and ``BeforeWrite``)
 - ``TokenCacheItem`` which represents the information about items in the token cache.
 
 ![image](https://user-images.githubusercontent.com/13203188/36143735-35f8aee0-10ac-11e8-8abc-1d73e9bdfdf1.png)
@@ -34,7 +34,7 @@ When application developers using ADAL.NET want to implement a custom serializat
 
 In ADAL V4.x you have two options, depending on if you want to serialize the cache only to the ADAL V3 format, or if you also want to serialize it with the new unified cache format, which is common with MSAL, but also across the platforms.
 
-The customization of Token cache serialization to share the SSO state between ADAL.NET 3.x, ADAL.NET 4.x and MSAL.NET is explained part of the following sample: [active-directory-dotnet-v1-to-v2](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2)
+The customization of Token cache serialization to share the SSO state between ADAL.NET 3.x, ADAL.NET 4.x and MSAL.NET is explained in the following sample: [active-directory-dotnet-v1-to-v2](https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2)
 
 #### Custom serialization in legacy format (ADAL V3 compatible)
 
@@ -54,7 +54,7 @@ namespace ADALV3Sample
         private static readonly object FileLock = new object();
 
         // Initializes the cache against a local file.
-        // If the file is already rpesent, it loads its content in the ADAL cache
+        // If the file is already present, it loads its content in the ADAL cache
         public FilesBasedAdalV3TokenCache(string filePath)
         {
             CacheFilePath = filePath;
@@ -149,7 +149,7 @@ public class TokenCache
 }
 ```
 
-with `CacheData` being a new data structure, shared by both ADAL V4 and MSAL V2, and containing blobs corresponding to the token cache in both the ADAL V3 format, and the new Unified cache format, which is shared between ADAL and MSAL and across platforms (See next paragraph for an example for iOS)
+With `CacheData` being a new data structure, shared by both ADAL V4 and MSAL V2, and containing blobs corresponding to the token cache in both the ADAL V3 format, and the new Unified cache format, which is shared between ADAL and MSAL and across platforms (See next paragraph for an example for iOS)
 
 ```CSharp
 namespace Microsoft.Identity.Core.Cache 
@@ -179,7 +179,7 @@ namespace ADALV4Sample
         private static readonly object FileLock = new object();
 
         // Initializes the cache against a local file.
-        // If the file is already rpesent, it loads its content in the ADAL cache
+        // If the file is already present, it loads its content in the ADAL cache
         public FilesBasedTokenCache(string adalV3FilePath, string unifiedCacheFilePath)
         {
             AdalV3CacheFilePath = adalV3FilePath;
