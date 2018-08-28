@@ -75,7 +75,7 @@ namespace Microsoft.Identity.Core.Cache
 }
 ```
 
-In ADAL.NET V3, you could customize token cache serialization in desktop applications, serializing to a file, like what is shown in [https://aka.ms/adal-net-token-cache-serialization-legacy](https://aka.ms/adal-net-token-cache-serialization-legacy)
+In ADAL.NET V3, you could customize token cache serialization in desktop applications, serializing to a file, like what is shown in [Custom serialization in legacy format (ADAL V3 compatible)](https://aka.ms/adal-net-token-cache-serialization-legacy)
 
 In ADAL.NET V4, you can now still have compatibility with the ADAL.NET V3 cache, but also add serialization with the new Unified cache format (which is really a json blob), bringing compatibility with MSAL.NET V2.x and being common on all platforms. The code to write is then slightly different as you will serialize both cache representations to two different files. Some ready to reuse code for .NET framework applications is available from [https://aka.ms/adal-net-token-cache-serialization-unified](https://aka.ms/adal-net-token-cache-serialization-unified).
 
