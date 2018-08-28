@@ -60,7 +60,7 @@ For a deep dive on the differences between ADAL.NET and MSAL.NET, see [https://a
 
 We also started working on a sample to help you migrate: https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2
 
-## What's coming next in MSAL.NET?
+# What's coming next in MSAL.NET?
 
 This release is a first step. We'll release more features soon in MSAL.NET 2.x to bridge the gap with ADAL.NET, including:
 
