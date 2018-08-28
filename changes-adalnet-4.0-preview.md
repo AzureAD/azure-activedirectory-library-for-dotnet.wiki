@@ -84,8 +84,9 @@ Note that on mobile platforms (UWP, Xamarin.iOS, Xamarin.Android), you will bene
 #### Enabling SSO between apps on Xamarin.iOS
 
 On the iOS platform, the unified token cache format and location is even shared with ADAL.iOS and MSAL.iOS, therefore enabling SSO between a native IOS application (leveraging ADAL.iOS or MSAL.iOS) and a Xamarin ADAL.NET or MSAL.NET application. This is something that some of you requested in order to move legacy native applications to Xamarin, without losing the SSO state.
-For this, in ADAL.NET, in the Xamarin.iOS platform, AuthenticationContext has a new property named **KeychainSecurityGroup**. This Xamarin iOS specific property enables you to direct the application to share the token cache with other applications sharing the same keychain security group. If you provide this key, you must add the capability to your Application Entitlement. For more info, see [https://aka.ms/adal-net-sharing-cache-on-ios](https://aka.ms/adal-net-sharing-cache-on-ios).
-**Note: **This API may change in a future release to align better with the ADAL.iOS (native) library.
+For this, in ADAL.NET, in the Xamarin.iOS platform, AuthenticationContext has a new property named `KeychainSecurityGroup`. This Xamarin iOS specific property enables you to direct the application to share the token cache with other applications sharing the same keychain security group. If you provide this key, you must add the capability to your Application Entitlement. For more info, see [Enable token cache sharing across iOS applications](https://aka.ms/adal-net-sharing-cache-on-ios).
+
+**Note:** This API may change in a future release to align better with the ADAL.iOS (native) library.
 
 #### AdalError
 
