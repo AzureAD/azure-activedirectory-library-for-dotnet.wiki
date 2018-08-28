@@ -35,6 +35,7 @@
 - [Troubleshooting MFA in a WebApp or Web API](./troubleshooting-mfa)
 
 ### News
+- [*New* ADAL 4.0.0-preview](changes-adalnet-4.0-preview)
 - [Releases](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases)
 
 ### Contribute
