@@ -6,7 +6,7 @@ In this blog post, and the two companion articles [Changes in ADAL.NET 4.0.0-pre
 
 - How a [common token cache](#common-token-cache-scenarios) will help you migrate your applications from ADAL.NET to MSAL.NET
 - How we are modernizing the platforms supported by [ADAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/changes-adalnet-4.0-preview#changes-in-adalnets-structure) and [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/msal-net-2-released#modernization-of-the-platforms-supported-by-msalnet), dropping support for Windows 8.1 and Windows Phone 8.1, but supporting .NET core and Windows 10 explicitly in MSAL.NET, which are binary breaking changes for ADAL.NET
-- What's new in MSAL.NET, as well as the changes](#changes-in-msalnet-200-preview) (breaking or not), replacing Users by Account and how semantics are better defined
+- What's new in MSAL.NET, as well as the [changes](#changes-in-msalnet-200-preview) (breaking or not), replacing Users by Account and how semantics are better defined
 - How you can [migrate your MSAL.NET 1.x app to MSAL.NET 2.x](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/msal-net-2-released#migrating-from-msalnet-1x-to-msalnet-2x)
 - What's [coming next in MSAL.NET](#whats-coming-next-in-msalnet)
 
