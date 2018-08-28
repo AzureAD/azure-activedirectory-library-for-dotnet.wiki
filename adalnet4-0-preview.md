@@ -1,7 +1,7 @@
 # ADAL.NET 4.0.0-preview and MSAL.NET 2.0.0-preview just released
 
 We are excited to announce the release of ADAL.NET 4.0.0-preview and MSAL.NET 2.0.0-preview. These releases are preview versions of major versions of ADAL.NET and MSAL.NET and they introduce new and interesting features. In particular, ADAL.NET and MSAL.NET now share the same token cache. As with many preview versions, these releases also introduce breaking changes; however, for ADAL.NET, updating the NuGet package and rebuilding your app will work for most cases. We encourage you to try out the preview releases and send us feedback. We'll be releasing a non-preview version of ADAL.NET 4.0.x in the coming weeks and we'll continue to work on MSAL.NET until it reaches general availability in the coming months.
-In this blog post, you'll learn:
+In this blog post, and the two companion articles [Changes in ADAL.NET 4.0.0-preview](changes-adalnet-4.0-preview) and [Changes in MSAL.NET 2.0.0-preview](https://aka.ms/msal-net-2-released) you'll learn:
 
 - How a common token cache will help you migrate your applications from ADAL.NET to MSAL.NET
 - How a common token cache changed the structure of the libraries by sharing common code between ADAL.NET and MSAL.NET
