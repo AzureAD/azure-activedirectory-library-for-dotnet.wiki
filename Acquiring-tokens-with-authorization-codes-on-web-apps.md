@@ -23,6 +23,8 @@ This is illustrated in several samples, for instance [active-directory-dotnet-we
 ```
 See details in [Startup.Auth.cs#L94-L104](https://github.com/Azure-Samples/active-directory-dotnet-webapp-webapi-openidconnect/blob/master/TodoListWebApp/App_Start/Startup.Auth.cs#L94-L104)
 
+> Note that the code is usable only once to redeem a token. `AcquireTokenByAuthorizationCodeAsyncshould` should not be called several times with the same authorization code (it's explicitly prohibited by the protocol standard spec)
+
 ### It's a first step to make calls to other Web APIs on behalf of the user
 `AcquireTokenByAuthorizationCodeAsync` is usually the first step, as this token gets in the token cache (note the following code)
 
