@@ -72,7 +72,8 @@ To see the list of features we will be delivering, see [https://aka.ms/msal-net-
 
 # Send us feedback
 
-We'd love to hear from you about these major release previews. To reach us:
-Ask questions on  Stack Overflow using the [ADAL tag](http://stackoverflow.com/questions/tagged/adal) or the [MSAL tag](http://stackoverflow.com/questions/tagged/msal)
-Use [GitHub Issues](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues) on the [ADAL.Net](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues) or [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues) open source repository to report bugs or request features
-Use the [User Voice page](https://feedback.azure.com/forums/169401-azure-active-directory) to provide feature recommendations and/or feedback.
+We'd love to hear from you about these major release previews. 
+To reach us:
+- Ask questions on  Stack Overflow using the [ADAL tag](http://stackoverflow.com/questions/tagged/adal) or the [MSAL tag](http://stackoverflow.com/questions/tagged/msal)
+- Use [GitHub Issues](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues) on the [ADAL.Net](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues) or [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues) open source repository to report bugs or request features
+- Use the [User Voice page](https://feedback.azure.com/forums/169401-azure-active-directory) to provide feature recommendations and/or feedback.
