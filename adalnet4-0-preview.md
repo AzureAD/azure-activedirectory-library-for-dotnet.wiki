@@ -46,13 +46,13 @@ The changes in ADAL.NET are described in details in [Changes in ADAL.NET 4.0.0-p
 - ADAL.NET 4.x can also share the token cache with ADAL and MSAL for objective C on iOS.
 - Despite the major number being bumped-up from 3 to 4, ADAL.NET 4.0.0-preview only has platform and binary breaking changes: it no longer supports Windows and Windows Phone 8 and 8.1, but adds better support for Windows 10 applications (through the `uap10.0` platform)
 
-# MSAL.NET 2.0.0-preview
+# Changes in MSAL.NET 2.0.0-preview
 
-## Changes MSAL.NET 2.0.0-preview
+The changes to MSAL.NET are described in details in [Changes in MSAL.NET 2.0.0-preview](https://aka.ms/msal-net-2-released)
 
-The changes to MSAL.NET are described in details in [Changes in MSAL.NET 2.0.0-preview](changes-in-msalnet-2.0-preview)
-
-## you want to migrate from ADAL.NET to MSAL.NET ?
+# you want to migrate from ADAL.NET to MSAL.NET ?
 
 For a deep dive on the differences between ADAL.NET and MSAL.NET, see [https://aka.ms/adal-net-to-msal-net](https://aka.ms/adal-net-to-msal-net).
+
+We also started working on a sample to help you migrate: https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2
 
