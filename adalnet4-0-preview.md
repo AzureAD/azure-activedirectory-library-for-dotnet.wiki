@@ -60,3 +60,19 @@ For a deep dive on the differences between ADAL.NET and MSAL.NET, see [https://a
 
 We also started working on a sample to help you migrate: https://github.com/Azure-Samples/active-directory-dotnet-v1-to-v2
 
+## What's coming next in MSAL.NET?
+
+This release is a first step. We'll release more features soon in MSAL.NET 2.x to bridge the gap with ADAL.NET, including:
+
+- Support for Windows Integrated Authentication.
+- Support for the Username / Password flow. Even if we don't recommend it, we recognize that this flow is still needed in a number of scenarios.
+- Support for the Device Code Flow, enabling users to sign-in on devices without a browser.
+
+To see the list of features we will be delivering, see [https://aka.ms/msal-net-feature-gap](https://aka.ms/msal-net-feature-gap).
+
+# Send us feedback
+
+We'd love to hear from you about these major release previews. To reach us:
+Ask questions on  Stack Overflow using the [ADAL tag](http://stackoverflow.com/questions/tagged/adal) or the [MSAL tag](http://stackoverflow.com/questions/tagged/msal)
+Use [GitHub Issues](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues) on the [ADAL.Net](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues) or [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues) open source repository to report bugs or request features
+Use the [User Voice page](https://feedback.azure.com/forums/169401-azure-active-directory) to provide feature recommendations and/or feedback.
