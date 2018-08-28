@@ -47,7 +47,12 @@ The changes in ADAL.NET are described in details in [Changes in ADAL.NET 4.0.0-p
 
 # Changes in MSAL.NET 2.0.0-preview
 
-The changes to MSAL.NET are described in details in [Changes in MSAL.NET 2.0.0-preview](https://aka.ms/msal-net-2-released)
+The changes to MSAL.NET are described in details in [Changes in MSAL.NET 2.0.0-preview](https://aka.ms/msal-net-2-released). To summarize:
+
+- You can now share the token cache between ADAL 3.x, ADAL 4.x, and MSAL 2.x applications, and also between Xamarin.iOS and native iOS
+- You can now decide to use an embedded web browser on Xamarin.iOS and Xamarin.Android applications instead of the system browser which is used by default.
+- The supported platforms were modernized, dropping support for Windows and Windows Phone 8/8.1, and supporting .NET core explicitly
+- IUser was replaced with IAccount and the methods to get an IAccount are now asynchronous. These are breaking changes, but we provide you with guidance on the impact on your MSAL 1.x applications
 
 # Do you want to migrate from ADAL.NET to MSAL.NET ?
 
