@@ -7,6 +7,7 @@ ADAL.NET (Microsoft.IdentityModel.Clients.ActiveDirectory) is an authentication 
 ## Roadmap
  Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
+*Sept 2018?*   | *ADAL 4.x* | *General availability of ADAL 4.x* | *Act on community's, partners and customers feedback*, *Migration guide from ADAL to MSAL 2.x*
 Aug 28th, 2018 | ADAL v4.0.0-preview | [Blog post about ADAL.NET 4.0.0-preview and MSAL.NET 2.0.0-preview](adalnet4-0-preview) | Common cache format for ADAL.NET and MSAL.NET so that you can upgrade your applications to MSAL.NET and keep the SSO state. See [Changes in ADAL.NET from 3.x to 4.x](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/changes-adalnet-4.0-preview)
 Jun 16th, 2018 | ADAL v3.19.8 | See [releases](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases) | bug fixes, with UWP, .NET Core logs, iOS 11.3 resource leak, PKAuth update, keeping spaces in SAML tokens for better interop with federated IDPs 
 Jan 30th, 2018 | ADAL v3.19.1 | [Blog post about ADAL.NET 3.19.4 and MSAL.1.1.2-preview](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/adalnet_3_19#adalnet-3194-and-msal-112-preview-released) | Simplified Azure AD certificate Rollup, fixes SSO issues with brokers, [compliance with GDPR](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Logging-in-ADAL.Net#new-way-of-logging-controlling-pii-adalnet--318) 
