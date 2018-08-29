@@ -68,7 +68,7 @@ This release is a first step. We'll release more features soon in MSAL.NET 2.x t
 - Support for the Username / Password flow. Even if we don't recommend it, we recognize that this flow is still needed in a number of scenarios.
 - Support for the Device Code Flow, enabling users to sign-in on devices without a browser.
 
-To see the list of features we will be delivering, see [https://aka.ms/msal-net-feature-gap](https://aka.ms/msal-net-feature-gap).
+To see the list of features we will be delivering, see [https://aka.ms/msal-net-feature-gap](https://aka.ms/msal-net-feature-gap) and [https://aka.ms/adal-net-roadmap](https://aka.ms/msal-net-roadmap)
 
 # Send us feedback
 
