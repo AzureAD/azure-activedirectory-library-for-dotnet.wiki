@@ -1,3 +1,5 @@
+> ADAL.NET 4.0.0-preview was released on August 28th, along with MSAL.NET 2.0.0-preview. See details in the [blog post](https://aka.ms/adal-4-msal-2-preview)
+
 ## Changes in ADAL.NET from 3.x to 4.x
 
 ADAL.NET and MSAL.NET are multi-platform, running on .NET Framework, .NET Core, UWP, and also Xamarin.iOS and Xamarin.Android. We have simplified and modernized the platforms supported by ADAL.NET and MSAL.NET.
