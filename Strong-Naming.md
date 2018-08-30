@@ -15,4 +15,3 @@ When publishing to Open Source, it is recommended to publish in the repo both pu
 For historical reasons, ADAL is signed with a public only MS key. 
 
 MSAL however is now signed with using an .snk file containing both public and private keys. 
-
