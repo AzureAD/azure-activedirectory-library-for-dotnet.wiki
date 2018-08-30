@@ -9,9 +9,9 @@ The flow is the following:
 
 ![image](https://user-images.githubusercontent.com/13203188/36099386-c37d74a8-1002-11e8-889b-fb5f1f87c5cd.png)
 
-- The application then displays to the user the content of the ``Message`` property of the ``DeviceCodeResult``. This message tells the user to go to a the URL of a web site where s/he will need to provide this code and sign-in with a web enabled device (other than the device running the application as this is a text only device). 
-- The application then executes ``AcquireTokenByDeviceCodeAsync`` which waits until the user has signed-in in the other web enabled device. At this time, the STS will return the token (the `AuthenticationResult`)
-- Since `AcquireDeviceCodeAsync` does not check the token Cache (see documentation) you might want to consider calling AcquireTokenSilentAsync first which will return the cached token
+- The application then displays to the user the content of the ``Message`` property of the ``DeviceCodeResult``. This message tells the user to go to the URL of a web site where s/he will need to provide this code and sign-in with a web enabled device (other than the device running the application as this is a text only device). 
+- The application then executes ``AcquireTokenByDeviceCodeAsync`` which waits until the user has signed-in with the other web enabled device. At this time, the STS will return the token (the `AuthenticationResult`)
+- Since `AcquireDeviceCodeAsync` does not check the token Cache (see documentation) you might want to consider calling AcquireTokenSilentAsync first, which will return the cached token
 
 ```CSharp
 static async Task<AuthenticationResult> GetTokenViaCode(AuthenticationContext ctx)
@@ -42,7 +42,7 @@ static async Task<AuthenticationResult> GetTokenViaCode(AuthenticationContext ct
  return result;
 }
 ```
-this code is extracted from the sample below (method `GetTokenViaCode`, from the app root class `Program` in [program.cs](https://github.com/Azure-Samples/active-directory-dotnet-deviceprofile/blob/a1ae72fcc23263b4078af9de4af2dc6cdfafab41/DirSearcherClient/Program.cs#L202-L220))
+This code is extracted from the sample below (method `GetTokenViaCode`, from the app root class `Program` in [program.cs](https://github.com/Azure-Samples/active-directory-dotnet-deviceprofile/blob/a1ae72fcc23263b4078af9de4af2dc6cdfafab41/DirSearcherClient/Program.cs#L202-L220))
 
 
 ## Samples illustrating acquiring tokens using the device profile flow with ADAL.NET
