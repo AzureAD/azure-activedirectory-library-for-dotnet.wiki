@@ -64,7 +64,7 @@ We also started working on a sample to help you migrate: https://github.com/Azur
 
 This release is a first step. We'll release more features soon in MSAL.NET 2.x to bridge the gap with ADAL.NET, including:
 
-- Support for Windows Integrated Authentication.
+- Support for Integrated Windows Authentication.
 - Support for the Username / Password flow. Even if we don't recommend it, we recognize that this flow is still needed in a number of scenarios.
 - Support for the Device Code Flow, enabling users to sign-in on devices without a browser.
 
