@@ -6,7 +6,7 @@ result = await context.AcquireTokenAsync(resource, clientId, new UserCredential(
 
 ```
 
-Note that, sometimes, policies set by the administrators on machines do not enable the logged-in user to be looked-up. In that case you should use the constructor of ``UserCredential` passing the upn of the user as a parameter, instead of the default, parameter less constructor.
+Note that, sometimes, policies set by the administrators on machines do not enable the logged-in user to be looked-up. In that case you should use the constructor of ``UserCredential` passing the upn of the user as a parameter, instead of the default, parameterless constructor.
 
 ```CSharp
 result = await context.AcquireTokenAsync(resource, clientId,
@@ -17,7 +17,7 @@ result = await context.AcquireTokenAsync(resource, clientId,
 ![image](https://user-images.githubusercontent.com/13203188/36141983-090a3836-10a7-11e8-8ddd-a5343aef54cd.png)
 
 
-> Note that this method is not available part of the ``AuthenticationContext`` class, but as an ``AcquireTokenAsync`` extension method of the ``AuthenticationContextIntegratedAuthExtensions`` class. This extension method takes as a parameter, in addition to the resource and clientId of the public client application an instance of ``UserCredential``.
+> Note that this method is not available as part of the ``AuthenticationContext`` class, but as an ``AcquireTokenAsync`` extension method of the ``AuthenticationContextIntegratedAuthExtensions`` class. This extension method takes as a parameter, in addition to the resource and clientId of the public client application, an instance of ``UserCredential``.
 
 ### Samples illustrating the windows integrated authentication
 Sample  | Description
