@@ -1,6 +1,6 @@
-If you application runs on Windows (.NET Framework, Windows 8.1, UWP) on a machine which is either **domain join**, or **AAD joined** and connected to the enterprise network (on premises, or through a VPN), it can benefit from another override of ``AcquireTokenSilent`` leveraging Windows Integrated Authentication (WIA). This uses Kerberos.
+If your application runs on Windows (.NET Framework, Windows 8.1, UWP) on a machine which is either **domain join**, or **AAD joined** and connected to the enterprise network (on premises, or through a VPN), it can benefit from another override of ``AcquireTokenSilent`` leveraging Windows Integrated Authentication (WIA). This uses Kerberos.
 
-The code is really simple. you need to instanciate a ``UserCredential``, and use the corresponding override of ``AcquireTokenAsync``:
+The code is really simple. You need to instantiate a ``UserCredential``, and use the corresponding override of ``AcquireTokenAsync``:
 ```CSharp
 result = await context.AcquireTokenAsync(resource, clientId, new UserCredential());
 
