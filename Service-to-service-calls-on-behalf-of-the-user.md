@@ -28,10 +28,19 @@ UserAssertion userAssertion = new UserAssertion(userAccessToken,
 The web API then acquires an access token for the downstream web API using the overrides of AcquireTokenAsync having a user assertion parameter as shown in [TodoListController.cs#L158](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof/blob/master/TodoListService/Controllers/TodoListController.cs)
 
 ```CSharp
-result = await authContext.AcquireTokenAsync(graphResourceId,
-                                             clientCred, 
-                                             userAssertion);
-
+try
+{
+ result = await authContext.AcquireTokenSilentAsync(graphResourceId, clientId);
+}
+catch (AdalException adalException) 
+{
+ if (adalException.ErrorCode == AdalError.FailedToAcquireTokenSilently || adalException.ErrorCode == AdalError.UserInteractionRequired)
+ {
+  result = await authContext.AcquireTokenAsync(graphResourceId,
+                                               clientCred, 
+                                               userAssertion);
+ }
+}
 ```
 
 ## Handling claim challenge exceptions.
