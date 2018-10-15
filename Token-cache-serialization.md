@@ -280,11 +280,15 @@ Instead, you should implement a custom token cache that derives from the ADAL To
 
 ASP.NET Web applications may want to persist tokens to a database. This can be tricky because of the extra concern of encryption. You have an example of a production ready cache when you create a new ASP.NET application with Visual Studio, setting the authentication to "work & school account", and checking the "directory read" checkbox. The resulting project will have some code for the cache.
 
-For more details, see  the DbTokenCache class in [TodoListService/DAL/DbTokenCache.cs](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof/blob/master/TodoListService/DAL/DbTokenCache.cs) in the [active-directory-dotnet-webapi-onbehalfof](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof) sample on GitHub
+For more details, see  the DbTokenCache class in [TodoListService/DAL/DbTokenCache.cs](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof/blob/master/TodoListService/DAL/DbTokenCache.cs) in the [active-directory-dotnet-webapi-onbehalfof](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof) sample on GitHub.
 
 #### More advanced scenarios
 
 You might also want read Azure / Architecture / [Manage Identity in Multitenant Applications](https://docs.microsoft.com/en-us/azure/architecture/multitenant-identity/) / [Cache access tokens](https://docs.microsoft.com/en-us/azure/architecture/multitenant-identity/token-cache) which discusses Encrypting cached tokens and a distributed token cache implementation.
+
+ASP.NET Core provides a notion of [distributed cache](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/distributed?view=aspnetcore-2.1). The following Stack overflow question shows an implementation of a distributed cache for ADAL.NET: [.Net Core 2.0 - Get AAD access token to use with Microsoft Graph](https://stackoverflow.com/questions/46566717/net-core-2-0-get-aad-access-token-to-use-with-microsoft-graph)
+
+
 
 ## Some of the samples illustrating token cache serialization
 Sample | Platform | Description
