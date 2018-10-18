@@ -37,7 +37,7 @@
 ### News
 - **New** [ADAL 4.0.0-preview](changes-adalnet-4.0-preview)
 - [Releases](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases)
-- [iOS12 Security Advisory](https://github.com/AzureAd/azure-activedirectory-library-for-dotnet/iOS12)
+- [iOS12 Security Advisory](https://github.com/AzureAd/azure-activedirectory-library-for-dotnet/wiki/iOS12)
 
 ### Contribute
 - [Overview](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Contributing-overview)
