@@ -7,7 +7,7 @@ ADAL.NET (Microsoft.IdentityModel.Clients.ActiveDirectory) is an authentication 
 ## Roadmap
  Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
-*Nov 2018?*   | *ADAL 4.x* | | *Act on community's, partners and customers feedback*, *Migration guide from ADAL to MSAL 2.x*
+*Future*   | *ADAL 4.x* | | *Act on community's, partners and customers feedback*, *Migration guide from ADAL to MSAL 2.x*
 Oct 19th 2018   | ADAL 4.3.0 | See [4.3.0 release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/ADAL-v4.3.0) | **General availability of ADAL 4.x**
 Oct 17th 2018   | ADAL 4.2.0-preview | See [4.2.0-preview release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/ADAL-v4.2.0) | Bug fixes on top of ADAL 4.0, improvement of error messages
 Aug 28th, 2018 | ADAL v4.0.0-preview | [Blog post about ADAL.NET 4.0.0-preview and MSAL.NET 2.0.0-preview](adalnet4-0-preview) | Common cache format for ADAL.NET and MSAL.NET so that you can upgrade your applications to MSAL.NET and keep the SSO state. See [Changes in ADAL.NET from 3.x to 4.x](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/changes-adalnet-4.0-preview)
