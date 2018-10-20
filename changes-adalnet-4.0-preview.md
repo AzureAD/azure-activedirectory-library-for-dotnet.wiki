@@ -1,1 +1,1 @@
-[See](Changes-adalnet-4.0)
+[ADAL.NET v4 is now GA (2018, October 19th)](Changes-adalnet-4.0#adalnet-v4-is-now-ga-2018-october-19th)
