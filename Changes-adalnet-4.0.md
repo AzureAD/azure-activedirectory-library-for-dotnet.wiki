@@ -8,10 +8,10 @@ ADAL.NET and MSAL.NET are multi-platform, running on .NET Framework, .NET Core, 
 
 ### Changes in ADAL.NET's structure
 
-<table border="1" width="700">
+<table border="1" width="630">
 <tr>
-<td width="100"></td>
-<td width="300">ADAL.NET 3.19.8</td>
+<td width="80"></td>
+<td width="250">ADAL.NET 3.19.8</td>
 <td width="300">ADAL.NET 4.3+</td>
 </tr>
 <tr>
@@ -21,10 +21,11 @@ ADAL.NET and MSAL.NET are multi-platform, running on .NET Framework, .NET Core, 
 - Net45 (.NET Framework 4.5)
 - NetStandard1.1
 - NetStandard1.3
-- NetCore45, which was for windows store applications (Win8)
+- NetCore45, (Win8 Store)
 - MonoAndroid7 (For Xamarin.Android)
 - Xamarin.iOS10
-- Portable-net45+win (PCL, but it's better to use NetStandard 1.1 anyway for PCL libraries)
+- Portable-net45+win
+  - (PCL, but it's better to use NetStandard 1.1 anyway for PCL libraries)
 
 </td>
 <td>
@@ -40,7 +41,7 @@ ADAL.NET and MSAL.NET are multi-platform, running on .NET Framework, .NET Core, 
 </tr>
 <tr>
 <td>DLLs</td>
-<td>Two DLLs for each platform: <b>Microsoft.Identity.Model.Clients.ActiveDirector.dll</b> and Microsoft.Identity.Models.Clients.ActiveDirectory<b>.Platform.dll</b>, which only contained type forwarding to be binary compatible with earlier versions of ADAL.NET 3.x
+<td>Two DLLs for each platform: <b>Microsoft.Identity.Model.Clients.ActiveDirectory.dll</b> and Microsoft.Identity.Models.Clients.ActiveDirectory<b>.Platform.dll</b>, which only contained type forwarding to be binary compatible with earlier versions of ADAL.NET 3.x
 </td>
 <td>One DLL for each platform: Microsoft.Identity.Model.Clients.ActiveDirectory.dll</td>
 </tr>
