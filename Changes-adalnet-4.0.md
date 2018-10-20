@@ -1,4 +1,6 @@
-> ADAL.NET 4.0.0-preview was released on August 28th, along with MSAL.NET 2.0.0-preview. See details in the [blog post](https://aka.ms/adal-4-msal-2-preview)
+# ADAL.NET v4 is now Generally Available (2018, October 19th)
+
+> ADAL.NET 4.0.0-preview was released on 2018, August 28th, along with MSAL.NET 2.0.0-preview. See details in the [blog post](https://aka.ms/adal-4-msal-2-preview)
 
 ## Changes in ADAL.NET from 3.x to 4.x
 
@@ -10,10 +12,10 @@ ADAL.NET and MSAL.NET are multi-platform, running on .NET Framework, .NET Core, 
 <tr>
 <td></td>
 <td>ADAL.NET 3.19.8</td>
-<td>ADAL.NET 4.0.0-preview</td>
+<td>ADAL.NET 4.3+</td>
 </tr>
 <tr>
-<td>Supported platforms</td>
+<td>Supported Platforms</td>
 <td>
 
 - Net45 (.NET Framework 4.5)
@@ -28,11 +30,11 @@ ADAL.NET and MSAL.NET are multi-platform, running on .NET Framework, .NET Core, 
 <td>
 
 - Net45 (.NET Framework 4.5)
-- NetStandard1.1
+- Netcoreapp1.0 (.NET Core)
 - NetStandard1.3
 - Uap10.0
 - MonoAndroid8.1 (For Xamarin.Android)
-- Xamarin.iOS10
+- XamariniOS10 (For Xamarin iOS)
 
 </td>
 </tr>

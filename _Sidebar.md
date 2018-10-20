@@ -5,7 +5,9 @@
 - [AuthenticationContext](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext-the-connection-to-Azure-AD)
 - [Acquiring Tokens](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-a-token-return-AuthenticationResult-and-possibly-UserInfo)
 - [Calling a protected API](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Using-the-acquired-token-to-call-a-protected-Web-API)
-##### Desktop/Mobile apps
+
+#### Desktop/Mobile apps
+
 - [Acquiring a token interactively](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows)
   - [PlatformParameters](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Acquiring-tokens-interactively---Public-client-application-flows#controlling-the-interactivity-with-the-user-with-platformparameters)
 - Acquiring tokens silently
@@ -15,7 +17,8 @@
 - Using [Device Code Flow](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Device-profile-for-devices-without-web-browsers)
 - Using [Embedded Webview and System Browser in ADAL.NET and MSAL.NET](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Webviews)
 
-##### Web apps/Web APIs/daemon apps
+#### Web apps/Web APIs/daemon apps
+
 - With no user
   - [Client credentials](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows)
   - [Client assertion](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Client-credential-flows#clientassertion-in-adalnet)
@@ -25,6 +28,7 @@
 - Use [async controller actions](./use-async-controller-actions)
 
 ### Advanced topics
+
 - [Exception types](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET)
 - [using Broker on iOS and Android](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/leveraging-brokers-on-Android-and-iOS)
 - [Logging](Logging-in-ADAL.Net)
@@ -35,11 +39,13 @@
 - [Troubleshooting MFA in a WebApp or Web API](./troubleshooting-mfa)
 
 ### News
-- **New** [ADAL 4.0.0-preview](changes-adalnet-4.0-preview)
+
+- [ADAL 4.3 GA](Changes-adalnet-4.0) **New**
 - [Releases](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases)
 - [iOS12 Security Advisory](https://github.com/AzureAd/azure-activedirectory-library-for-dotnet/wiki/iOS12)
 
 ### Contribute
+
 - [Overview](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Contributing-overview)
 - [ADAL.NET Build & Run](ADAL-.NET-Build-&-Run)
 - [ADAL.NET and MSAL.NET Prerequisites](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisites-to-build-ADAL.NET-and-MSAL.NET)
@@ -48,13 +54,16 @@
 - [Understanding strong naming](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Strong-Naming)
 
 ### FAQ
+
 - [embedded browser](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/ADAL.NET-uses-an-embedded-web-browser)
 - [Q&A](ADAL-.NET-Q-&-A)
 - [About non_https_redirect_failed Exceptions](Understanding-'non_https_redirect_failed'-AdalServiceException)
 
 ### Other resources
+
 - [ADAL.NET reference documentation](https://docs.microsoft.com/active-directory/adal/microsoft.identitymodel.clients.activedirectory)
 - [Azure AD Developer guide](https://aka.ms/aaddev)
 
 ### Log messages
+
 - [Cache persistence errors](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/net-cache-persistence-errors)
