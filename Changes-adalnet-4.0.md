@@ -100,3 +100,7 @@ The AdalError class now has new error messages in every platform:
 
 - `BrokerRedirectUriIncorrectFormat` is now thrown on Xamarin.Android when you have set the `UseBroker` parameter of the `PlatformParameters` to `true`, but the redirect URI for your application is not the one expected by the broker (`scheme://{package name}{signature for package name}`). For more information, see [Leveraging brokers on Android and iOS](https://aka.ms/adal-net-leveraging-brokers)
 - `InvalidWebBrowserType` and `InvalidWebPageResponse` are thrown when the web page returned by the STS is not the expected one.
+
+#### ADAL.NET now supports ADFS 2016
+
+You can now use ADFS 2016 including device code flow from ADAL.NET 4.3.0
