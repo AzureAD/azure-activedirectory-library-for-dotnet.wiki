@@ -103,4 +103,4 @@ The AdalError class now has new error messages in every platform:
 
 #### ADAL.NET now supports ADFS 2016
 
-You can now use ADFS 2016 including device code flow from ADAL.NET 4.3.0
+You can now use ADFS 2019 including device code flow from ADAL.NET 4.3.0
