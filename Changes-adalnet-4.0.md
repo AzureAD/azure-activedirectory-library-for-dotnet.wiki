@@ -51,6 +51,15 @@ ADAL.NET and MSAL.NET are multi-platform, running on .NET Framework, .NET Core, 
 
 There are no major breaking changes in ADAL.NET public API beyond the changes in the platforms, the removal of the assembly named `Microsoft.Identity.Models.Clients.ActiveDirectory.Platform.dll` (which was only here for binary compatibility in the ADAL 3.x series) and the removal of a type that should not have been public in the internal sub namespace (`WebBrowserNavigateErrorEventHandler` in the net45 platform, `Resource` in the Xamarin.Android platform). We bumped-up the major version from 3. to 4. because of these breaking changes (mostly binary).
 
+#### Better Authority validation
+
+ADAL.NET 4.x is also less forgiving than ADAL 3.x when setting the authority in the constructor of `AuthenticationContext`. Valid authorities should be, in the case of Azure AD v1.0:
+- `https://login.microsoftonline.com/{Guid}`, where the Guid is the tenant ID
+- `https://login.microsoftonline.com/domainName`, where the domain name is a domain associated with your tenant
+- `https://login.microsoftonline.com/common` which, in the case of ADAL.NET means any Azure AD tenant (note that the meaning is different in MSAL.NET)
+
+It **cannot be** https://login.microsoftonline.com/common/OAuth2/endpoint even if this for could have been wrongly accepted in ADAL 3.x
+
 ### Addition to ADAL.NET's public API
 
 #### Enabling SSO between ADAL V3 and ADAL V4 / MSAL V2
@@ -101,6 +110,8 @@ The AdalError class now has new error messages in every platform:
 - `BrokerRedirectUriIncorrectFormat` is now thrown on Xamarin.Android when you have set the `UseBroker` parameter of the `PlatformParameters` to `true`, but the redirect URI for your application is not the one expected by the broker (`scheme://{package name}{signature for package name}`). For more information, see [Leveraging brokers on Android and iOS](https://aka.ms/adal-net-leveraging-brokers)
 - `InvalidWebBrowserType` and `InvalidWebPageResponse` are thrown when the web page returned by the STS is not the expected one.
 
-#### ADAL.NET now supports ADFS 2016
+
+
+#### ADAL.NET now supports ADFS 2019
 
 You can now use ADFS 2019 including device code flow from ADAL.NET 4.3.0
