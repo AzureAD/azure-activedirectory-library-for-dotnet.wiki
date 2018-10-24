@@ -31,7 +31,7 @@ Now that you have seen both ``AcquireTokenAsync``, ``AcquireTokenSilentAsync``, 
 
 Note that ``AcquireTokenSilent`` can fail for several reasons, such as the cache does not contain a token for the user, or the token has expired and cannot be refreshed. For these reasons, a call to AcquireTokenAsync will usually get a token. But there are also issues such as network problems, STS unavailability, etc., which won't be directly solvable. You will see them in more details in the article about [best practices for Handling errors](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-devhowto-adal-error-handling).
 
-In ADAL.NET the recommended pattern is the following code snippet:
+In ADAL.NET the recommended pattern is the following code snippet for public client applications:
 
 ```CSharp
 // STS
