@@ -22,7 +22,6 @@ The following are instructions to setup Visual Studio to build the Combined.NoWi
 
 * Android SDK level 24 and 26 are also required. These are not installed through the VS Installer, so instead use the Android SDK Manager (Visual Studio > Tools > Android > Android SDK Manager…)
 
-This should be enough to allow you to build the libraries from the **adalv3/dev branch**. For the **dev branch**, you also need to install Visual Studio 2015 (see below) 
 
  ### Troubleshooting
 * If you get an exception similar to `"System.InvalidOperationException: Could not determine Android SDK location"` while restoring the NuGet packages, make sure you have the latest Android SDK installed (27 at the time of writing). If you do, you probably hit a bug with the VS installer - uninstall and reinstall the SDK from the Visual Studio Installer. 
