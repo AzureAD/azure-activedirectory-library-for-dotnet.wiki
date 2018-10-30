@@ -3,7 +3,7 @@
   - the GetAuthorizationRequestUrl() API should not be used on WinRT, iOS and Android, as it's only about headless applications (console only without a brower capability), and these platforms have browser capabilities
 - The Device Profile API should only be used in desktop, .NET core and UWP
 
-ADAL.NET has been exposing these APIs since version 3.0, even if they should not be used on some devices (Xamarin iOS, Xamarin Android, WinRT).
+ADAL.NET has been exposing these APIs since version 3.0, even if they should not be used on some devices (Xamarin iOS, Xamarin Android, UWP).
 
 In [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet) the surface API is already cleaner as we only exposed the API that should be used in the right platforms. If/when we release a future major version of ADAL.NET (which would authorize breaking changes to the public API), we would remove the APIs that should not be used.
 Meanwhile, we have marked these API with [Obsolete] attributes for the platforms where they should not be used, to give developers a change the move to the right APIs, and in case we would have overlooked a scenario on Android and iOS devices.
