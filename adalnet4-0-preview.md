@@ -16,7 +16,7 @@ In this blog post, and the two companion articles [Changes in ADAL.NET 4.0.0-pre
 
 ADAL.NET and MSAL.NET are both .NET libraries that you use to acquire tokens to access protected Web APIs. Until recently ADAL and MSAL were part of two distinct technology stacks, and you had to make a choice:
 
-- ADAL targets the Azure AD v1.0 endpoint, signing users with their work and school accounts, and you had to create and manage the application in the [Azure portal](https://porta.azure.com/)
+- ADAL targets the Azure AD v1.0 endpoint, signing users with their work and school accounts, and you had to create and manage the application in the [Azure portal](https://portal.azure.com/)
 - MSAL targeted the Azure AD v2.0 endpoint, signing users with their work and school accounts or Microsoft personal accounts.  You had to create and manage your application in a different portal: the [application registration portal](https://apps.dev.microsoft.com/)
 
 To understand more about these technology stacks, related to ADAL.NET and MSAL.NET, see [https://aka.ms/msal-net-register-v2-app](https://aka.ms/msal-net-register-v2-app).
