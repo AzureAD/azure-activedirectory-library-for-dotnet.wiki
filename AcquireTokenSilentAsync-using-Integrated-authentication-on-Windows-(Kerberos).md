@@ -1,4 +1,6 @@
-If your application runs on Windows (.NET Framework, Windows 8.1, UWP) on a machine which is either **domain join**, or **AAD joined** and connected to the enterprise network (on premises, or through a VPN), it can benefit from another override of ``AcquireTokenSilent`` leveraging Windows Integrated Authentication (WIA). This uses Kerberos.
+If your application runs on Windows (.NET Framework, Windows 8.1, UWP) on a machine which is either **domain joined**, or **AAD joined** and connected to the enterprise network (on premises, or through a VPN), it can benefit from another override of ``AcquireTokenSilent`` leveraging Windows Integrated Authentication (WIA). This uses Kerberos.
+
+This method relies on an a protocol exposed by Active Directory (AD). If a user was created in Azure Active Directory  without AD backing ("managed" user), this method will fail. Users created in AD and backed by AAD ("federated" users) can benefit from this non-interactive method of authentication.
 
 The code is really simple. You need to instantiate a ``UserCredential``, and use the corresponding override of ``AcquireTokenAsync``:
 ```CSharp
