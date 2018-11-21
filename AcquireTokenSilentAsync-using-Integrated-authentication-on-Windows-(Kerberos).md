@@ -8,7 +8,7 @@ result = await context.AcquireTokenAsync(resource, clientId, new UserCredential(
 
 ```
 
-Note that, sometimes, policies set by the administrators on machines do not enable the logged-in user to be looked-up. In that case you should use the constructor of ``UserCredential` passing the upn of the user as a parameter, instead of the default, parameterless constructor.
+Note that, sometimes, policies set by the administrators on machines do not enable the logged-in user to be looked-up. In that case you should use the constructor of ``UserCredential` passing the upn of the user as a parameter, instead of the default, parameterless constructor. This is also the case of users that are "Work And School" joined. 
 
 ```CSharp
 result = await context.AcquireTokenAsync(resource, clientId,
