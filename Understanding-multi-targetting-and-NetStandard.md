@@ -2,7 +2,7 @@
 
 ## At a glance
 
-![](https://microsoft-my.sharepoint.com/:u:/p/bogavril/EV1ZRuD7_8NFqPuOM42S8iYB000qf4tmfYmPJusf6GW3Qw?e=aSW3wk)
+![](https://microsoft-my.sharepoint.com/personal/bogavril_microsoft_com/_layouts/15/WopiFrame.aspx?sourcedoc={e046595d-fffb-45c3-a8fb-8e338d92f226}&action=embedview)
 
 ## What is NetStandard
 
