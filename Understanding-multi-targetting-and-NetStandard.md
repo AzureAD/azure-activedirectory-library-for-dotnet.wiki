@@ -1,5 +1,9 @@
 # Multitargetting and NetStandard
 
+## At a glance
+
+![](https://microsoft-my.sharepoint.com/:u:/p/bogavril/EV1ZRuD7_8NFqPuOM42S8iYB000qf4tmfYmPJusf6GW3Qw?e=aSW3wk)
+
 ## What is NetStandard
 
 Consider the following programming metaphor - NetStandard is an interface and platforms such as net45, monoandroid8.0, netcoreapp are implementations of this interface. This means that the platform (e.g. net45) can have more public APIs than netstandard. 
