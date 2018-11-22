@@ -2,7 +2,7 @@
 
 ## At a glance
 
-<iframe src="https://microsoft-my.sharepoint.com/personal/bogavril_microsoft_com/_layouts/15/WopiFrame.aspx?sourcedoc={e046595d-fffb-45c3-a8fb-8e338d92f226}&amp;action=embedview" width="402px" height="327px" frameborder="0">This is an embedded <a target="_blank" href="https://office.com">Microsoft Office</a> diagram, powered by <a target="_blank" href="https://office.com/webapps">Office Online</a>.</iframe>
+![](https://github.com/bgavrilMS/Test/blob/master/netstandard.png?raw=true)
 
 ## What is NetStandard
 
