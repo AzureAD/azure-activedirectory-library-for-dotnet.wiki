@@ -49,7 +49,7 @@ Consider that MSAL library is built against the frameworks described above and I
 | Library that depends on MSAL  | NuGet uses MSAL built for...  |
 | ------ | ------ |
 | net45 | net45 |
-| net46 | net46 |
+| net46 | net45 |
 | netstandard1.1 | Error |
 | netstandard2.0 | netstandard1.3 |
 | netcore2.0 | netcore1.0 |
