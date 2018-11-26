@@ -20,7 +20,7 @@ Our libraries are built against multiple frameworks, at the time of writing, the
 
 ## How does .net resolve these platforms
 
-When we build the package, msbuild runs a foreach loop on the paltforms above. It builds a distinct DLL for each of them. If you have a look at a nupkg (just rename it to zip and look inside the archive), you'll see this. 
+When we build the package, msbuild runs a foreach loop on the platforms above. It builds a distinct DLL for each of them. If you have a look at a nupkg (just rename it to zip and look inside the archive), you'll see this. 
 
 It's actually NuGet that figures out which DLL is needed for a specific application. You can use [this tool](http://nugettoolsdev.azurewebsites.net/3.5.0-beta2-1484/get-nearest-framework?project=netcoreapp1.0&package=netstandard1.3%0D%0Auap10.0%0D%0Anet45) to simulate NuGet. 
 
