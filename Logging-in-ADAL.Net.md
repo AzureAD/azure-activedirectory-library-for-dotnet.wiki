@@ -2,12 +2,18 @@
 
 ```Chsarp
 
- LoggerCallbackHandler.PiiLoggingEnabled = true;
-            LoggerCallbackHandler.LogCallback = (LogCallback)((lvl, msg, isPii)  =>
-            {
-                string messgeToLog = $"[{lvl}][{isPii}]: {msg}";
-                Console.WriteLine(messgeToLog);
-            });
+LoggerCallbackHandler.PiiLoggingEnabled = true;
+LoggerCallbackHandler.LogCallback = ((lvl, msg, isPii)  =>
+{
+    // Don't log personal details (such as usernames) and post them on GitHub
+    // but when sending logs to the Microsoft engineers, sending more detailed logs helps 
+    // debug issues
+    // if (isPii) { return } 
+
+    string messgeToLog = $"[{lvl}][{isPii}]: {msg}";     
+   // Replace with the logging mechanism of your choice
+    Console.WriteLine(messgeToLog); // Console is usually redirected to VS Output window
+});
 ```
 
 
@@ -19,6 +25,41 @@ By default, ADAL.NET logging, from ADAL.NET 3.18, does not capture or log any PI
 ## Logging
 When you want to diagnose your application, and in particular the authentication part, you can enable logging. The way to do it is different depending on if you are using ADAL.NET before version 3.18, or after.
 ![Types involved in Logging in ADAL.Net](https://user-images.githubusercontent.com/13203188/35822254-ebe80180-0aab-11e8-9945-1e3c8fb641e1.png)
+
+### New way of logging, controlling PII (ADAL.Net > 3.18)
+Now, if you really need/want to log PII to help you with debugging, you can leverage another mechanism which disables the first one:
+- You can also subscribe to every message (including the ones filtered out because they contain PII information), by setting the ``LogCallback`` delegate of ``LoggerCallbackHandler``. You will be told by the ``containsPii`` parameter, if a message contains PII or not. Note that using ``LogCallback`` will disable logging the messages through the ``LoggerCallbackHandler.Callback`` property.
+- When you set the ``LogCallback`` property of the ``LoggerCallbackHandler`` static class, you can also control if you want to log PII or not by settting the ``PiiLoggingEnabled`` property. By default, this Boolean is set to false (still to help you being GDPR compliant). If you set it to true, messages will be logged twice (one which does not contain PII, for which ``containsPii`` will be false), and the second which will contain PII (and for which ``containsPii`` will be true)
+Finally, in any case, when PII information is logged, it's systematically hashed.
+```CSharp
+class Program
+ {
+  private static void Log(LogLevel level, string message, bool containsPii)
+  {
+   if (containsPii)
+   {
+    Console.ForegroundColor = ConsoleColor.Red;
+   }
+   Console.WriteLine($"{level} {message}");
+   Console.ResetColor();
+  }
+
+  static void Main(string[] args)
+  {
+   LoggerCallbackHandler.LogCallback = Log;
+   LoggerCallbackHandler.PiiLoggingEnabled = true;
+   AuthenticationContext authenticationContext = new 
+                   AuthenticationContext("https://login.microsoftonline.com/common");
+   AuthenticationResult result = authenticationContext.AcquireTokenAsync("<clientId>",
+                                  "<resourceId>",
+                                  new Uri("<ClientURI>"),
+                                  new  PlatformParameters(PromptBehavior.Auto)
+    ).Result;
+  }
+ }
+
+
+```
 
 ### Legacy way of logging (ADAL < 3.18)
 In ADAL.NET before ADAL.NET 3.18, to log information, you need to create a class implementing the ``IAdalLogCallback`` interface. This interface has only one method, Log, which takes as parameters:
@@ -56,40 +97,7 @@ class MyLogger : IAdalLogCallback
  }
 ```
 
-### New way of logging, controlling PII (ADAL.Net > 3.18)
-Now, if you really need/want to log PII to help you with debugging, you can leverage another mechanism which disables the first one:
-- You can also subscribe to every message (including the ones filtered out because they contain PII information), by setting the ``LogCallback`` delegate of ``LoggerCallbackHandler``. You will be told by the ``containsPii`` parameter, if a message contains PII or not. Note that using ``LogCallback`` will disable logging the messages through the ``LoggerCallbackHandler.Callback`` property.
-- When you set the ``LogCallback`` property of the ``LoggerCallbackHandler`` static class, you can also control if you want to log PII or not by settting the ``PiiLoggingEnabled`` property. By default, this Boolean is set to false (still to help you being GDPR compliant). If you set it to true, messages will be logged twice (one which does not contain PII, for which ``containsPii`` will be false), and the second which will contain PII (and for which ``containsPii`` will be true)
-Finally, in any case, when PII information is logged, it's systematically hashed.
-```CSharp
-class Program
- {
-  private static void Log(LogLevel level, string message, bool containsPii)
-  {
-   if (containsPii)
-   {
-    Console.ForegroundColor = ConsoleColor.Red;
-   }
-   Console.WriteLine($"{level} {message}");
-   Console.ResetColor();
-  }
 
-  static void Main(string[] args)
-  {
-   LoggerCallbackHandler.LogCallback = Log;
-   LoggerCallbackHandler.PiiLoggingEnabled = true;
-   AuthenticationContext authenticationContext = new 
-                   AuthenticationContext("https://login.microsoftonline.com/common");
-   AuthenticationResult result = authenticationContext.AcquireTokenAsync("<clientId>",
-                                  "<resourceId>",
-                                  new Uri("<ClientURI>"),
-                                  new  PlatformParameters(PromptBehavior.Auto)
-    ).Result;
-  }
- }
-
-
-```
 
 ## How to disable logging in ADAL
 In ADAL V3, to disable logging:
