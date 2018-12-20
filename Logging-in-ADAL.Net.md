@@ -1,6 +1,6 @@
 ## At a glance
 
-```Chsarp
+```CSharp
 
 LoggerCallbackHandler.PiiLoggingEnabled = true;
 LoggerCallbackHandler.LogCallback = ((lvl, msg, isPii)  =>
