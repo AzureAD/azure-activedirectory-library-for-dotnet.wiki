@@ -169,3 +169,30 @@ protected override void OnActivityResult(int requestCode, Result resultCode, Int
 }
 ```
 This method is invoked when the activity receives a callback from the webview or the broker application. This code snippet is required to complete the authentication process initiated by ADAL.NET
+
+#### In Silent calls, make sure the UserIdentifier  matches the entry in the Broker
+
+When performing a silent call to fetch a token, ADAL must communicate with the Broker to find out which broker account to fetch a token for. ADAL uses the information you pass in as UserIdentifier to locate the account. 
+
+```csharp
+
+// perform an interactive auth first to get a result
+_userName = result.UserInfo.DisplayableId; // this is in UPN (email) format, which the matches the account name on the broker
+
+// later, in silent calls
+var userId = new UserIdentifier(_userName, UserIdentifierType.OptionalDisplayableId);
+
+AuthenticationResult result = await _ctx
+   .AcquireTokenSilentAsync(
+   resource,
+   clientId,
+   userId,
+   new PlatformParameters(this, true))
+.ConfigureAwait(false);
+
+
+```
+
+### Troubleshooting
+
+- You have configured the use of the broker, but instead of the broker (Authenticator or Company Portal) popping up, the regular browser pops up. This can happen if ADAL is not able to find or invoke the broker, permissions are not set etc. Please enable logging and inspect the logs to find the root cause.
