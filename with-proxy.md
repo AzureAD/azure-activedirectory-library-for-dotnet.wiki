@@ -1,8 +1,39 @@
-# Using ADAL.NET with a proxy
+# Customising HttpClient
 
-If you use an application leveraging ADAL.NET and this application sits behind a proxy, you might wonder how to set the values for this proxy
+ADAL communicates with AAD using HttpClient. There are many scenarios where you need to customise this HttpClient, the most common scenario being having to use a proxy server. 
 
-ADAL.NET does not propose any API to set a proxy, however you can use the system level API: the HttpClients used by ADAL.NET are able to use it.
+Starting with ADAL 4.5.0, a new constructor for AuthenticationContext that takes in an HttpClient has been added. 
+
+```csharp
+            HttpClient httpClient = CreateCustomHttpClient(); // set a proxy, add headers etc. 
+
+            AuthenticationContext authenticationContext = new AuthenticationContext(
+                authority: "https://login.microsoftonline.com/common",
+                validateAuthority: true, 
+                // on .Net and .Net core define your own cache persistence (omitted here for brevity)
+                tokenCache: TokenCache.DefaultShared, 
+                httpClient: httpClient);
+
+           // Now call into ADAL using the standard pattern - AcquireTokenSilent then AcquireToken
+```
+
+For reference, this is how ADAL configures its HttpClient if you don't specify one
+
+```csharp
+
+            var httpClient = new HttpClient(new HttpClientHandler() { UseDefaultCredentials = true })
+            {
+                MaxResponseContentBufferSize = 1 * 1024 * 1024 // 1 MB
+            };
+
+            httpClient.DefaultRequestHeaders.Accept.Clear();
+            httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+```
+
+# Older versions
+
+Previous to ADAL 4.5.0 ADAL.NET does not propose any API to set a proxy, however you can use the system level API: the HttpClients used by ADAL.NET are able to use it.
 
 
 ```CSharp
@@ -11,12 +42,10 @@ using System.Net;
 {
  // Set the proxy
  IWebProxy proxy = new WebProxy("http://proxyserver:80", true);
- WebRequest.DefaultWebProxy = proxy;
+ // This does not work on .Net Core https://github.com/dotnet/corefx/issues/7037
+ WebRequest.DefaultWebProxy = proxy; 
 
  // Use ADAL.NET
 }
 ```
 
-Note:
-
-- WebRequest.DefaultWebProxy is not available on .Net Core https://github.com/dotnet/corefx/issues/7037. For dot net core, the HttpClientHandler will have set Proxy to null, meaning that the default platform proxy will be used. 
