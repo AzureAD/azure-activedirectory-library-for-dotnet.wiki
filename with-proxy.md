@@ -48,14 +48,13 @@ For reference, this is how ADAL configures its HttpClient if you don't specify o
 
 ```csharp
 
-            var httpClient = new HttpClient(new HttpClientHandler() { UseDefaultCredentials = true })
-            {
-                MaxResponseContentBufferSize = 1 * 1024 * 1024 // 1 MB
-            };
+var httpClient = new HttpClient(new HttpClientHandler() { UseDefaultCredentials = true })
+{
+    MaxResponseContentBufferSize = 1 * 1024 * 1024 // 1 MB
+};
 
-            httpClient.DefaultRequestHeaders.Accept.Clear();
-            httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
+httpClient.DefaultRequestHeaders.Accept.Clear();
+httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 ```
 
 # Older versions
