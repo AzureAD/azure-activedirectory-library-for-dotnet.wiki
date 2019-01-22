@@ -1,4 +1,4 @@
-# Customising HttpClient
+# Provide your own HttpClient
 
 ADAL communicates with AAD using HttpClient. There are many scenarios where you need to customise this HttpClient, the most common scenario being having to use a proxy server. 
 
