@@ -5,19 +5,46 @@ ADAL communicates with AAD using HttpClient. There are many scenarios where you 
 Starting with ADAL 4.5.0, a new constructor for AuthenticationContext that takes in an HttpClient has been added. 
 
 ```csharp
-            HttpClient httpClient = CreateCustomHttpClient(); // set a proxy, add headers etc. 
 
-            AuthenticationContext authenticationContext = new AuthenticationContext(
-                authority: "https://login.microsoftonline.com/common",
-                validateAuthority: true, 
-                // on .Net and .Net core define your own cache persistence (omitted here for brevity)
-                tokenCache: TokenCache.DefaultShared, 
-                httpClient: httpClient);
+HttpClient httpClient = CreateCustomHttpClient(); // set a proxy, add headers etc. 
 
-           // Now call into ADAL using the standard pattern - AcquireTokenSilent then AcquireToken
+AuthenticationContext authenticationContext = new AuthenticationContext(
+      authority: "https://login.microsoftonline.com/common",
+      validateAuthority: true, 
+      // on .Net and .Net core define your own cache persistence (omitted here for brevity)
+      tokenCache: TokenCache.DefaultShared, 
+      httpClient: httpClient);
+
+// Now call into ADAL using the standard pattern - AcquireTokenSilent then AcquireToken
 ```
 
-For reference, this is how ADAL configures its HttpClient if you don't specify one
+This is how to specify a proxy. For more details see [the MSDN docs](https://docs.microsoft.com/en-us/dotnet/api/system.net.http.httpclienthandler.proxy?view=netframework-4.7.2).
+```csharp
+
+var proxy = new WebProxy()
+{
+    Address = new Uri($"localhost:8080"),
+    BypassOnLocal = false,
+    UseDefaultCredentials = false,
+
+    // *** These creds are given to the proxy server, not the web server ***
+    Credentials = new NetworkCredential(
+        userName: "proxyUserName",
+        password: "proxyPassword");
+};
+
+// Now create a client handler which uses that proxy
+var httpClientHandler = new HttpClientHandler()
+{
+    Proxy = proxy,
+};
+
+// Finally, create the HTTP client object
+var client = new HttpClient(handler: httpClientHandler, disposeHandler: true);
+
+```
+
+For reference, this is how ADAL configures its HttpClient if you don't specify one:
 
 ```csharp
 
