@@ -42,7 +42,8 @@ private HttpClient CreateCustomHttpClient()
 
      // Finally, create the HTTP client object
      var client = new HttpClient(handler: httpClientHandler, disposeHandler: true);
-
+     return client;
+}
 ```
 
 For reference, this is how ADAL configures its HttpClient if you don't specify one:
@@ -57,6 +58,7 @@ private HttpClient CreateCustomHttpClient()
 
      httpClient.DefaultRequestHeaders.Accept.Clear();
      httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+     return httpClient;
 }
 ```
 
