@@ -23,7 +23,7 @@ This is how to specify a proxy. For more details see [the MSDN docs](https://doc
 
 var proxy = new WebProxy()
 {
-    Address = new Uri($"localhost:8080"),
+    Address = new Uri("localhost:8080"),
     BypassOnLocal = false,
     UseDefaultCredentials = false,
 
