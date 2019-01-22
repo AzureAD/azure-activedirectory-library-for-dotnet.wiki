@@ -20,41 +20,44 @@ AuthenticationContext authenticationContext = new AuthenticationContext(
 
 This is how to specify a proxy. For more details see [the MSDN docs](https://docs.microsoft.com/en-us/dotnet/api/system.net.http.httpclienthandler.proxy?view=netframework-4.7.2).
 ```csharp
-
-var proxy = new WebProxy()
+private HttpClient CreateCustomHttpClient()
 {
-    Address = new Uri("localhost:8080"),
-    BypassOnLocal = false,
-    UseDefaultCredentials = false,
+    var proxy = new WebProxy()
+    {
+         Address = new Uri("localhost:8080"),
+         BypassOnLocal = false,
+         UseDefaultCredentials = false,
 
-    // *** These creds are given to the proxy server, not the web server ***
-    Credentials = new NetworkCredential(
-        userName: "proxyUserName",
-        password: "proxyPassword");
-};
+         // *** These creds are given to the proxy server, not the web server ***
+         Credentials = new NetworkCredential(
+             userName: "proxyUserName",
+             password: "proxyPassword");
+     };
 
-// Now create a client handler which uses that proxy
-var httpClientHandler = new HttpClientHandler()
-{
-    Proxy = proxy,
-};
+     // Now create a client handler which uses that proxy
+     var httpClientHandler = new HttpClientHandler()
+     {
+         Proxy = proxy,
+     };
 
-// Finally, create the HTTP client object
-var client = new HttpClient(handler: httpClientHandler, disposeHandler: true);
+     // Finally, create the HTTP client object
+     var client = new HttpClient(handler: httpClientHandler, disposeHandler: true);
 
 ```
 
 For reference, this is how ADAL configures its HttpClient if you don't specify one:
 
 ```csharp
-
-var httpClient = new HttpClient(new HttpClientHandler() { UseDefaultCredentials = true })
+private HttpClient CreateCustomHttpClient()
 {
-    MaxResponseContentBufferSize = 1 * 1024 * 1024 // 1 MB
-};
+     var httpClient = new HttpClient(new HttpClientHandler() { UseDefaultCredentials = true })
+     {
+         MaxResponseContentBufferSize = 1 * 1024 * 1024 // 1 MB
+     };
 
-httpClient.DefaultRequestHeaders.Accept.Clear();
-httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+     httpClient.DefaultRequestHeaders.Accept.Clear();
+     httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+}
 ```
 
 # Older versions
