@@ -4,7 +4,7 @@ Before you build and run you will need a set of SDK's and tools installed on you
 
 Please [click here](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Visual-Studio-2017-Required-Components) to view the the Visual Studio 2017 required components.
 
-## Build ADAL and MSAL manually (Branch: dev)
+## Build ADAL manually (Branch: dev)
 
 From the Visual Studio 2017 Developer Prompt:
 
@@ -19,7 +19,7 @@ From the Visual Studio 2017 Developer Prompt:
 
 Troubleshooting: if you get messages related to Designer.cs not present, try to build in VS 2017 as well
 
-## Build ADAL/MSAL with a script (Branch: dev) 
+## Build ADAL with a script (Branch: dev) 
 Important: At this point in time all tools has to be run as Admin.
 
 _To build targets for Xamarin Android (MonoAnroid7), Xamarin iOS (Xamarin.iOS10), Windows (net45), UWP (win81, netstandard1.1;netstandard1.3) you will need VS2017 (latest update). See also [prerequisites](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Pre-requisites-to-build-ADAL.NET-and-MSAL.NET) for additional details._
@@ -32,11 +32,11 @@ _To build targets for Xamarin Android (MonoAnroid7), Xamarin iOS (Xamarin.iOS10)
 - Note: `build.cmd` calls `buildVS2017.cmd`. 
 
 
-## Package ADAL & MSAL
+## Package ADAL 
 
 ```
 msbuild /t:Pack <adal>.csproj /p:AdalClientSemVer=1.2.3 
-msbuild /t:Pack <msal>.csproj /p:MsalClientSemVer=1.2.3-preview
+
 ```
 
 ## Build ADAL (Branch: adalv3/dev)
