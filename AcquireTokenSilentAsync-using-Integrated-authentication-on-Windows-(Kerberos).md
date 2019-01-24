@@ -1,6 +1,11 @@
-# Requirements
+## Integrated Windows Authentication
 
-If your application runs on Windows (.NET Framework, UWP) on a machine which is either **domain joined**, or **AAD joined** and connected to the enterprise network (on premises, or through a VPN), it can benefit from another override of ``AcquireTokenSilent`` leveraging Windows Integrated Authentication (WIA). This uses Kerberos.
+If your desktop or mobile application runs on Windows, and on a machine connected to a Windows domain - AD or AAD joined - it is possible to use the Integrated Windows Authentication (IWA) to acquire a token silently. No UI is required when using the application.
+
+### Constraints
+
+- IWA is for apps written for .NET Framework and UWP platforms
+- IWA does NOT bypass MFA (multi factor authentication). If MFA is configured, IWA might fail if an MFA challenge is required, because MFA requires user interaction. 
 
 This method relies on an a protocol exposed by Active Directory (AD). If a user was created in Azure Active Directory  without AD backing ("**managed**" user), this method will fail. Users created in AD and backed by AAD ("**federated**" users) can benefit from this non-interactive method of authentication.
 
