@@ -187,7 +187,7 @@ AuthenticationResult result = await _ctx
    resource,
    clientId,
    userId,
-   new PlatformParameters(this, true))
+   new PlatformParameters(this, true)) // you need to create PlatformParamters even in the silent call
 .ConfigureAwait(false);
 
 
