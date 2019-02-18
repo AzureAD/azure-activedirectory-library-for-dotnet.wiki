@@ -153,3 +153,8 @@ When in corporate network, requests to ADFS are automatically sent to the endpoi
 
 ## TLS versions
 If you require TLS 1.2, you might get errors when establishing the SSL connection. This is not due to ADAL.NET itself but tp the .Net Framework configuration: when you harden your environment, .NET by default tries an older version of the TLS but you can override it. This snippet is found in https://docs.microsoft.com/en-us/azure/active-directory/connect/active-directory-aadconnect-prerequisites#enable-tls-12-for-azure-ad-connect ; while the content says is for AAD Connect, this procedure is the same for all .NET clients 
+
+## Using ADAL with Kubernetes
+- Kubernetes expects an access token with the claim `aud` being `spn:<webappguid>` whereas AzureAD sends back a token with he claim `aud` being `<webappguid>`
+- to force AzureAD to send that form of audience in the token it's possible to use extra query parameters to set `"api-version=1.0`
+- Since extraQueryParameter does not exist in every overload of every flow, it's possible to set (even programmatically and locally using the Environment class in C#) the ExtraQueryParameter environment variable.
