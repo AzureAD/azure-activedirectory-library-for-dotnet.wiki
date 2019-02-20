@@ -193,7 +193,7 @@ AuthenticationResult result = await _ctx
 
 ```
 
-### A few differences
+### Broker and Refresh token: a difference between iOS and Android
 
 - On iOS, when calling the broker, the `AuthenticationResult` will get both the Access Token and the Refresh Token. This is because on iOS there are not background apps.
 - On Android, when calling the broker, the `AuthenticationResult` will get both the Access Token. This is because on Android, you application can call the broker in the background, and the broker refreshes the token silently if needed. it does not need to share the refresh token with your app.
