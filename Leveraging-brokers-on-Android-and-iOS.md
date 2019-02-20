@@ -193,6 +193,11 @@ AuthenticationResult result = await _ctx
 
 ```
 
+### A few differences
+
+- On iOS, when calling the broker, the `AuthenticationResult` will get both the Access Token and the Refresh Token. This is because on iOS there are not background apps.
+- On Android, when calling the broker, the `AuthenticationResult` will get both the Access Token. This is because on Android, you application can call the broker in the background, and the broker refreshes the token silently if needed. it does not need to share the refresh token with your app.
+
 ### Troubleshooting
 
 - You have configured the use of the broker, but instead of the broker (Authenticator or Company Portal) popping up, the regular browser pops up. This can happen if ADAL is not able to find or invoke the broker, permissions are not set etc. Please enable logging and inspect the logs to find the root cause.
