@@ -90,6 +90,25 @@ public PlatformParameters(Activity callerActivity, bool useBroker)
 public PlatformParameters(Activity callerActivity, bool useBroker, PromptBehavior promptBehavior)
 ```
 
+#### Ensure your app has access to the Broker accounts
+
+Google has introduced an extra security measure for apps wanting to access accounts. ADAL needs to list all the "Microsoft" accounts, i.e. all the accounts created by the broker app. Currently, it is your responsibility to ensure your app has access to this - by invoking the Android Account Picker. 
+
+```
+ string WORK_AND_SCHOOL_TYPE = "com.microsoft.workaccount";
+// See the Android docs for customizing the UI https://developers.google.com/android/reference/com/google/android/gms/common/AccountPicker
+ Intent intent = AccountManager.NewChooseAccountIntent(null, null, new[] { WORK_AND_SCHOOL_TYPE }, null, null, null, null);
+// Start an activity with this intent, e.g. 
+CrossCurrentActivity.Current.Activity.StartActivity(intent);
+
+// this variable should now have all the accounts in the broker
+var accounts = accManager.GetAccountsByType(WORK_AND_SCHOOL_TYPE);
+```
+
+If you do not do this, silent calls to the broker (e.g. when the access token expires in 1h) will fail and the broker will have to invoked explicitly, degrading the user experience because they have to login again. 
+
+As far as we have tested, it is sufficient to perform this call only once for your app.
+
 #### Update the application manifest
 If you target Android versions lower than 23, calling app requires having the following permissions declared in the application manifest(http://developer.android.com/reference/android/accounts/AccountManager.html):
 - GET_ACCOUNTS
@@ -97,6 +116,8 @@ If you target Android versions lower than 23, calling app requires having the fo
 - MANAGE_ACCOUNTS
 
 If your application targets Android 23 or above, the USE_CREDENTIALS and MANAGE_ACCOUNTS permissions have been deprecated and GET_ACCOUNTS is under protection level "dangerous". Your app is responsible for requesting the runtime permission for GET_ACCOUNTS. You can reference Runtime permission request for API 23.
+
+### Request access 
 
 #### Register a Redirect URI for your application
 ADAL uses URLs to invoke the broker and then return back to your app. To finish that round trip you need to register a URL scheme for your app. We recommend making the URL scheme fairly unique to minimize the chances of another app using the same URL scheme.
