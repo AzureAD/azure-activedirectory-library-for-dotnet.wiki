@@ -1,3 +1,4 @@
+> Important. There is currently a bug on the service side affecting users whose passwords has URL unfriendly characters. For details see [Error in token acquisition when password contains special characters #1492](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1492)
 For historical reasons, ADAL.NET supports in some platforms (.NET framework) the user name and password flow. 
 
 ##### Using username and password is not recommended
