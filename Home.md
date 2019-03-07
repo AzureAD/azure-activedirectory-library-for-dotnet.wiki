@@ -7,7 +7,7 @@ ADAL.NET (Microsoft.IdentityModel.Clients.ActiveDirectory) is an authentication 
 ## Roadmap
  Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
-*Future*   | *ADAL 4.x* | | *Act on community's, partners and customers feedback*, *Migration guide from ADAL to MSAL 2.x*
+*Future*   | *ADAL 5.x* | | *Act on community's, partners and customers feedback*, *Migration guide from ADAL to MSAL 2.x*
 ETA Mar 8th 2019   | ADAL 5.0.0-preview | See [5.0.0-preview release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/ADAL-v5.0.0-preview) | Enhancements includes support for MSALv3 Cache as well as enabling users to bring their own browser as part of the Auth Code retrieval. 
 Feb 8th 2019   | ADAL 4.5.1 | See [4.5.1 release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/ADAL-v4.5.1) and [4.5.0 release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/ADAL-v4.5.0) | Bug fixes (Co-existence of ADAL 4 and MSAL 2.6, Xamarin Version update, Http timeout caused NullReferenceException, various updates for Broker scenarios, improved logging)
 Nov 20th 2018   | ADAL 4.4.1 | See [4.4.0 release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/ADAL-v4.4.0) and [4.4.1 release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/ADAL-v4.4.1) | Bug fixes (around the token cache in advanced scenarios, consistency between platforms, and stability in specific scenarios)
