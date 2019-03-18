@@ -14,5 +14,5 @@ using System.Net;
 }
 ```
 
-Note: Please notice there is [a known issue](https://github.com/dotnet/corefx/issues/7037) in .netcore implementation of the proxy.
+Note: Please notice there is [a known issue](https://github.com/dotnet/corefx/issues/7037) in the .netcore implementation of the proxy.
 
