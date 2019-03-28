@@ -2,6 +2,7 @@ Starting in Adal 5.0.1-preview (not yet released) you will be able to provide yo
 
 A new interface `IHttpClientFactory` to pass-in the HttpClient will be used by ADAL.NET to communicate with the endpoints of the Microsoft Identity platform for developers.
 
+Here's an example of how to use the interface:
 ```CSharp
 IHttpClientFactory myHttpClientFactory = new MyHttpClientFactory();
 
