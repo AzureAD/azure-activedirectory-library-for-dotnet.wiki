@@ -37,7 +37,7 @@
 - [Using ADAL with a proxy](with-proxy)
 - [Authentication context in multi-tenant scenarios](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/AuthenticationContext-the-connection-to-Azure-AD#case-when-the-authority-is-not-known-in-advance)
 - [Troubleshooting MFA in a WebApp or Web API](./troubleshooting-mfa)
-- [Provide your own Httpclient](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Providing-an-HttpClient)
+- [Provide your own HttpClient](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Providing-an-HttpClient)
 
 ### News
 
