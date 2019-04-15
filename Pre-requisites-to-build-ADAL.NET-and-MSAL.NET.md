@@ -1,12 +1,13 @@
 ## Components required to build the library
 
-The following are instructions to setup Visual Studio to build the Combined.NoWinRT.sln
+The following are instructions to setup Visual Studio to build the LibsAndSamples.sln or LibsNoSamples.sln
 
-## Minimal Visual Studio 2017 installation 
+## Minimal Visual Studio 2019 installation 
 
-* Install or update Visual Studio 2017 with the following workloads: 
+* Install or update Visual Studio 2019 (any edition: Community, Pro, or Enterprise) with the following workloads: 
 
-  * Universal Windows Platform
+  * .NET desktop development
+  * Universal Windows Platform development
   * Mobile Development with .NET 
   * .NET Core cross-platform development 
 
@@ -18,9 +19,11 @@ The following are instructions to setup Visual Studio to build the Combined.NoWi
     * .NET Framework 4.6.1 targeting pack
     * .NET Framework 4.6.2 targeting pack
     * Android SDK setup (API level 27)
+    * Windows 10 SDK 10.0.17134.0
+    * Windows 10 SDK 10.0.17763.0
 
 
-* Android SDK level 24 and 26 are also required. These are not installed through the VS Installer, so instead use the Android SDK Manager (Visual Studio > Tools > Android > Android SDK Manager…)
+* Android 9.0 Pie and Android 8.1 Oreo are also required. These are not necessarily installed through the VS Installer, so instead use the Android SDK Manager (Visual Studio > Tools > Android > Android SDK Manager…)
 
 
  ### Troubleshooting
