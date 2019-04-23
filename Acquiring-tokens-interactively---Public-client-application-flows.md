@@ -146,11 +146,14 @@ then, run the app, and copy aside the value of redirectUri when the breakpoint i
 ``ms-app://s-1-15-2-1352796503-54529114-405753024-3540103335-3203256200-511895534-1429095407/``
 Back on the ReplyURLs tab of your application in the Azure portal, add this value. See for instance the [nativeclient-windowsstore](https://github.com/azureadquickstarts/nativeclient-windowsstore) sample
 
+#### Troubleshooting and known issues
 
-In some cases, users have reported that the authentication in a UWP application does not work when they are in their corporate network. This seems to be due to a configuration of WAB. For more details see  [issue 1032: Can't login when inside corporation network](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1032#). The workaround is to enable WAB to process private networks by the following shell command (for each user):
+In some cases, users have reported that the authentication in a UWP application does not work when they are in their corporate network. This seems to be due to a configuration of WEB. For more details see  [issue 1032: Can't login when inside corporation network](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1032#). The workaround is to enable WAB to process private networks by the following shell command (for each user):
 ```PowerShell
 REG ADD "HKLM\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\authhost.exe" /v EnablePrivateNetwork /t REG_DWORD /d 1 /f
 ```
+
+On the UWP simulator, the browser pop-up does not seem to remember the users that were logged in earlier. This does not occur when debugging on a local Windows machine. 
 
 ## Samples illustrating acquiring tokens interactively with ADAL.NET
 Sample | Platform | Description 
