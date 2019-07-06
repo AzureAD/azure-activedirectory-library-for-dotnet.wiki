@@ -5,6 +5,8 @@ ADAL.NET (Microsoft.IdentityModel.Clients.ActiveDirectory) is an authentication 
 - [FAQ](#faq)
 
 ## Roadmap
+See also [MSAL.NET roadmap](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Home#Roadmap)
+
  Date | Release | Blog post| Main features
 ------| ------- | ---------| ---------
 *Future*   | *ADAL 5.x* | | *Act on community's, partners and customers feedback*, *Migration guide from ADAL to MSAL 3.x*
