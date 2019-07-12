@@ -223,12 +223,13 @@ First reported in this [issue](https://github.com/AzureAD/azure-activedirectory-
 **Example:**
 
 Switch from this:
-
-    `"https://login.microsoftonline.com/cats.onmicrosoft.com/"`
+```
+   "https://login.microsoftonline.com/cats.onmicrosoft.com/"
+```
 
 To this:
 
-    `"https://login.microsoftonline.com/2b972g99-74ef-4vev-b56y-cat0c70bcat2c/"`
+    "https://login.microsoftonline.com/2b972g99-74ef-4vev-b56y-cat0c70bcat2c/"
 
 
 ### Broker and Refresh token: a difference between iOS and Android
