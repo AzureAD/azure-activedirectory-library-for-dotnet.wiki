@@ -214,6 +214,23 @@ AuthenticationResult result = await _ctx
 
 ```
 
+### Known issue with Xamarin Android Acquire Token Silent and Intune Company Portal
+First reported in this [issue](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1626), and first noticed in ADAL 5.1 and Intune Company Portal 5.0.4464.0, there can be a cache miss on the acquire token silent call which results in the Company Portal appearing on every acquire token silent call.
+
+#### Mitigation
+**Use the tenant GUID version of the authority instead of the string representation.** If the string version is used, ADAL will fail during `LoadFromCacheCommon` because there is a comparison of the authority with the cache key authority. Pass in the GUID value for the authority to resolve the issue.
+
+**Example:**
+
+Switch from this:
+
+    `"https://login.microsoftonline.com/cats.onmicrosoft.com/"`
+
+To this:
+
+    `"https://login.microsoftonline.com/2b972g99-74ef-4vev-b56y-cat0c70bcat2c/"`
+
+
 ### Broker and Refresh token: a difference between iOS and Android
 
 - On iOS, when calling the broker, the `AuthenticationResult` will get both the Access Token and the Refresh Token. This is because on iOS there are no background apps.
