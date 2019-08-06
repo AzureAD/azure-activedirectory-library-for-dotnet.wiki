@@ -10,10 +10,13 @@ An example of this using ADAL v5.x-preview would be:
 ```csharp
 AuthenticationContext authContext = new AuthenticationContext(_authority);
 #if iOS
-     authContext.iOSKeychainSecurityGroup = "com.microsoft.msalrocks";
+     authContext.iOSKeychainSecurityGroup = "com.microsoft.adalcache";
 #endif
 
 ```
+
+Note that you can define any security group.
+
 #### Note: KeychainSecurityGroup Property Deprecated
 
 Previously, from ADAL 4.x, developers were forced to include the TeamId prefix when using the `KeychainSecurityGroup` property, which will change between dogfood and development time. 
