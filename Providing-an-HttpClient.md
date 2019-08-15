@@ -9,7 +9,7 @@ IHttpClientFactory myHttpClientFactory = new MyHttpClientFactory();
 AuthenticationContext authenticationContext = new AuthenticationContext(
      authority: "https://login.microsoftonline.com/common",
      validateAuthority: true,
-     tokenCache: TokenCache.DefaultShared,
+     tokenCache: <some token cache>,
      httpClientFactory: myHttpClientFactory);
 ```
 #### HttpClient and Xamarin iOS
