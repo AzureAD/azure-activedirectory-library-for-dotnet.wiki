@@ -49,7 +49,7 @@ This is _in addition_ to enabling keychain access in the `Entitlements.plist` fi
 <dict>
   <key>keychain-access-groups</key>
   <array>
-    <string>$(AppIdentifierPrefix)com.microsoft.msalrocks</string>
+    <string>$(AppIdentifierPrefix)com.microsoft.adalcache</string>
   </array>
 </dict>
 </plist>
