@@ -9,6 +9,8 @@ To enable this, you need to set the `AuthenticationContext.iOSKeychainSecurityGr
 An example of this using ADAL v5.x-preview would be:
 ```csharp
 AuthenticationContext authContext = new AuthenticationContext(_authority);
+
+// Make sure this pre-compilation constant exists in your enviroment!
 #if __IOS__
      authContext.iOSKeychainSecurityGroup = "com.microsoft.adalcache";
 #endif
