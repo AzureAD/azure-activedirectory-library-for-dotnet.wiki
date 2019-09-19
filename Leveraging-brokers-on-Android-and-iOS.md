@@ -18,13 +18,14 @@ If your Xamarin.iOS app requires conditional access or certificate authenticatio
 #### Enable Broker support on your AuthenticationContext
 Broker support is enabled on a per-authentication-context basis. It is disabled by default. You must set the ``useBroker`` flag to true in the ``PlatformParameters`` constructor if you wish ADAL.NET to call the broker:
 
-```C#
+```CSharp
 public PlatformParameters(UIViewController callerViewController, bool useBroker)
 ```
 
 #### Update AppDelegate to ensure that the broker calls back ADAL.NET
-When ADAL.NET calls the broker, it will call back to your application, through the ``OpenUrl`` method of AppDelegate. Since ADAL waits for the token from the broker, your application needs to cooperate to call ADAL.NET back. You will do this by updating the AppDelegate.cs file to override the method below. 
-```C#
+When ADAL.NET calls the broker, it will call back to your application, through the ``OpenUrl`` method of AppDelegate. Since ADAL waits for the token from the broker, your application needs to cooperate to call ADAL.NET back. You will do this by updating the AppDelegate.cs file to override the method below.
+ 
+```CSharp
 public override bool OpenUrl(UIApplication application, NSUrl url, string sourceApplication, NSObject annotation)
 {            
 	if (AuthenticationContinuationHelper.IsBrokerResponse(sourceApplication))
@@ -39,7 +40,8 @@ This method is invoked every time the application is launched and is used as an 
 
 #### Register a URL Scheme
 ADAL.Net uses URLs to invoke the broker and then return back to your app. To finish that round trip you need to register a URL scheme for your app. We recommend making the URL scheme fairly unique to minimize the chances of another app using the same URL scheme.
-```
+
+```xml
 <key>CFBundleURLTypes</key>
 <array>
     <dict>
@@ -58,7 +60,7 @@ ADAL.Net uses URLs to invoke the broker and then return back to your app. To fin
 #### LSApplicationQueriesSchemes
 ADAL uses –canOpenURL: to check if the broker is installed on the device. In iOS 9, Apple locked down what schemes an application can query for. You will need to add “msauth” to the LSApplicationQueriesSchemes section of your info.plist file.
 
-```
+```xml
 <key>LSApplicationQueriesSchemes</key>
 <array>
      <string>msauth</string>
@@ -67,6 +69,7 @@ ADAL uses –canOpenURL: to check if the broker is installed on the device. In i
 
 #### Register your Redirect URI in the application portal
 This adds extra requirements on your redirect URI. Your redirect URI must be in the proper form.
+
 ```
 <app-scheme>://<your.bundle.id>
 ex: mytestiosapp://com.mycompany.myapp
@@ -74,7 +77,7 @@ ex: mytestiosapp://com.mycompany.myapp
 
 This Redirect URI needs to be registered on the app registration portal (https://portal.azure.com) as a valid redirect URI for your application. Additionally a second "msauth" form needs to be registered to handle certificate authentication in Azure Authenticator.
 
-```
+```xml
 msauth://code/<broker-redirect-uri-in-url-encoded-form>
 AND
 msauth://code/<broker-redirect-uri-in-url-encoded-form>/
@@ -87,7 +90,7 @@ If your Xamarin.Android app or your app users requires conditional access or cer
 #### Enable support for Broker on Your AuthencationContext
 Leveraging a broker is enabled on a per-authentication-context basis. It is disabled by default. You must set the ``useBroker`` flag to true in ``PlatformParameters`` constructor if you wish ADAL to call to broker:
 
-```C#
+```CSharp
 public PlatformParameters(Activity callerActivity, bool useBroker)
 public PlatformParameters(Activity callerActivity, bool useBroker, PromptBehavior promptBehavior)
 ```
@@ -96,7 +99,7 @@ public PlatformParameters(Activity callerActivity, bool useBroker, PromptBehavio
 
 Google has introduced an extra security measure for apps wanting to access accounts. ADAL needs to list all the "Microsoft" accounts, i.e. all the accounts created by the broker app. Currently, it is your responsibility to ensure your app has access to this - by invoking the Android Account Picker. 
 
-```
+```CSharp
  string WORK_AND_SCHOOL_TYPE = "com.microsoft.workaccount";
 // See the Android docs for customizing the UI https://developers.google.com/android/reference/com/google/android/gms/common/AccountPicker
  Intent intent = AccountManager.NewChooseAccountIntent(null, null, new[] { WORK_AND_SCHOOL_TYPE }, null, null, null, null);
@@ -140,7 +143,8 @@ While debugging, you may encounter an ADAL exception (or log message) stating th
 Once you are ready to finalize your code, be sure to update the redirect URI in the code and on the application's registration in the azure portal to use the signature of the certificate you will be signing the APK with. 
 
 The following methods demonstrate how you can get the current redirect URI for the APK
-````C#
+
+````CSharp
         private string GetRedirectUriForBroker()
         {
             string packageName = Application.Context.PackageName;
@@ -184,7 +188,8 @@ The following methods demonstrate how you can get the current redirect URI for t
 
 #### Update MainActivity.cs to call back ADAL.NET
 When ADAL.NET calls the broker, it will call back your application, through the ``OnActivityResult`` method of your Android application MainActivity class. Since ADAL waits for the token from the broker, your application needs to cooperate to call ADAL.NET back. You will do this by updating the MainActivity.cs file to the override method below. 
-```C#
+
+```CSharp
 protected override void OnActivityResult(int requestCode, Result resultCode, Intent data)
 {
     base.OnActivityResult(requestCode, resultCode, data);
