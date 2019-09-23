@@ -31,6 +31,7 @@
 
 - [Exception types](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Exceptions-in-ADAL.NET)
 - [using Broker on iOS and Android](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/leveraging-brokers-on-Android-and-iOS)
+    - [Brokered auth on iOS 13](Brokered-Auth-on-iOS-13)
 - [Logging](Logging-in-ADAL.Net)
 - [Token Cache serialization](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/Token-cache-serialization)
 - [User management](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/wiki/User-management)
