@@ -14,6 +14,7 @@ Innovation now happens in MSAL.NET. See also [MSAL.NET roadmap](https://github.c
 ------| ------- | ---------| ---------
 *Future*   | *ADAL 5.x* | | *Act on community's, partners and customers feedback*, *Migration guide from ADAL to MSAL 3.x*
  ** | 5.x+ | | [See release details here](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases)
+December 12th 2019 | ADAL 5.2.5 | see [5.2.5 release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/5.2.5) | [Release notes](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/5.2.5) for details
 November 6th 2019 | ADAL 5.2.4 | See [5.2.4 release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/5.2.4) | Improvements to iOS 13 with broker support)
 October 14th 2019 | ADAL 5.2.3 | See [5.2.3 release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/5.2.3) | Bug fixes for [1666](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1666)
 August 8th 2019 | ADAL 5.1.1 | See [5.1.1 release](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/releases/tag/5.1.1) | Bug fixes for [1627](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1627), [1622](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/issues/1622), and [1636](https://github.com/AzureAD/azure-activedirectory-library-for-dotnet/pull/1636)
