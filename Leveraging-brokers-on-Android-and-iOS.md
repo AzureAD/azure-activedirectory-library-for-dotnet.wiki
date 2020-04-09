@@ -100,14 +100,24 @@ public PlatformParameters(Activity callerActivity, bool useBroker, PromptBehavio
 Google has introduced an extra security measure for apps wanting to access accounts. ADAL needs to list all the "Microsoft" accounts, i.e. all the accounts created by the broker app. Currently, it is your responsibility to ensure your app has access to this - by invoking the Android Account Picker. 
 
 ```CSharp
- string WORK_AND_SCHOOL_TYPE = "com.microsoft.workaccount";
-// See the Android docs for customizing the UI https://developers.google.com/android/reference/com/google/android/gms/common/AccountPicker
- Intent intent = AccountManager.NewChooseAccountIntent(null, null, new[] { WORK_AND_SCHOOL_TYPE }, null, null, null, null);
-// Start an activity with this intent, e.g. 
-CrossCurrentActivity.Current.Activity.StartActivity(intent);
-
+string WORK_AND_SCHOOL_TYPE = "com.microsoft.workaccount";
+           
 // this variable should now have all the accounts in the broker
-var accounts = accManager.GetAccountsByType(WORK_AND_SCHOOL_TYPE);
+AccountManager accManager = AccountManager.Get(Application.Context);
+Account[] accounts = accManager.GetAccountsByType(WORK_AND_SCHOOL_TYPE);
+
+if (accounts == null || accounts.Length == 0)
+{
+    // This will pop-up a dialog with an account picker. 
+    // MSAL has a much better implementation of this, and does not require this dialog!
+    // See the Android docs for customizing the UI https://developers.google.com/android/reference/com/google/android/gms/common/AccountPicker                
+    Intent intent = AccountManager.NewChooseAccountIntent(
+        null, null, new[] { WORK_AND_SCHOOL_TYPE }, null, null, null, null);
+    // Start an activity with this intent, e.g. 
+    this.StartActivity(intent);
+
+    // TODO: figure out a way to wait for the user to choose a value in the account picker
+}
 ```
 
 If you do not do this, silent calls to the broker (e.g. when the access token expires in 1h) will fail and the broker will have to invoked explicitly, degrading the user experience because they have to login again. 
