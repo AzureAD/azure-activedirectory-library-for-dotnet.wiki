@@ -102,7 +102,6 @@ Google has introduced an extra security measure for apps wanting to access accou
 ```CSharp
 string WORK_AND_SCHOOL_TYPE = "com.microsoft.workaccount";
            
-// this variable should now have all the accounts in the broker
 AccountManager accManager = AccountManager.Get(Application.Context);
 Account[] accounts = accManager.GetAccountsByType(WORK_AND_SCHOOL_TYPE);
 
@@ -118,6 +117,10 @@ if (accounts == null || accounts.Length == 0)
 
     // TODO: figure out a way to wait for the user to choose a value in the account picker
 }
+
+// if this is still empty, ADAL will not be able to talk to the broker 
+// (or there are no accounts configured in the broker!)
+accounts = accManager.GetAccountsByType(WORK_AND_SCHOOL_TYPE);
 ```
 
 If you do not do this, silent calls to the broker (e.g. when the access token expires in 1h) will fail and the broker will have to invoked explicitly, degrading the user experience because they have to login again. 
