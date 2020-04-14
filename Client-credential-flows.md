@@ -55,8 +55,76 @@ There is another way for an application to prove its identity, providing a clien
 This is actually because:
 - Cryptographic operations are very expensive, and when using ``ClientAssertionCertificate``, they need to happen each time there is a call to AzureAD. 
 - Also, some developers don't feel comfortable passing a certificate to ADAL.NET. Therefore, they have the possibility of creating a client assertion themselves, and passing it to ADAL.NET
-Note that we don't have any example using it.
 
+Here is an example of how one would craft a signed assertion is shown below
+
+```CSharp
+        //Using .NET Framework 4.7.2
+        private static IDictionary<string, string> GetClaims(string authority, string clientID)
+        {
+            //Audience is concatenated with the token endpoint "https://login.microsoftonline.com/common" + "/oauth2/token"
+            string aud = authority + "/oauth2/token";
+            const uint JwtToAadLifetimeInSeconds = 60 * 10; // Ten minutes
+            DateTime validFrom = DateTime.UtcNow;
+            var nbf = ConvertToTimeT(validFrom);
+            var exp = ConvertToTimeT(validFrom + TimeSpan.FromSeconds(JwtToAadLifetimeInSeconds));
+
+            return new Dictionary<string, string>()
+           {
+                { "aud", aud },
+                { "exp", exp.ToString() },
+                { "iss", clientID },
+                { "jti", Guid.NewGuid().ToString() },
+                { "nbf", nbf.ToString() },
+                { "sub", clientID }
+            };
+        }
+
+        string Encode(byte[] arg)
+        {
+            char Base64PadCharacter = '=';
+            char Base64Character62 = '+';
+            char Base64Character63 = '/';
+            char Base64UrlCharacter62 = '-';
+            char Base64UrlCharacter63 = '_';
+            string s = Convert.ToBase64String(arg);
+            s = s.Split(Base64PadCharacter)[0]; // RemoveAccount any trailing padding
+            s = s.Replace(Base64Character62, Base64UrlCharacter62); // 62nd char of encoding
+            s = s.Replace(Base64Character63, Base64UrlCharacter63); // 63rd char of encoding
+            return s;
+        }
+
+        string GetSignedClientAssertion(X509Certificate2 certificate, string authority, string clientID)
+        {
+            string signedClientAssertion = "";
+            RSACng rsa = certificate.GetRSAPrivateKey() as RSACng;
+
+            //alg represents the desired signing algorithm, which is SHA-256 in this case
+            //kid represents the certificate thumbprint
+            var header = new Dictionary<string, string>()
+            { 
+              { "alg", "RS256"},
+              { "kid", Encode(certificate.GetCertHash()) }
+            };
+
+            string token = Encode(Encoding.UTF8.GetBytes(JObject.FromObject(header).ToString())) + "." + Encode(Encoding.UTF8.GetBytes(JObject.FromObject(GetClaims(authority, clientID)).ToString()));
+            string signature = Encode(rsa.SignData(Encoding.UTF8.GetBytes(token), HashAlgorithmName.SHA256, System.Security.Cryptography.RSASignaturePadding.Pkcs1));
+            signedClientAssertion = string.Concat(token, ".", signature);
+            return signedClientAssertion;
+        }
+		
+	private static async Task<string> GetAccessTokenAsync(string resource, string authority, string clientId, X509Certificate2 clientCertificate)
+        {
+	     X509Certificate2 cert = new X509Certificate2(@"C:\Git\TestCert.pfx", "", X509KeyStorageFlags.EphemeralKeySet);
+	     var assertion = GetSignedClientAssertion(cert, authority, clientID);
+	     var result = await new AuthenticationContext(authority)
+                                    .AcquireTokenAsync(resource, new ClientAssertion(clientID, assertion));
+			
+	     return result.AccessToken;
+	}
+```
+
+In order to reduce the amount of overhead needed to perform this authentication, it is recommended to cache the assertion for the duration of the expiration time. The value of `JwtToAadLifetimeInSeconds` above can be adjusted to the desired expiration time of the assertion. It is in milliseconds and is set to 10 minutes which is what MSAL.NET uses internally by default. 
 
 ## Samples illustrating acquiring tokens with the Client Credential flow
 Sample | Platform | Description 
