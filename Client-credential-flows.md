@@ -56,7 +56,7 @@ This is actually because:
 - Cryptographic operations are very expensive, and when using ``ClientAssertionCertificate``, they need to happen each time there is a call to AzureAD. 
 - Also, some developers don't feel comfortable passing a certificate to ADAL.NET. Therefore, they have the possibility of creating a client assertion themselves, and passing it to ADAL.NET
 
-Here is an example of how one would craft a signed assertion is shown below
+Here is an example of how one would craft a signed assertion:
 
 ```CSharp
         //Using .NET Framework 4.7.2
