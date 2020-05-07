@@ -1,5 +1,10 @@
 > If you are just getting started with brokers, or already using brokers for authentication, please look into migrating to, or directly starting with, [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/Adal-to-Msal). Learn how to migrate from ADAL to MSAL [here](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/wiki/How-to-migrate-from-using-iOS-Broker-on-ADAL.NET-to-MSAL.NET). 
 
+`ADAL.NET` has been deprecated and will only receive security fixes. 
+MSAL.NET can be used for Intune integration.
+
+`MSAL.NET` Android broker integration has been designed so that no longer requires the "Contacts" permission, which can be a big deterrent for users adopting your app, nor does it require to show an account picker.
+
 ### Why use brokers on Xamarin.iOS and Xamarin.Android applications?
 On Android and iOS, brokers enable:
 - Single Sign On (SSO). Your users won't need to sign-in to each application
