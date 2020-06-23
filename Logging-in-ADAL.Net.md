@@ -16,7 +16,7 @@ LoggerCallbackHandler.LogCallback = ((lvl, msg, isPii)  =>
 });
 ```
 
-Correlation ID
+## Correlation ID
 Logs help understand MSAL's behaviour, client side.
 
 To understand what's happening on the service side, the team needs a correlation id. This traces an authentication request through the various back-end services.
