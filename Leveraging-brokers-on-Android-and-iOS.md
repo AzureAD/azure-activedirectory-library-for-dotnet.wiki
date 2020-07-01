@@ -89,6 +89,9 @@ msauth://code/<broker-redirect-uri-in-url-encoded-form>/
 ex: msauth://code/mytestiosapp%3A%2F%2Fcom.mycompany.myapp and msauth://code/mytestiosapp%3A%2F%2Fcom.mycompany.myapp/  
 ```
 
+**Note:**
+If you are seeing a "Something went wrong" message, please verify that your Redirect URI and application's bundle id is all in lower case.
+
 ### Brokered Authentication for Android
 If your Xamarin.Android app or your app users requires conditional access or certificate authentication support, you must set up your AuthenticationContext and redirectURI to be able to talk to the [Microsoft Authenticator](https://play.google.com/store/apps/details?id=com.azure.authenticator) app OR the [Company Portal](https://play.google.com/store/apps/details?id=com.microsoft.windowsintune.companyportal) app. Both are brokers on Android. Make sure that your Redirect URI and application's bundle id is all in lower case.
 
