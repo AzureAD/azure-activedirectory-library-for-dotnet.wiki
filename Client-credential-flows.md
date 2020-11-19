@@ -66,7 +66,7 @@ You have the option of using [Microsoft.IdentityModel.JsonWebTokens](https://www
 
          private static string GetSignedClientAssertionUsingWilson(
             string issuer, // client ID
-            string aud, // $"{authority}/oauth2/v2.0/token" for AAD, $"{authority}/oauth2/token" for ADFS
+            string aud, // $"{authority}/oauth2/token" 
             X509Certificate2 cert)
         {
             // no need to add exp, nbf as JsonWebTokenHandler will add them by default.
@@ -96,7 +96,7 @@ You have the option of using [Microsoft.IdentityModel.JsonWebTokens](https://www
 ```CSharp
          private string GetSignedClientAssertionDirectly(
             string issuer, // client ID
-            string audience, // ${authority}/oauth2/v2.0/token for AAD or ${authority}/oauth2/token for ADFS
+            string audience, // ${authority}/oauth2/token
             X509Certificate2 certificate)
         {
             const uint JwtToAadLifetimeInSeconds = 60 * 10; // Ten minutes
