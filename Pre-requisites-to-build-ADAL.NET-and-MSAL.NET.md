@@ -4,6 +4,8 @@ The following are instructions to setup Visual Studio to build the LibsAndSample
 
 ## Minimal Visual Studio 2019 installation 
 
+**We recommend using [MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet)**
+
 * Install or update Visual Studio 2019 (any edition: Community, Pro, or Enterprise) with the following workloads: 
 
   * .NET desktop development
@@ -18,7 +20,7 @@ The following are instructions to setup Visual Studio to build the LibsAndSample
     * .NET Framework 4.6.1 SDK 
     * .NET Framework 4.6.1 targeting pack
     * .NET Framework 4.6.2 targeting pack
-    * Android SDK setup (API level 27)
+    * Android SDK setup (API level 29)
     * Windows 10 SDK 10.0.17134.0
     * Windows 10 SDK 10.0.17763.0
 
